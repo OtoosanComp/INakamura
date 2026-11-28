@@ -1,0 +1,246 @@
+# Reel cortado del largo 01 (GTA VI) — ¿El dinero sí da la felicidad?. Sin voz nueva: tramos del audio del largo + cierre de r1.
+id: r-gta-3-dinero
+de: largo01-gta6
+formato: vertical
+subs_dinamicos: true
+musica: assets/musica/tense-bassline.mp3
+musica_lufs: -29
+portada_t: 0.6
+titulo: ¿El dinero sí da la felicidad?
+tramos:
+- - 316.3
+  - 322.1
+- - 322.5
+  - 364.4
+cierre:
+  archivo: r1-ingrid-toma1.mp3
+  ini: 53.12
+  fin: 53.96
+  texto: ¿Tú qué hubieras hecho?
+imagenes:
+  yami_noche:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-real-noche.jpg
+  yami_vinewood:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-real-vinewood.jpg
+  spoiler:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/alerta-spoiler.jpg
+  lucia:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/lucia-jaula-brujula.jpg
+  escudo:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/escudo-jason.jpg
+  balanza:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/balanza-cuerda.jpg
+  seis_ideas:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/seis-ideas.jpg
+  final:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/final-atardecer.jpg
+  c_podcast:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/collage.jpg
+    recorte:
+    - 837
+    - 0
+    - 1672
+    - 312
+  c_lluvia:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/collage.jpg
+    recorte:
+    - 0
+    - 313
+    - 835
+    - 625
+  c_auto:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/collage.jpg
+    recorte:
+    - 837
+    - 313
+    - 1672
+    - 625
+  c_libreta:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/collage.jpg
+    recorte:
+    - 837
+    - 626
+    - 1672
+    - 941
+  hd_sonrisa:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-sonrisa.jpg
+  hd_sonrisa2:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-sonrisa2.jpg
+  hd_seria:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-seria.jpg
+  hd_seria2:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-seria2.jpg
+  hd_seria3:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-seria3.jpg
+  irl_guino:
+    archivo: personajes/yami/irl/stickers-expresiones.jpg
+    recorte:
+    - 4
+    - 2
+    - 380
+    - 341
+  irl_mejilla:
+    archivo: personajes/yami/irl/stickers-expresiones.jpg
+    recorte:
+    - 388
+    - 2
+    - 764
+    - 341
+  irl_risa:
+    archivo: personajes/yami/irl/stickers-expresiones.jpg
+    recorte:
+    - 772
+    - 2
+    - 1148
+    - 341
+  irl_sorpresa:
+    archivo: personajes/yami/irl/stickers-expresiones.jpg
+    recorte:
+    - 1156
+    - 2
+    - 1532
+    - 341
+  irl_puchero:
+    archivo: personajes/yami/irl/stickers-expresiones.jpg
+    recorte:
+    - 4
+    - 347
+    - 380
+    - 676
+  irl_corazones:
+    archivo: personajes/yami/irl/stickers-expresiones.jpg
+    recorte:
+    - 1156
+    - 347
+    - 1532
+    - 676
+  irl_shh:
+    archivo: personajes/yami/irl/stickers-expresiones.jpg
+    recorte:
+    - 4
+    - 682
+    - 380
+    - 1022
+  irl_llora:
+    archivo: personajes/yami/irl/stickers-expresiones.jpg
+    recorte:
+    - 388
+    - 682
+    - 764
+    - 1022
+  irl_gato:
+    archivo: personajes/yami/irl/stickers-expresiones.jpg
+    recorte:
+    - 1156
+    - 682
+    - 1532
+    - 1022
+  irl_selfie:
+    archivo: personajes/yami/irl/selfie-guino.jpg
+  r_portada:
+    rockstar: poster_full.02ig6s_80ei58.jpg
+    credito: 'Imagen: Rockstar Games'
+  r_abrazo:
+    rockstar: musicDesktop.0zwcbzhynnsc-.jpg
+    credito: 'Imagen: Rockstar Games'
+  r_auto:
+    rockstar: trailer-1.06b6paykx247w.jpg
+    credito: 'Imagen: Rockstar Games'
+  r_mascaras:
+    rockstar: an-extended-look.0ijbsha5fo1te.jpg
+    credito: 'Imagen: Rockstar Games'
+  r_intimo:
+    rockstar: screenshotsDesktop.0q9.0q677hl7h.jpg
+    credito: 'Imagen: Rockstar Games'
+  r_skyline:
+    rockstar: desktop.00.5pzu2sm-z4.jpg
+    credito: 'Imagen: Rockstar Games'
+  r_lucia_pelea:
+    rockstar: Lucia_Caminos_01.0a7yqvewctkfp.jpg
+    credito: 'Imagen: Rockstar Games'
+  r_lucia_alberca:
+    rockstar: Lucia_Caminos_02.16n.5umvlu_48.jpg
+    credito: 'Imagen: Rockstar Games'
+  r_lucia_bar:
+    rockstar: Lucia_Caminos_03.14xgd2y_ymmeg.jpg
+    credito: 'Imagen: Rockstar Games'
+  r_lucia_prision:
+    rockstar: Lucia_Caminos_05.0i5b7k6a7_w6p.jpg
+    credito: 'Imagen: Rockstar Games'
+  r_jason_pesca:
+    rockstar: Jason_Duval_03.0-1vum7x-3vtp.jpg
+    credito: 'Imagen: Rockstar Games'
+  r_cayos:
+    rockstar: Leonida_Keys_01.0zgz7tveur6y8.jpg
+    credito: 'Imagen: Rockstar Games'
+  r_vice_letrero:
+    rockstar: Vice_City_01.135x56yoeu.6t.jpg
+    credito: 'Imagen: Rockstar Games'
+  r_vice_noche:
+    rockstar: Vice_City_08.0bbg_xp4hqdvz.jpg
+    credito: 'Imagen: Rockstar Games'
+  r_motel:
+    rockstar: Port_Gellhorn_01.0fmisvza-5-cq.jpg
+    credito: 'Imagen: Rockstar Games'
+  kahneman:
+    url: https://commons.wikimedia.org/wiki/Special:FilePath/Daniel_Kahneman_(3283955327)_(cropped).jpg?width=800
+    nombre: kahneman.jpg
+    persona: Daniel Kahneman
+    credito: 'Foto: nrkbeta · CC BY-SA 2.0'
+  i_neutral:
+    archivo: personajes/yami/irl/stickers/irl-neutral.jpg
+  i_risa:
+    archivo: personajes/yami/irl/stickers/irl-risa.jpg
+  i_pensativa:
+    archivo: personajes/yami/irl/stickers/irl-pensativa.jpg
+  i_burlona:
+    archivo: personajes/yami/irl/stickers/irl-burlona.jpg
+  i_sorpresa:
+    archivo: personajes/yami/irl/stickers/irl-sorpresa.jpg
+  i_maliciosa:
+    archivo: personajes/yami/irl/stickers/irl-maliciosa.jpg
+  s_risa:
+    archivo: personajes/yami/irl/stickers/risa.jpg
+  s_guino:
+    archivo: personajes/yami/irl/stickers/guino.jpg
+  s_sorpresa:
+    archivo: personajes/yami/irl/stickers/sorpresa.jpg
+  s_shh:
+    archivo: personajes/yami/irl/stickers/shh.jpg
+cues:
+- en: Durante años
+  img: r_vice_letrero
+  gancho: '¿EL DINERO SÍ DA
+
+    LA FELICIDAD?'
+  dur_gancho: 3.2
+- en: Una investigación de
+  img: r_vice_noche
+  tarjeta: MÁS INGRESOS, MÁS BIENESTAR
+  fuente: Killingsworth, Kahneman y Mellers, 2023
+  dur: 8
+- en: Kahneman y Mellers
+  foto: kahneman
+  dur_foto: 6
+- en: 'O sea: el dinero ayuda'
+  img: seis_ideas
+  yami: seria
+  lado: der
+  hasta: lo atiende
+- en: Jason y Lucia no quieren
+  img: r_abrazo
+- en: Y aquí está la pregunta
+  img: r_skyline
+  irl:
+  - i_pensativa
+  - i_maliciosa
+  - i_neutral
+  hasta: cambiando de escenario
+- en: ¿Tú qué hubieras hecho?
+  gancho: '¿TÚ QUÉ
+
+    HUBIERAS HECHO?'
+  dur_gancho: 2.2
+  yami: tierna
+  lado: der
+  hasta: hecho?

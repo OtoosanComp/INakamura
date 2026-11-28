@@ -24,6 +24,16 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from comun import RAIZ, SALIDA, duracion, ffmpeg
 
 W, H, FPS = 1280, 720, 30
+# Disposición (se cambia con `formato: vertical` en el YAML → Reel 1080x1920 con zonas seguras)
+VERTICAL = False
+BASE, TOP, CY_FOTO, ALTO_COS = H, 40, H // 2 - 30, 560
+
+
+def aplicar_formato(conf):
+    global W, H, VERTICAL, BASE, TOP, CY_FOTO, ALTO_COS, ALTO_YAMI
+    if conf.get("formato") == "vertical":
+        W, H, VERTICAL = 1080, 1920, True
+        BASE, TOP, CY_FOTO, ALTO_COS, ALTO_YAMI = 1440, 230, int(1920 * 0.36), 760, 560
 PARTE_SEG = 120.0
 FUNDIDO = 0.6
 PAUSA_ENTRE_PARTES = 0.7
@@ -251,7 +261,9 @@ def subtitulo_dinamico(f, bloques, t, izq_ocupado, der_ocupado):
     else:
         return
     activa = max([i for i, p in enumerate(b["pal"]) if p["ini"] - 0.05 <= t] or [0])
-    if izq_ocupado and der_ocupado:
+    if VERTICAL:
+        cx, cy, tam = W // 2, (790 if (izq_ocupado or der_ocupado) else 1150), 74
+    elif izq_ocupado and der_ocupado:
         cx, cy, tam = W // 2, H - 95, 44
     elif der_ocupado:
         cx, cy, tam = int(W * 0.36), int(H * 0.56), 58
@@ -339,6 +351,19 @@ def lienzo(ref, conf):
         im = imagen(ref, conf)
         ar = im.width / im.height
         d = conf["imagenes"][ref]
+        if VERTICAL:
+            if ar < 0.8:
+                _cache[k] = im
+                return im
+            GW, GH = int(W * 1.12), int(H * 1.12)
+            s_ = max(GW / im.width, GH / im.height)
+            fondo = im.resize((int(im.width * s_) + 1, int(im.height * s_) + 1)).crop((0, 0, GW, GH))
+            fondo = Image.blend(fondo.filter(ImageFilter.GaussianBlur(30)), Image.new("RGB", (GW, GH), (10, 6, 16)), 0.45)
+            s_ = GW / im.width
+            frente = im.resize((GW, int(im.height * s_)), Image.LANCZOS)
+            fondo.paste(frente, (0, int(GH * 0.36) - frente.height // 2))
+            _cache[k] = fondo
+            return fondo
         if ar < 1 and d.get("llenar", str(d.get("archivo", "")).startswith("assets/fondos/") and "retrato" not in str(d.get("archivo", ""))):
             # fondo vertical de Reel (escenario sin personaje): se recorta a 16:9 y llena la pantalla
             h = int(im.width * 9 / 16)
@@ -496,7 +521,7 @@ def cosplay(f, c, t, conf):
     a = entrada(t, c["t"], c["t"] + dur, 0.5, 0.4)
     k = ("cos", c["cosplay"], c.get("inclina", -4))
     if k not in _cache:
-        im = tarjeta_imagen(imagen(c["cosplay"], conf), alto=c.get("alto_cosplay", 560), borde=(255, 255, 255),
+        im = tarjeta_imagen(imagen(c["cosplay"], conf), alto=c.get("alto_cosplay", ALTO_COS), borde=(255, 255, 255),
                             grosor=10, r=10)
         _cache[k] = im.rotate(c.get("inclina", -4), expand=True, resample=Image.BICUBIC)
     im = _cache[k]
@@ -507,7 +532,7 @@ def cosplay(f, c, t, conf):
     rebote = 1.0 + (0.06 * math.sin(min(dt / 0.35, 1) * math.pi) if c.get("rebote") else 0)
     if rebote > 1.001:
         im = im.resize((int(im.width * rebote), int(im.height * rebote)))
-    f.alpha_composite(im, (int(x_fuera + (x_final - x_fuera) * a), (H - im.height) // 2 - 30))
+    f.alpha_composite(im, (int(x_fuera + (x_final - x_fuera) * a), CY_FOTO - im.height // 2))
 
 
 def portada(f, c, t, conf):
@@ -525,9 +550,9 @@ def portada(f, c, t, conf):
         _cache[k] = out
     im = _cache[k]
     if c.get("cosplay") and c.get("lado_cosplay", "izq") == "izq":   # no encimar con la foto de cosplay
-        f.alpha_composite(con_alfa(im, a), (int(W - im.width - 20 + 40 * (1 - a)), H - im.height - 100))
+        f.alpha_composite(con_alfa(im, a), (int(W - im.width - 20 + 40 * (1 - a)), BASE - im.height - 100))
     else:
-        f.alpha_composite(con_alfa(im, a), (int(20 - 40 * (1 - a)), H - im.height - 100))
+        f.alpha_composite(con_alfa(im, a), (int(20 - 40 * (1 - a)), BASE - im.height - 100))
 
 
 def yami_irl(f, c, t, conf, energia):
@@ -545,7 +570,7 @@ def yami_irl(f, c, t, conf, energia):
     izq = c.get("lado", "der") == "izq"
     x_final = 30 if izq else W - im.width - 30
     x_fuera = -im.width - 10 if izq else W + 10
-    y = int(H - im.height - 60 - 14 * min(energia, 1.2))
+    y = int(BASE - im.height - 60 - 14 * min(energia, 1.2))
     f.alpha_composite(im, (int(x_fuera + (x_final - x_fuera) * a), y))
 
 
@@ -568,7 +593,7 @@ def foto_persona(f, c, t, conf):
         _cache[k] = out
     im = _cache[k]
     x = int(W - im.width - 40 + (im.width + 60) * (1 - a))
-    f.alpha_composite(im, (x, 70))
+    f.alpha_composite(im, (x, TOP + 30))
 
 
 def credito(f, texto):
@@ -580,7 +605,35 @@ def credito(f, texto):
         ImageDraw.Draw(im).text((10, 4), texto, font=fz, fill=(235, 235, 235))
         _cache[k] = im
     im = _cache[k]
-    f.alpha_composite(im, (W - im.width - 14, 12))
+    f.alpha_composite(im, (W - im.width - 14, 12 if not VERTICAL else TOP - 40))
+
+
+def gancho(f, c, t):
+    """Texto grande arriba (gancho del segundo 1 o pregunta final). 2.ª línea en naranja neón."""
+    dur = c.get("dur_gancho", 3.0)
+    a = entrada(t, c["t"], c["t"] + dur, 0.2, 0.3)
+    k = ("gancho", c["gancho"], W)
+    if k not in _cache:
+        lineas = c["gancho"].split("\n")
+        tam = 84 if VERTICAL else 64
+        while tam > 40 and max(fuente("Black", tam).getbbox(l)[2] for l in lineas) > W - 90:
+            tam -= 4
+        fz = fuente("Black", tam)
+        capa = Image.new("RGBA", (W, (tam + 22) * len(lineas) + 40), (0, 0, 0, 0))
+        d = ImageDraw.Draw(capa)
+        for i, l in enumerate(lineas):
+            w = d.textbbox((0, 0), l, font=fz)[2]
+            d.text(((W - w) // 2, 10 + i * (tam + 22)), l, font=fz, fill=NEON if i % 2 else (255, 255, 255),
+                   stroke_width=8, stroke_fill=(0, 0, 0))
+        _cache[k] = capa
+    im = _cache[k]
+    dt = t - c["t"]
+    if dt < 0.18:
+        s = 0.8 + 0.2 * suave(dt / 0.18)
+        im2 = im.resize((int(im.width * s), int(im.height * s)))
+        f.alpha_composite(con_alfa(im2, a), ((W - im2.width) // 2, TOP + 20))
+    else:
+        f.alpha_composite(con_alfa(im, a), (0, TOP + 20))
 
 
 _fs = None
@@ -591,7 +644,7 @@ def subtitulo(f, texto):
     _fs = _fs or fuente("ExtraBold", 36)
     d = ImageDraw.Draw(f)
     w = d.textbbox((0, 0), texto, font=_fs)[2]
-    d.text(((W - w) // 2, H - 88), texto, font=_fs, fill=(255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0))
+    d.text(((W - w) // 2, BASE - 88), texto, font=_fs, fill=(255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0))
 
 
 def vineta():
@@ -605,6 +658,8 @@ def vineta():
 
 
 def barra_progreso(f, t, total, marcas):
+    if VERTICAL:
+        return
     d = ImageDraw.Draw(f)
     d.rectangle((0, H - 5, W, H), fill=(255, 255, 255, 40))
     d.rectangle((0, H - 5, int(W * t / total), H), fill=COBRE + (255,))
@@ -640,7 +695,7 @@ def cuadro(t, conf, cues, subs, total, d_out=None, palabras=None):
             a = entrada(t, c["t"], c["t"] + c.get("dur", 6.0), 0.35, 0.35)
             im = tarjeta(c["tarjeta"], c.get("fuente"))
             x = int(-im.width + (40 + im.width) * suave(dt / 0.45))
-            f.alpha_composite(con_alfa(im, a), (x, 40))
+            f.alpha_composite(con_alfa(im, a), (x, TOP))
         if c.get("foto") and c["t"] <= t < c["t"] + c.get("dur_foto", 7.0):
             foto_persona(f, c, t, conf)
         if c.get("yami") and c["t"] <= t < c.get("t_fin", c["t"] + 4.0):
@@ -653,7 +708,7 @@ def cuadro(t, conf, cues, subs, total, d_out=None, palabras=None):
             x_final = 30 if izq else W - im.width - 30
             x_fuera = -im.width - 10 if izq else W + 10
             x = int(x_fuera + (x_final - x_fuera) * a)
-            y = int(H - im.height - 70 - 6 * energia * (c["yami"] != "seria"))
+            y = int(BASE - im.height - 70 - 6 * energia * (c["yami"] != "seria"))
             f.alpha_composite(im, (x, y))
         if c.get("cosplay") and c["t"] <= t < c["t"] + c.get("dur_cosplay", 6.0):
             izq, der = (True, der) if c.get("lado_cosplay", "izq") == "izq" else (izq, True)
@@ -678,9 +733,14 @@ def cuadro(t, conf, cues, subs, total, d_out=None, palabras=None):
                 im = st.resize((int(st.width * s), int(st.height * s))) if s > 1.001 else st
                 izq = c.get("lado", "der") == "izq"
                 x = 30 if izq else W - im.width - 30
-                y = int(H - 110 - im.height * sub)
+                y = int(BASE - 110 - im.height * sub)
                 f.alpha_composite(im.rotate(-4 if not izq else 4, expand=True, resample=Image.BICUBIC),
                                   (x, max(y, 10)))
+    for c in cues:
+        if c.get("gancho") and c["t"] <= t < c["t"] + c.get("dur_gancho", 3.0):
+            gancho(f, c, t)
+            if c["t"] > 1.0:          # la pregunta final ya está en grande: sin subtítulo repetido
+                hay_capitulo = True
     if cred and not hay_capitulo:
         credito(f, cred)
     if not hay_capitulo:
@@ -700,6 +760,7 @@ def cuadro(t, conf, cues, subs, total, d_out=None, palabras=None):
 def cargar(ruta_conf):
     conf = yaml.safe_load(Path(ruta_conf).read_text(encoding="utf-8"))
     conf["_dir"] = str(Path(ruta_conf).parent)
+    aplicar_formato(conf)
     datos = json.loads((SALIDA / conf["id"] / "alineacion.json").read_text())
     cues = resolver_cues(conf, datos)
     subs = bloques_dinamicos(datos["palabras"]) if conf.get("subs_dinamicos") else bloques_subs(datos["palabras"])
@@ -768,10 +829,11 @@ def video(ruta_conf, solo=None, sin_partes=False):
     conf, datos, cues, subs = cargar(ruta_conf)
     d = SALIDA / conf["id"]
     total = datos["duracion"] + 1.5
-    n = math.ceil(total / PARTE_SEG)
+    seg = conf.get("parte_seg", 15.0 if VERTICAL else PARTE_SEG)
+    n = math.ceil(total / seg)
     trabajos = []
     for i in range(n):
-        t0, t1 = i * PARTE_SEG, min((i + 1) * PARTE_SEG, total)
+        t0, t1 = i * seg, min((i + 1) * seg, total)
         destino = d / f"parte{i + 1}.mp4"
         if (solo is None and destino.exists()) or (solo is not None and solo != i + 1):
             continue
