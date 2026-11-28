@@ -4,7 +4,7 @@ de: largo01-gta6
 formato: vertical
 subs_dinamicos: true
 musica: assets/musica/tense-bassline.mp3
-musica_lufs: -29
+musica_lufs: -36
 portada_t: 0.6
 titulo: ¿El dinero sí da la felicidad?
 tramos:
@@ -249,3 +249,7 @@ cues:
 
     EN YOUTUBE'
   img: r_vice_letrero
+- en: Pero los estudios
+  yami: pensativa
+  lado: der
+  hasta: más complicados

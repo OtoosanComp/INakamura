@@ -4,7 +4,7 @@ de: largo01-gta6
 formato: vertical
 subs_dinamicos: true
 musica: assets/musica/tense-bassline.mp3
-musica_lufs: -29
+musica_lufs: -36
 portada_t: 0.6
 titulo: Jason no dice lo que siente
 tramos:
@@ -220,9 +220,6 @@ cues:
   dur_gancho: 3.0
 - en: Creció entre estafadores
   img: r_cayos
-- en: Un currículum que
-  sticker: s_risa
-  dur_sticker: 2.6
 - en: La Asociación Americana
   img: escudo
   tarjeta: MASCULINIDAD TRADICIONAL
@@ -254,3 +251,10 @@ cues:
 
     EN YOUTUBE'
   img: r_jason_pesca
+- en: Creció entre estafadores
+  irl:
+  - i_neutral
+  - i_burlona
+  - i_risa
+  hasta: pondrías en LinkedIn
+  cambio: 4.0

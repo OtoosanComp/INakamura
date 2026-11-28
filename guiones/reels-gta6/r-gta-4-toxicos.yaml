@@ -4,7 +4,7 @@ de: largo01-gta6
 formato: vertical
 subs_dinamicos: true
 musica: assets/musica/tense-bassline.mp3
-musica_lufs: -29
+musica_lufs: -36
 portada_t: 0.6
 titulo: ¿Jason y Lucia son una pareja tóxica?
 tramos:
@@ -251,3 +251,9 @@ cues:
 
     EN YOUTUBE'
   img: r_intimo
+- en: Y cuando el mundo
+  irl:
+  - i_pensativa
+  - i_neutral
+  - i_sorpresa
+  hasta: plena tormenta

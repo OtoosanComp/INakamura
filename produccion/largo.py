@@ -125,7 +125,10 @@ def resolver_cues(conf, datos):
             desde = next(i for i, p in enumerate(pal) if p["ini"] >= secs[c["seccion"]]["ini"] - 0.05)
             i0 = desde
         else:
-            i0, _ = _buscar(normas, c["en"], desde)
+            try:
+                i0, _ = _buscar(normas, c["en"], desde)
+            except SystemExit:   # cue fuera de orden en el YAML: se busca desde el principio
+                i0, _ = _buscar(normas, c["en"], 0)
             t, desde = pal[i0]["ini"] - 0.1, i0 + 1
         c = {**c, "t": max(t, 0.0)}
         if "hasta" in c:
@@ -845,7 +848,7 @@ def mezclar_audio(conf, d, cues, total):
     # la música baja ~6 dB cuando habla Yami (ducking) y vuelve en las pausas
     ffmpeg("-i", vn, "-i", mn, "-i", fxn, "-filter_complex",
            "[0]asplit=2[v][sc];[1]aformat=channel_layouts=stereo[m];[sc]aformat=channel_layouts=stereo[sc2];"
-           "[m][sc2]sidechaincompress=threshold=0.02:ratio=3:attack=80:release=700:makeup=1[md];"
+           "[m][sc2]sidechaincompress=threshold=0.02:ratio=4:attack=80:release=700:makeup=1[md];"
            "[v][md][2]amix=inputs=3:duration=longest:normalize=0", mezcla)
     final_a = d / "audio_final.wav"
     normalizar(mezcla, final_a, -14)

@@ -4,7 +4,7 @@ de: largo01-gta6
 formato: vertical
 subs_dinamicos: true
 musica: assets/musica/tense-bassline.mp3
-musica_lufs: -29
+musica_lufs: -36
 portada_t: 0.6
 titulo: 'Lucia no quiere dinero: quiere control'
 tramos:
@@ -255,3 +255,7 @@ cues:
 
     EN YOUTUBE'
   img: r_lucia_bar
+- en: Pelear por su familia
+  yami: seria
+  lado: der
+  hasta: custodia de su hijo
