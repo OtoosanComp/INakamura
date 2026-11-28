@@ -608,6 +608,31 @@ def credito(f, texto):
     f.alpha_composite(im, (W - im.width - 14, 12 if not VERTICAL else TOP - 40))
 
 
+def cta(f, c, t):
+    """Letrero rojo "VIDEO COMPLETO EN YOUTUBE ▶" al final de los Reels que salen de un largo."""
+    k = ("cta", c["cta"], W)
+    if k not in _cache:
+        lineas = c["cta"].split("\n")
+        fz = fuente("Black", 70 if VERTICAL else 52)
+        tw = max(fz.getbbox(l)[2] for l in lineas)
+        lh = fz.size + 16
+        w, h = tw + 220, lh * len(lineas) + 60
+        im = _redondeada(w, h, 36, (255, 0, 51, 240))
+        d = ImageDraw.Draw(im)
+        cx, cy, r = 95, h // 2, 48
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(255, 255, 255))
+        d.polygon([(cx - 16, cy - 24), (cx - 16, cy + 24), (cx + 26, cy)], fill=(255, 0, 51))
+        for i, l in enumerate(lineas):
+            d.text((175, 30 + i * lh), l, font=fz, fill=(255, 255, 255))
+        _cache[k] = im
+    im = _cache[k]
+    dt = t - c["t"]
+    s = (0.7 + 0.3 * suave(dt / 0.25)) * (1 + 0.025 * math.sin(dt * 6))
+    im2 = im.resize((int(im.width * s), int(im.height * s)))
+    y = (TOP + 120) if VERTICAL else 60
+    f.alpha_composite(con_alfa(im2, suave(dt / 0.2)), ((W - im2.width) // 2, y))
+
+
 def gancho(f, c, t):
     """Texto grande arriba (gancho del segundo 1 o pregunta final). 2.ª línea en naranja neón."""
     dur = c.get("dur_gancho", 3.0)
@@ -737,6 +762,8 @@ def cuadro(t, conf, cues, subs, total, d_out=None, palabras=None):
                 f.alpha_composite(im.rotate(-4 if not izq else 4, expand=True, resample=Image.BICUBIC),
                                   (x, max(y, 10)))
     for c in cues:
+        if c.get("cta") and c["t"] <= t:
+            cta(f, c, t)
         if c.get("gancho") and c["t"] <= t < c["t"] + c.get("dur_gancho", 3.0):
             gancho(f, c, t)
             if c["t"] > 1.0:          # la pregunta final ya está en grande: sin subtítulo repetido

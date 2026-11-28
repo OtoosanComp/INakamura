@@ -16,8 +16,6 @@ tramos:
   - 108.4
 - - 114.7
   - 139.4
-- - 139.9
-  - 145.8
 - - 158.8
   - 164.8
 cierre:
@@ -242,8 +240,6 @@ cues:
   - i_neutral
   - i_sorpresa
   hasta: casi una obsesión
-- en: Por eso, para Lucia
-  img: r_lucia_alberca
 - en: Y aquí viene la contradicción
   img: r_motel
 - en: ¿Tú qué hubieras hecho?
@@ -254,3 +250,8 @@ cues:
   yami: tierna
   lado: der
   hasta: hecho?
+- en: Si quieres todo el contexto
+  cta: 'VIDEO COMPLETO
+
+    EN YOUTUBE'
+  img: r_lucia_bar

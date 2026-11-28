@@ -18,6 +18,8 @@ import yaml
 from comun import RAIZ, SALIDA, duracion, ffmpeg
 
 PAUSA = 0.32
+REMATE = {"archivo": "cta-youtube.mp3", "ini": 0.08, "fin": 4.6,
+          "texto": "Si quieres todo el contexto, el video completo está en mi canal de YouTube."}
 
 
 def main(ruta):
@@ -45,16 +47,21 @@ def main(ruta):
                      for p in dentro]
         t += duracion(out) + PAUSA
         piezas += [out, sil]
-    c = conf.get("cierre")
-    if c:
-        out = d / "cierre.wav"
+    cierres = conf.get("cierre") or []
+    cierres = [cierres] if isinstance(cierres, dict) else list(cierres)
+    if conf.get("remate_youtube", True):   # Reels sacados de un largo: invitan al video completo
+        cierres.append(REMATE)
+    for n, c in enumerate(cierres):
+        out = d / f"cierre{n}.wav"
         ffmpeg("-ss", c["ini"] - 0.08, "-to", c["fin"] + 0.25, "-i", RAIZ / "assets" / "voces" / c["archivo"], "-af",
                "loudnorm=I=-16:TP=-2,afade=t=in:d=0.03", "-ar", 48000, "-ac", 1, out)
         texto = c["texto"].split()
         dur = c["fin"] - c["ini"]
         palabras += [{"palabra": w, "ini": t + 0.08 + dur * i / len(texto), "fin": t + 0.08 + dur * (i + 1) / len(texto),
                       "escena": 0} for i, w in enumerate(texto)]
-        piezas.append(out)
+        piezas += [out, sil]
+        t += duracion(out) + PAUSA
+    piezas = piezas[:-1] if piezas and piezas[-1] == sil else piezas
     lista = d / "lista.txt"
     lista.write_text("".join(f"file '{p}'\n" for p in piezas))
     ffmpeg("-f", "concat", "-safe", 0, "-i", lista, "-ar", 48000, "-ac", 1, d / "voz.wav")

@@ -14,8 +14,6 @@ tramos:
   - 189.3
 - - 205.2
   - 217.4
-- - 217.9
-  - 221.5
 - - 230.9
   - 247.3
 cierre:
@@ -230,10 +228,10 @@ cues:
   tarjeta: MASCULINIDAD TRADICIONAL
   fuente: APA, 2018
   dur: 7
-- en: 'Ojo: no es'
+- en: normas sociales
   yami: seria
   lado: der
-  hasta: tenga
+  hasta: tomar riesgos
 - en: El problema empieza
   img: balanza
   irl:
@@ -251,3 +249,8 @@ cues:
   yami: tierna
   lado: der
   hasta: hecho?
+- en: Si quieres todo el contexto
+  cta: 'VIDEO COMPLETO
+
+    EN YOUTUBE'
+  img: r_jason_pesca
