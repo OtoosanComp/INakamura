@@ -771,7 +771,7 @@ def _render_parte(args):
     ruta_conf, n, t0, t1, destino = args
     conf, datos, cues, subs = cargar(ruta_conf)
     d = SALIDA / conf["id"]
-    total = datos["duracion"] + 1.5
+    total = datos["duracion"] + conf.get("cola", 0.6 if VERTICAL else 1.5)
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
                           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
                           "-crf", "21", "-pix_fmt", "yuv420p", str(destino)], stdin=subprocess.PIPE)
@@ -828,7 +828,7 @@ def mezclar_audio(conf, d, cues, total):
 def video(ruta_conf, solo=None, sin_partes=False):
     conf, datos, cues, subs = cargar(ruta_conf)
     d = SALIDA / conf["id"]
-    total = datos["duracion"] + 1.5
+    total = datos["duracion"] + conf.get("cola", 0.6 if VERTICAL else 1.5)
     seg = conf.get("parte_seg", 15.0 if VERTICAL else PARTE_SEG)
     n = math.ceil(total / seg)
     trabajos = []
