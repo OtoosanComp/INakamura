@@ -29,8 +29,10 @@
   con crédito en pantalla y "© de sus respectivos autores" en la descripción (uso de comentario). Siguen prohibidas las
   fotos de víctimas, cuerpos, sangre o escenas del crimen.
 - **Reels que salen de un largo** (`produccion/reel_de_largo.py` + `largo.py` con `formato: vertical`): al final, después
-  de "¿Tú qué hubieras hecho?", va la voz reutilizable `assets/voces/cta-youtube.mp3` ("Si quieres todo el contexto, el
-  video completo está en mi canal de YouTube", se agrega sola) + letrero rojo `cta: "VIDEO COMPLETO\nEN YOUTUBE"`. ≤ 60 s.
+  de "¿Tú qué hubieras hecho?", va la voz reutilizable `assets/voces/cta-canal.mp3` ("Si quieres todo el contexto, busca
+  el video completo en Otoosantales", se agrega sola) + letrero cobrizo `cta: "VIDEO COMPLETO\nEN OTOOSANTALES"`. ≤ 60 s.
+  **No decir "YouTube" ni usar su rojo/logo en Facebook/Instagram** (Meta baja el alcance de lo que promociona otras
+  plataformas). `remate: youtube` (voz `cta-youtube.mp3` + letrero rojo) solo para Shorts que se suban a YouTube.
 - **Música en Reels y largos: `musica_lufs: -50`**, casi imperceptible, solo de fondo (a -29, -36 y -42 el usuario la oyó alta). La voz está bien así.
 - En general el formato del largo 02 v2 gustó: estructura, guion, Yami 2D + IRL estilo PNGtuber, chibi de censura.
 

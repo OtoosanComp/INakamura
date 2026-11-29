@@ -18,8 +18,14 @@ import yaml
 from comun import RAIZ, SALIDA, duracion, ffmpeg
 
 PAUSA = 0.32
-REMATE = {"archivo": "cta-youtube.mp3", "ini": 0.08, "fin": 4.6,
-          "texto": "Si quieres todo el contexto, el video completo está en mi canal de YouTube."}
+# Facebook/Instagram bajan el alcance de lo que promociona otras plataformas: el remate NO dice "YouTube".
+# (`cta-youtube.mp3` queda solo para Shorts de YouTube: `remate: youtube` en el YAML.)
+REMATES = {
+    "neutro": {"archivo": "cta-canal.mp3", "ini": 0.05, "fin": 4.55,
+               "texto": "Si quieres todo el contexto, busca el video completo en Otoosantales."},
+    "youtube": {"archivo": "cta-youtube.mp3", "ini": 0.08, "fin": 4.6,
+                "texto": "Si quieres todo el contexto, el video completo está en mi canal de YouTube."},
+}
 
 
 def main(ruta):
@@ -49,8 +55,8 @@ def main(ruta):
         piezas += [out, sil]
     cierres = conf.get("cierre") or []
     cierres = [cierres] if isinstance(cierres, dict) else list(cierres)
-    if conf.get("remate_youtube", True):   # Reels sacados de un largo: invitan al video completo
-        cierres.append(REMATE)
+    if conf.get("remate", "neutro"):   # Reels sacados de un largo: invitan al video completo
+        cierres.append(REMATES[conf.get("remate", "neutro")])
     for n, c in enumerate(cierres):
         out = d / f"cierre{n}.wav"
         ffmpeg("-ss", c["ini"] - 0.08, "-to", c["fin"] + 0.25, "-i", RAIZ / "assets" / "voces" / c["archivo"], "-af",

@@ -620,11 +620,12 @@ def cta(f, c, t):
         tw = max(fz.getbbox(l)[2] for l in lineas)
         lh = fz.size + 16
         w, h = tw + 220, lh * len(lineas) + 60
-        im = _redondeada(w, h, 36, (255, 0, 51, 240))
+        color = (255, 0, 51) if "YOUTUBE" in c["cta"].upper() else COBRE
+        im = _redondeada(w, h, 36, color + (240,))
         d = ImageDraw.Draw(im)
         cx, cy, r = 95, h // 2, 48
         d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(255, 255, 255))
-        d.polygon([(cx - 16, cy - 24), (cx - 16, cy + 24), (cx + 26, cy)], fill=(255, 0, 51))
+        d.polygon([(cx - 16, cy - 24), (cx - 16, cy + 24), (cx + 26, cy)], fill=color)
         for i, l in enumerate(lineas):
             d.text((175, 30 + i * lh), l, font=fz, fill=(255, 255, 255))
         _cache[k] = im
