@@ -4,7 +4,7 @@ de: largo01-gta6
 formato: vertical
 subs_dinamicos: true
 musica: assets/musica/tense-bassline.mp3
-musica_lufs: -42
+musica_lufs: -50
 portada_t: 0.6
 titulo: 'Lucia no quiere dinero: quiere control'
 tramos:

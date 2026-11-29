@@ -31,7 +31,7 @@
 - **Reels que salen de un largo** (`produccion/reel_de_largo.py` + `largo.py` con `formato: vertical`): al final, después
   de "¿Tú qué hubieras hecho?", va la voz reutilizable `assets/voces/cta-youtube.mp3` ("Si quieres todo el contexto, el
   video completo está en mi canal de YouTube", se agrega sola) + letrero rojo `cta: "VIDEO COMPLETO\nEN YOUTUBE"`. ≤ 60 s.
-- **Música en Reels: `musica_lufs: -42`** (a -29 y -36 el usuario la oyó alta). La voz está bien así.
+- **Música en Reels y largos: `musica_lufs: -50`**, casi imperceptible, solo de fondo (a -29, -36 y -42 el usuario la oyó alta). La voz está bien así.
 - En general el formato del largo 02 v2 gustó: estructura, guion, Yami 2D + IRL estilo PNGtuber, chibi de censura.
 
 Rama `proyecto-meta` del repo OtoosanComp/INakamura (rama huérfana, separada del POS). El usuario trabaja **solo desde el
