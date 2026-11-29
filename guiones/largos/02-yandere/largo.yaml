@@ -4,7 +4,7 @@ id: largo02-yandere
 guion: guion-voz.md
 voz: [assets/voces/largo02-montaje.mp3]
 musica: assets/musica/tense-bassline.mp3
-musica_lufs: -29
+musica_lufs: -50
 portada_t: 3.0
 subs_dinamicos: true
 relleno:   # si pasan > ~6 s sin cambio visual, entra Yami IRL / Yami 2D / cosplay

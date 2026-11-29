@@ -33,6 +33,9 @@
   el video completo en Otoosantales", se agrega sola) + letrero cobrizo `cta: "VIDEO COMPLETO\nEN OTOOSANTALES"`. ≤ 60 s.
   **No decir "YouTube" ni usar su rojo/logo en Facebook/Instagram** (Meta baja el alcance de lo que promociona otras
   plataformas). `remate: youtube` (voz `cta-youtube.mp3` + letrero rojo) solo para Shorts que se suban a YouTube.
+- **Outro de marca en TODOS los Reels y largos** (29-nov): logo OtooTales con el gato, 10 s (`assets/outro/`, sin la
+  marca de CapCut, recortado en círculo). `largo.py` lo pega solo (`outro: false` lo quita); en el outro la música sube a
+  `outro_lufs: -30`. Así los Reels quedan en ~66–70 s (contenido ≤ 60 s + outro) y pasan del minuto para TikTok.
 - **Música en Reels y largos: `musica_lufs: -50`**, casi imperceptible, solo de fondo (a -29, -36 y -42 el usuario la oyó alta). La voz está bien así.
 - En general el formato del largo 02 v2 gustó: estructura, guion, Yami 2D + IRL estilo PNGtuber, chibi de censura.
 

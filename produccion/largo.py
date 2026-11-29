@@ -827,18 +827,34 @@ def musica_en_bucle(origen, total, destino, cruce=2.5):
     sf.write(str(destino), out * fade, sr)
 
 
+def ruta_outro(conf):
+    """Outro de marca (logo OtooTales con el gato, 10 s, sin audio). `outro: false` en el YAML lo quita."""
+    if conf.get("outro", True) is False:
+        return None
+    r = RAIZ / "assets" / "outro" / ("outro-vertical.mp4" if VERTICAL else "outro-horizontal.mp4")
+    return r if r.exists() else None
+
+
 def mezclar_audio(conf, d, cues, total):
     import audio
     from render import normalizar
     vn = d / "voz_n.wav"
     normalizar(d / "voz.wav", vn, -16)
     mus = d / "musica.wav"
+    outro = ruta_outro(conf)
+    extra = duracion(outro) if outro else 0.0
     if conf.get("musica"):
-        musica_en_bucle(RAIZ / conf["musica"], total, mus)
+        musica_en_bucle(RAIZ / conf["musica"], total + extra, mus)
     else:
-        audio.musica(total, mus)
+        audio.musica(total + extra, mus)
     mn = d / "musica_n.wav"
     normalizar(mus, mn, conf.get("musica_lufs", -29))
+    if outro:   # en el outro ya no hay voz: la música sube (≈ -22 LUFS) y se desvanece al final
+        sube = 10 ** ((conf.get("outro_lufs", -30) - conf.get("musica_lufs", -29)) / 20)
+        tmp = d / "musica_outro.wav"
+        ffmpeg("-i", mn, "-af", f"volume='if(lt(t,{total:.3f}),1,1+({sube:.3f}-1)*min((t-{total:.3f})/0.8,1))':eval=frame",
+               tmp)
+        tmp.replace(mn)
     fx = d / "efectos.wav"
     capitulos = [0.0] + [c["t"] for c in cues if c.get("capitulo")]
     entradas = [c["t"] for c in cues if c.get("sticker") or c.get("yami") or c.get("irl") or c.get("rebote")]
@@ -848,7 +864,7 @@ def mezclar_audio(conf, d, cues, total):
     mezcla = d / "mezcla.wav"
     # la música baja ~6 dB cuando habla Yami (ducking) y vuelve en las pausas
     ffmpeg("-i", vn, "-i", mn, "-i", fxn, "-filter_complex",
-           "[0]asplit=2[v][sc];[1]aformat=channel_layouts=stereo[m];[sc]aformat=channel_layouts=stereo[sc2];"
+           "[0]asplit=2[v][sc];[1]aformat=channel_layouts=stereo[m];[sc]aformat=channel_layouts=stereo,apad[sc2];"
            "[m][sc2]sidechaincompress=threshold=0.02:ratio=4:attack=80:release=700:makeup=1[md];"
            "[v][md][2]amix=inputs=3:duration=longest:normalize=0", mezcla)
     final_a = d / "audio_final.wav"
@@ -875,7 +891,8 @@ def video(ruta_conf, solo=None, sin_partes=False):
                 print("parte", k, "lista", flush=True)
     final_a = mezclar_audio(conf, d, cues, total)
     lista = d / "video.txt"
-    lista.write_text("".join(f"file 'parte{i + 1}.mp4'\n" for i in range(n)))
+    outro = ruta_outro(conf)
+    lista.write_text("".join(f"file 'parte{i + 1}.mp4'\n" for i in range(n)) + (f"file '{outro}'\n" if outro else ""))
     salida = d / f"{conf['id']}_subtitulado.mp4"
     ffmpeg("-f", "concat", "-safe", 0, "-i", lista, "-i", final_a, "-map", "0:v", "-map", "1:a",
            "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", salida)
