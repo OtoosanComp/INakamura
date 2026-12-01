@@ -18,7 +18,7 @@
 > `assets/voces/largo02-montaje.mp3` → `largo.py largo.yaml voz|video`. Nuevos elementos en largo.py: `cosplay:` (foto
 > inclinada), `portada:` (portada oficial chica), `irl: [caras]` (Yami realista estilo PNGtuber, rebota con la voz),
 > fondos verticales de Reels se recortan a 16:9. Cosplays con escote: chibi "¡Tsuki, tápate!" (`personajes/yami/chibi/`).
-> De él salen r6 (ranking mundial) y r7 (videojuegos), se suben el lunes. Eslogan: "Ven, no tengas miedo… yo te explico."
+> De él salen r6 (ranking mundial) y r7 (videojuegos): ENTREGADOS (`guiones/largos/02-yandere/reels/`). Eslogan: "Ven, no tengas miedo… yo te explico."
 > Los Reels siguen en la rama `proyecto-meta`; al terminar un largo, fusionar aquí → proyecto-meta si hace falta.
 
 ## Notas del usuario para los siguientes largos y Reels (28-nov, tras revisar el largo 02 v2)
@@ -37,6 +37,14 @@
   marca de CapCut, recortado en círculo). `largo.py` lo pega solo (`outro: false` lo quita); en el outro la música sube a
   `outro_lufs: -30`. Así los Reels quedan en ~66–70 s (contenido ≤ 60 s + outro) y pasan del minuto para TikTok.
 - **Música en Reels y largos: `musica_lufs: -50`**, casi imperceptible, solo de fondo (a -29, -36 y -42 el usuario la oyó alta). La voz está bien así.
+- **Aprendizajes del análisis de YouTube Studio al largo de GTA (1-dic; promedio de vista: 7 s):**
+  1. **Gancho:** el tema (nombre del juego/anime/caso) se dice en la PRIMERA frase y desde el cuadro 0 se ve una imagen
+     reconocible del tema (arte oficial/portada). Nada de reflexión genérica de 18 s ni fotos que no correspondan
+     (en GTA salió Vinewood = Los Santos, no Vice City).
+  2. **Avisos cortos:** spoilers + "no es diagnóstico" en UNA frase hablada (≤ 5 s); el resto como rótulo en pantalla.
+  3. **Conceptos densos:** nunca > 10–12 s con la misma imagen; los términos clave aparecen uno por uno al decirlos
+     (p. ej. PREVISIBILIDAD → FIABILIDAD → FE), con zoom lento.
+  4. Ya aplicado desde el largo 02: subtítulos dinámicos, relleno, Yami IRL/2D, fondos representativos.
 - En general el formato del largo 02 v2 gustó: estructura, guion, Yami 2D + IRL estilo PNGtuber, chibi de censura.
 
 Rama `proyecto-meta` del repo OtoosanComp/INakamura (rama huérfana, separada del POS). El usuario trabaja **solo desde el
