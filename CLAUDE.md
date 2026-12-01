@@ -45,6 +45,9 @@
   3. **Conceptos densos:** nunca > 10–12 s con la misma imagen; los términos clave aparecen uno por uno al decirlos
      (p. ej. PREVISIBILIDAD → FIABILIDAD → FE), con zoom lento.
   4. Ya aplicado desde el largo 02: subtítulos dinámicos, relleno, Yami IRL/2D, fondos representativos.
+- **Etiquetas discutidas** (1-dic, comentario en YouTube: "Kurumi no es yandere"): antes de meter a un personaje en un
+  ranking/lista, revisar si la etiqueta se debate; si sí, decirlo ("las que los fans llaman…", "¿cuenta?") y ponerlo en
+  pantalla (`fuente: "¿Yandere? Los fans lo debaten"`). Kurumi: su obsesión por Shido es más por su poder que por amor.
 - En general el formato del largo 02 v2 gustó: estructura, guion, Yami 2D + IRL estilo PNGtuber, chibi de censura.
 
 Rama `proyecto-meta` del repo OtoosanComp/INakamura (rama huérfana, separada del POS). El usuario trabaja **solo desde el
