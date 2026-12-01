@@ -1,0 +1,293 @@
+# Reel cortado del largo 02 (yandere) — La yandere #1 del mundo (con datos). Sin voz nueva.
+id: r6-ranking-mundial
+de: largo02-yandere
+formato: vertical
+subs_dinamicos: true
+musica: assets/musica/tense-bassline.mp3
+musica_lufs: -50
+portada_t: 0.6
+titulo: 'La yandere #1 del mundo (con datos)'
+tramos:
+- - 149.4
+  - 154.8
+- - 179.0
+  - 214.1
+- - 214.9
+  - 225.4
+cierre:
+  archivo: r1-ingrid-toma1.mp3
+  ini: 53.12
+  fin: 53.96
+  texto: ¿Tú qué hubieras hecho?
+imagenes:
+  corazon:
+    archivo: assets/fondos/corazon-cadena.jpg
+    llenar: false
+  diario:
+    archivo: assets/fondos/diario-rosa.jpg
+  siluetas:
+    archivo: assets/fondos/dos-siluetas.jpg
+  lluvia:
+    archivo: assets/fondos/estacion-lluvia.jpg
+  fiordo:
+    archivo: assets/fondos/fiordo-barco.jpg
+  mar:
+    archivo: assets/fondos/mar-noche.jpg
+  paraguas:
+    archivo: assets/fondos/paraguas.jpg
+  pasillo:
+    archivo: assets/fondos/pasillo-rumores.jpg
+  salon:
+    archivo: assets/fondos/salon-vacio.jpg
+  tele:
+    archivo: assets/fondos/tele-antigua.jpg
+    llenar: false
+  telefono:
+    archivo: assets/fondos/telefono-noche.jpg
+    llenar: false
+  corona:
+    archivo: assets/fondos/corona.jpg
+    llenar: false
+  podio:
+    archivo: assets/fondos/podio.jpg
+    llenar: false
+  azucar:
+    archivo: assets/fondos/azucar.jpg
+  juno:
+    archivo: assets/fondos/diosa-juno.jpg
+    llenar: false
+  ysim:
+    archivo: assets/fondos/yandere-sim.jpg
+    llenar: false
+  kotonoha:
+    archivo: assets/fondos/kotonoha-retrato.jpg
+  calle:
+    archivo: assets/fondos/h-calle-noche-japon.jpg
+  leyes:
+    archivo: assets/fondos/h-leyes.jpg
+  cine:
+    archivo: assets/fondos/h-cine-vacio.jpg
+  monitor:
+    archivo: assets/fondos/h-monitor-monika.jpg
+  celular:
+    archivo: assets/fondos/h-celular-mapa.jpg
+  gamer:
+    archivo: assets/fondos/h-cuarto-gamer.jpg
+  ventana:
+    archivo: assets/fondos/h-ojos-ventana.jpg
+  libros:
+    archivo: assets/fondos/h-libros-psicologia.jpg
+  libreta:
+    archivo: assets/fondos/h-libreta-nombre.jpg
+  consultorio:
+    archivo: assets/fondos/h-consultorio.jpg
+  periodico:
+    archivo: assets/fondos/h-periodico.jpg
+  juzgado:
+    archivo: assets/fondos/h-juzgado.jpg
+  comisaria:
+    archivo: assets/fondos/h-comisaria.jpg
+  mensajes:
+    archivo: assets/fondos/h-mensajes.jpg
+  yami_noche:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-real-noche.jpg
+  c_yuno:
+    archivo: personajes/gemelas/cosplay/yami-yuno.png
+  c_yuno2:
+    archivo: personajes/gemelas/cosplay/yami-yuno-anime-amplia.jpg
+  c_toga:
+    archivo: personajes/gemelas/cosplay/yami-toga.png
+  c_mikasa:
+    archivo: personajes/gemelas/cosplay/tsuki-mikasa.png
+  c_satou:
+    archivo: personajes/gemelas/cosplay/tsuki-satou.png
+  c_selfie:
+    archivo: personajes/gemelas/cosplay/gemelas-selfie.png
+  c_kurumi:
+    archivo: personajes/gemelas/cosplay/tsuki-kurumi-amplia-censura.jpg
+  c_kurumi2:
+    archivo: personajes/gemelas/cosplay/tsuki-kurumi2-amplia-censura.jpg
+  c_lucy:
+    archivo: personajes/gemelas/cosplay/tsuki-lucy-amplia.jpg
+  c_albedo:
+    archivo: personajes/gemelas/cosplay/tsuki-albedo-amplia.jpg
+  c_monika:
+    archivo: personajes/gemelas/cosplay/yami-monika-amplia.jpg
+  c_mita:
+    archivo: personajes/gemelas/cosplay/tsuki-mita-amplia.jpg
+  c_esdeath:
+    archivo: personajes/gemelas/cosplay/tsuki-esdeath-censura.jpg
+  hd_seria:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-seria.jpg
+  hd_seria2:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-seria2.jpg
+  hd_seria3:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-seria3.jpg
+  hd_sonrisa:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-sonrisa.jpg
+  hd_sonrisa2:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-sonrisa2.jpg
+  i_neutral:
+    archivo: personajes/yami/irl/stickers/irl-neutral.jpg
+  i_risa:
+    archivo: personajes/yami/irl/stickers/irl-risa.jpg
+  i_pensativa:
+    archivo: personajes/yami/irl/stickers/irl-pensativa.jpg
+  i_burlona:
+    archivo: personajes/yami/irl/stickers/irl-burlona.jpg
+  i_sorpresa:
+    archivo: personajes/yami/irl/stickers/irl-sorpresa.jpg
+  i_maliciosa:
+    archivo: personajes/yami/irl/stickers/irl-maliciosa.jpg
+  s_guino:
+    archivo: personajes/yami/irl/stickers/guino.jpg
+  s_risa:
+    archivo: personajes/yami/irl/stickers/risa.jpg
+  s_sorpresa:
+    archivo: personajes/yami/irl/stickers/sorpresa.jpg
+  s_puchero:
+    archivo: personajes/yami/irl/stickers/puchero.jpg
+  s_enojada:
+    archivo: personajes/yami/irl/stickers/enojada.jpg
+  s_leyendo:
+    archivo: personajes/yami/irl/stickers/leyendo.jpg
+  s_gato:
+    archivo: personajes/yami/irl/stickers/gato.jpg
+  s_shh:
+    archivo: personajes/yami/irl/stickers/shh.jpg
+  s_selfie:
+    archivo: personajes/yami/irl/selfie-guino.jpg
+  s_mejilla:
+    archivo: personajes/yami/irl/stickers/mejilla.jpg
+  s_corazones:
+    archivo: personajes/yami/irl/stickers/corazones.jpg
+  s_llora:
+    archivo: personajes/yami/irl/stickers/llora.jpg
+  p_school:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx756-XAbKbFaUTDiA.jpg
+    nombre: school-days.jpg
+    titulo: SCHOOL DAYS
+  p_mirai:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx10620-dUZeNej0W4QN.png
+    nombre: mirai-nikki.png
+    titulo: MIRAI NIKKI
+  p_mha:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21459-nYh85uj2Fuwr.jpg
+    nombre: mha.jpg
+    titulo: MY HERO ACADEMIA
+  p_hsl:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101351-TWLbnRdE1tBI.jpg
+    nombre: hsl.jpg
+    titulo: HAPPY SUGAR LIFE
+  p_aot:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg
+    nombre: aot.jpg
+    titulo: ATTACK ON TITAN
+  p_elfen:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx226-MibyRKhIrnTe.png
+    nombre: elfen-lied.png
+    titulo: ELFEN LIED
+  p_dal:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx15583-Sxd2J4RJdRhj.jpg
+    nombre: date-a-live.jpg
+    titulo: DATE A LIVE
+  p_akame:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20613-HXHpec4bemk5.jpg
+    nombre: akame.jpg
+    titulo: AKAME GA KILL!
+  p_overlord:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20832-vUNm5zrYWifc.jpg
+    nombre: overlord.jpg
+    titulo: OVERLORD
+  p_ddlc:
+    url: https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/698780/header.jpg
+    nombre: ddlc.jpg
+    titulo: DOKI DOKI LITERATURE CLUB
+    ancho: 300
+  p_miside:
+    url: https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2527500/header.jpg
+    nombre: miside.jpg
+    titulo: MISIDE
+    ancho: 300
+cues:
+- en: ¿La yandere más popular
+  img: corona
+  gancho: 'LA YANDERE #1
+
+    DEL MUNDO'
+  dur_gancho: 3.0
+- en: Primer lugar
+  img: podio
+  cosplay: c_yuno2
+  lado_cosplay: izq
+  inclina: -4
+  dur_cosplay: 4.5
+  portada: p_mirai
+  dur_portada: 4
+  tarjeta: '#1 YUNO · 29,479'
+  dur: 4
+- en: 'Segundo:'
+  cosplay: c_kurumi
+  lado_cosplay: der
+  inclina: 5
+  dur_cosplay: 8.5
+  rebote: true
+  portada: p_dal
+  dur_portada: 8
+  tarjeta: '#2 KURUMI · 23,487'
+  dur: 8
+- en: 'Tercero:'
+  cosplay: c_lucy
+  lado_cosplay: izq
+  inclina: -4
+  dur_cosplay: 4.2
+  portada: p_elfen
+  dur_portada: 4
+  tarjeta: '#3 LUCY · 13,636'
+  dur: 4
+- en: 'Cuarto:'
+  cosplay: c_esdeath
+  lado_cosplay: der
+  inclina: 4
+  dur_cosplay: 3.8
+  rebote: true
+  portada: p_akame
+  dur_portada: 3.6
+  tarjeta: '#4 ESDEATH · 12,537'
+  dur: 3.6
+- en: 'Y quinto:'
+  cosplay: c_albedo
+  lado_cosplay: izq
+  inclina: -4
+  dur_cosplay: 8
+  portada: p_overlord
+  dur_portada: 7.5
+  tarjeta: '#5 ALBEDO · 8,840'
+  dur: 7.5
+- en: Eso no es amor
+  img: corazon
+  irl:
+  - i_risa
+  - i_burlona
+  hasta: primera actualización
+- en: Y el dato que más
+  img: kotonoha
+  tarjeta: KOTONOHA · 1,441
+  fuente: La más famosa… no la más querida
+  dur: 8
+- en: Querida…
+  sticker: s_puchero
+  dur_sticker: 2.2
+- en: ¿Tú qué hubieras hecho?
+  gancho: '¿TÚ QUÉ
+
+    HUBIERAS HECHO?'
+  dur_gancho: 2.2
+  yami: tierna
+  lado: der
+  hasta: hecho?
+- en: Si quieres todo el contexto
+  cta: 'VIDEO COMPLETO
+
+    EN OTOOSANTALES'
+  img: corazon

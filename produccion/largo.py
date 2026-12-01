@@ -257,7 +257,7 @@ def render_bloque(b, activa, tam):
     return out
 
 
-def subtitulo_dinamico(f, bloques, t, izq_ocupado, der_ocupado):
+def subtitulo_dinamico(f, bloques, t, izq_ocupado, der_ocupado, hay_foto=False):
     for b in bloques:
         if b["ini"] <= t < b["fin"]:
             break
@@ -265,7 +265,8 @@ def subtitulo_dinamico(f, bloques, t, izq_ocupado, der_ocupado):
         return
     activa = max([i for i, p in enumerate(b["pal"]) if p["ini"] - 0.05 <= t] or [0])
     if VERTICAL:
-        cx, cy, tam = W // 2, (790 if (izq_ocupado or der_ocupado) else 1150), 74
+        cy = 1250 if hay_foto else (790 if (izq_ocupado or der_ocupado) else 1150)
+        cx, tam = W // 2, 74
     elif izq_ocupado and der_ocupado:
         cx, cy, tam = W // 2, H - 95, 44
     elif der_ocupado:
@@ -552,7 +553,9 @@ def portada(f, c, t, conf):
                                  fill=(255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0))
         _cache[k] = out
     im = _cache[k]
-    if c.get("cosplay") and c.get("lado_cosplay", "izq") == "izq":   # no encimar con la foto de cosplay
+    if VERTICAL:
+        f.alpha_composite(con_alfa(im, a), (int(W - im.width - 20 + 40 * (1 - a)), TOP - 10))
+    elif c.get("cosplay") and c.get("lado_cosplay", "izq") == "izq":   # no encimar con la foto de cosplay
         f.alpha_composite(con_alfa(im, a), (int(W - im.width - 20 + 40 * (1 - a)), BASE - im.height - 100))
     else:
         f.alpha_composite(con_alfa(im, a), (int(20 - 40 * (1 - a)), BASE - im.height - 100))
@@ -713,7 +716,7 @@ def cuadro(t, conf, cues, subs, total, d_out=None, palabras=None):
     cred = conf["imagenes"][c["img"]].get("credito")
     f.alpha_composite(vineta())
     hay_capitulo = False
-    izq = der = False
+    izq = der = hay_foto = False
     for c in cues:
         if c.get("capitulo") and c["t"] <= t < c["t"] + c.get("dur", 3.2):
             capitulo(f, c, t, conf)
@@ -741,6 +744,7 @@ def cuadro(t, conf, cues, subs, total, d_out=None, palabras=None):
             f.alpha_composite(im, (x, y))
         if c.get("cosplay") and c["t"] <= t < c["t"] + c.get("dur_cosplay", 6.0):
             izq, der = (True, der) if c.get("lado_cosplay", "izq") == "izq" else (izq, True)
+            hay_foto = True
             cosplay(f, c, t, conf)
         if c.get("portada") and c["t"] <= t < c["t"] + c.get("dur_portada", 5.0):
             portada(f, c, t, conf)
@@ -776,7 +780,7 @@ def cuadro(t, conf, cues, subs, total, d_out=None, palabras=None):
         credito(f, cred)
     if not hay_capitulo:
         if conf.get("subs_dinamicos"):
-            subtitulo_dinamico(f, subs, t, izq, der)
+            subtitulo_dinamico(f, subs, t, izq, der, hay_foto)
         else:
             for s in subs:
                 if s["ini"] <= t < s["fin"]:
