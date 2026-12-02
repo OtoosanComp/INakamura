@@ -35,7 +35,7 @@ def aplicar_formato(conf):
     COLORES = bool(conf.get("colores", False))
     if conf.get("formato") == "vertical":
         W, H, VERTICAL = 1080, 1920, True
-        BASE, TOP, CY_FOTO, ALTO_COS, ALTO_YAMI = 1440, 230, int(1920 * 0.36), 760, 560
+        BASE, TOP, CY_FOTO, ALTO_COS, ALTO_YAMI = 1440, 230, 770, 760, 560
 PARTE_SEG = 120.0
 FUNDIDO = 0.6
 PAUSA_ENTRE_PARTES = 0.7
@@ -268,7 +268,7 @@ def subtitulo_dinamico(f, bloques, t, izq_ocupado, der_ocupado, hay_foto=False):
         return
     activa = max([i for i, p in enumerate(b["pal"]) if p["ini"] - 0.05 <= t] or [0])
     if VERTICAL:
-        cy = 1250 if hay_foto else (790 if (izq_ocupado or der_ocupado) else 1150)
+        cy = 1290 if hay_foto else (610 if (izq_ocupado or der_ocupado) else 1150)
         cx, tam = W // 2, 74
     elif izq_ocupado and der_ocupado:
         cx, cy, tam = W // 2, H - 95, 44

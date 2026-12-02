@@ -1,0 +1,153 @@
+# Reel 8 — No son yandere (Yumeko y Kurumi). Voz ElevenLabs 1 toma. Colores nuevos.
+id: r8-no-son-yandere
+guion: guion-voz.md
+voz:
+- assets/voces/r8-no-son-yandere.mp3
+formato: vertical
+subs_dinamicos: true
+colores: true
+musica: assets/musica/tense-bassline.mp3
+musica_lufs: -50
+portada_t: 0.6
+imagenes:
+  corazon:
+    archivo: assets/fondos/corazon-cadena.jpg
+    llenar: false
+  siluetas:
+    archivo: assets/fondos/dos-siluetas.jpg
+  diario:
+    archivo: assets/fondos/diario-rosa.jpg
+  gamer:
+    archivo: assets/fondos/h-cuarto-gamer.jpg
+  yami_noche:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-real-noche.jpg
+  c_kurumi:
+    archivo: personajes/gemelas/cosplay/tsuki-kurumi-amplia-censura.jpg
+  c_kurumi2:
+    archivo: personajes/gemelas/cosplay/tsuki-kurumi2-amplia-censura.jpg
+  i_neutral:
+    archivo: personajes/yami/irl/stickers/irl-neutral.jpg
+  i_risa:
+    archivo: personajes/yami/irl/stickers/irl-risa.jpg
+  i_pensativa:
+    archivo: personajes/yami/irl/stickers/irl-pensativa.jpg
+  i_burlona:
+    archivo: personajes/yami/irl/stickers/irl-burlona.jpg
+  i_sorpresa:
+    archivo: personajes/yami/irl/stickers/irl-sorpresa.jpg
+  i_maliciosa:
+    archivo: personajes/yami/irl/stickers/irl-maliciosa.jpg
+  s_guino:
+    archivo: personajes/yami/irl/stickers/guino.jpg
+  s_risa:
+    archivo: personajes/yami/irl/stickers/risa.jpg
+  s_sorpresa:
+    archivo: personajes/yami/irl/stickers/sorpresa.jpg
+  s_shh:
+    archivo: personajes/yami/irl/stickers/shh.jpg
+  s_gato:
+    archivo: personajes/yami/irl/stickers/gato.jpg
+  p_dal:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx15583-Sxd2J4RJdRhj.jpg
+    nombre: date-a-live.jpg
+    titulo: DATE A LIVE
+  libros:
+    archivo: assets/fondos/h-libros-psicologia.jpg
+  telefono:
+    archivo: assets/fondos/telefono-noche.jpg
+    llenar: false
+  c_yumeko_yami:
+    archivo: personajes/gemelas/cosplay/yami-yumeko.jpg
+  c_yumeko_tsuki:
+    archivo: personajes/gemelas/cosplay/tsuki-yumeko.jpg
+  p_kakegurui:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b98314-TSJykxVwCCQN.jpg
+    nombre: kakegurui.jpg
+    titulo: KAKEGURUI
+cues:
+- seccion: 0
+  img: siluetas
+  gancho: '¡NO SON
+
+    YANDERE!'
+  dur_gancho: 3.2
+- en: yo también caí
+  sticker: s_risa
+  dur_sticker: 2.4
+- en: Ven, no tengas miedo
+  img: yami_noche
+  yami: seria
+  lado: der
+  hasta: yo te explico
+- en: La regla es simple
+  img: corazon
+  tarjeta: YANDERE = LOCURA POR AMOR
+  fuente: Obsesión romántica + celos
+  dur: 7
+- en: Si la locura viene
+  irl:
+  - i_pensativa
+  - i_neutral
+  hasta: tipo de personaje
+- en: 'Uno: Yumeko'
+  img: gamer
+  cosplay: c_yumeko_yami
+  lado_cosplay: izq
+  inclina: -4
+  dur_cosplay: 6
+  portada: p_kakegurui
+  dur_portada: 6
+  tarjeta: '#1 YUMEKO JABAMI'
+  fuente: Kakegurui
+  dur: 6
+- en: Pero… ¿celosa?
+  irl:
+  - i_sorpresa
+  - i_burlona
+  hasta: Jamás
+- en: Yumeko no está enamorada
+  cosplay: c_yumeko_tsuki
+  lado_cosplay: izq
+  inclina: 4
+  dur_cosplay: 5
+  tarjeta: 'SU OBSESIÓN: EL RIESGO'
+  dur: 5
+- en: 'Dos: Kurumi'
+  img: diario
+  cosplay: c_kurumi
+  lado_cosplay: der
+  inclina: 5
+  dur_cosplay: 7
+  rebote: true
+  portada: p_dal
+  dur_portada: 6
+  tarjeta: '#2 KURUMI TOKISAKI'
+  fuente: Date A Live
+  dur: 6
+- en: menos "te amo"
+  yami: sorprendida
+  lado: der
+  hasta: para mí
+- en: Por eso en el fandom
+  cosplay: c_kurumi2
+  lado_cosplay: izq
+  inclina: -4
+  dur_cosplay: 5
+  tarjeta: SADODERE
+  fuente: 'Término de fans: disfruta provocar'
+  dur: 5
+- en: Son yandere honorarias
+  img: corazon
+  irl:
+  - i_maliciosa
+  - i_risa
+  hasta: no por requisitos
+- en: ¿A quién más
+  img: libros
+  gancho: '¿TE EXPLICO LAS
+
+    4 DERE CLÁSICAS?'
+  dur_gancho: 4.5
+  yami: tierna
+  lado: der
+  hasta: clásicas
