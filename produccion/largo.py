@@ -26,11 +26,13 @@ from comun import RAIZ, SALIDA, duracion, ffmpeg
 W, H, FPS = 1280, 720, 30
 # Disposición (se cambia con `formato: vertical` en el YAML → Reel 1080x1920 con zonas seguras)
 VERTICAL = False
+COLORES = False   # `colores: true` → subtítulos naranja/morado/azul y Yami con halo de color
 BASE, TOP, CY_FOTO, ALTO_COS = H, 40, H // 2 - 30, 560
 
 
 def aplicar_formato(conf):
-    global W, H, VERTICAL, BASE, TOP, CY_FOTO, ALTO_COS, ALTO_YAMI
+    global W, H, VERTICAL, BASE, TOP, CY_FOTO, ALTO_COS, ALTO_YAMI, COLORES
+    COLORES = bool(conf.get("colores", False))
     if conf.get("formato") == "vertical":
         W, H, VERTICAL = 1080, 1920, True
         BASE, TOP, CY_FOTO, ALTO_COS, ALTO_YAMI = 1440, 230, int(1920 * 0.36), 760, 560
@@ -214,7 +216,7 @@ def bloques_dinamicos(palabras, max_pal=3, max_chars=20):
         sig = palabras[i + 1] if i + 1 < len(palabras) else None
         if (sig is None or corte.search(p["palabra"]) or len(act) >= max_pal
                 or len(texto) + 1 + len(sig["palabra"]) > max_chars or sig["ini"] - p["fin"] > 0.5):
-            out.append({"pal": [dict(x) for x in act], "ini": act[0]["ini"], "fin": act[-1]["fin"]})
+            out.append({"pal": [dict(x) for x in act], "ini": act[0]["ini"], "fin": act[-1]["fin"], "n": len(out)})
             act = []
     for a, b in zip(out, out[1:]):
         if b["ini"] - a["fin"] < 1.2:   # en pausas cortas se queda el bloque anterior (sin pantalla vacía)
@@ -232,6 +234,7 @@ _fd = {}
 
 
 def render_bloque(b, activa, tam):
+    color = PALETA_SUBS[b.get("n", 0) % len(PALETA_SUBS)] if COLORES else NEON
     k = (id(b), activa, tam)
     if k in _cache:
         return _cache[k]
@@ -247,8 +250,8 @@ def render_bloque(b, activa, tam):
     x = 20
     for i, (pw, aw) in enumerate(zip(palabras, anchos)):
         if i == activa:
-            db.text((x, 8), pw, font=fz, fill=NEON + (255,))
-        d.text((x, 8), pw, font=fz, fill=NEON if i == activa else (255, 255, 255), stroke_width=max(4, tam // 12),
+            db.text((x, 8), pw, font=fz, fill=color + (255,))
+        d.text((x, 8), pw, font=fz, fill=color if i == activa else (255, 255, 255), stroke_width=max(4, tam // 12),
                stroke_fill=(0, 0, 0))
         x += aw + esp
     out = brillo.filter(ImageFilter.GaussianBlur(tam // 5))
@@ -407,15 +410,24 @@ def _redondeada(w, h, r, color):
     return m
 
 
-def tarjeta_imagen(im, alto=None, ancho=None, borde=COBRE, r=24, grosor=4):
-    """Foto en tarjeta redondeada con borde y sombra (RGBA)."""
+MORADO, CIAN = (186, 104, 255), (80, 200, 255)
+PALETA_SUBS = [NEON, MORADO, CIAN]   # la palabra activa va rotando de color por bloque
+
+
+def tarjeta_imagen(im, alto=None, ancho=None, borde=COBRE, r=24, grosor=4, brillo=None):
+    """Foto en tarjeta redondeada con borde y sombra (RGBA). `brillo` = color de un halo suave (neón) alrededor."""
     s = (alto / im.height) if alto else (ancho / im.width)
     im = im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.LANCZOS)
-    m = 24
+    m = 24 if not brillo else 40
     out = Image.new("RGBA", (im.width + 2 * m, im.height + 2 * m), (0, 0, 0, 0))
     sombra = Image.new("RGBA", out.size, (0, 0, 0, 0))
-    ImageDraw.Draw(sombra).rounded_rectangle((m, m + 8, m + im.width, m + im.height + 8), r, fill=(0, 0, 0, 170))
-    out.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(12)))
+    if brillo:
+        ImageDraw.Draw(sombra).rounded_rectangle((m - 6, m - 6, m + im.width + 6, m + im.height + 6), r + 6,
+                                                 fill=brillo + (200,))
+        out.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(18)))
+    else:
+        ImageDraw.Draw(sombra).rounded_rectangle((m, m + 8, m + im.width, m + im.height + 8), r, fill=(0, 0, 0, 170))
+        out.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(12)))
     mascara = _redondeada(im.width, im.height, r, (255, 255, 255, 255)).split()[3]
     out.paste(im, (m, m), mascara)
     ImageDraw.Draw(out).rounded_rectangle((m, m, m + im.width - 1, m + im.height - 1), r, outline=borde + (230,),
@@ -466,7 +478,8 @@ def yami_cara(expr, boca, parpadeo):
         nombre = "seria" + ("-habla" if boca else "") + ("-parpadeo" if parpadeo else "")
     k = ("yami", nombre)
     if k not in _cache:
-        _cache[k] = tarjeta_imagen(Image.open(LISTAS / f"{nombre}.png").convert("RGB"), alto=ALTO_YAMI)
+        _cache[k] = tarjeta_imagen(Image.open(LISTAS / f"{nombre}.png").convert("RGB"), alto=ALTO_YAMI,
+                                   **({"borde": MORADO, "brillo": MORADO} if COLORES else {}))
     return _cache[k]
 
 
@@ -568,7 +581,8 @@ def yami_irl(f, c, t, conf, energia):
     i = min(int((t - c["t"]) / c.get("cambio", 2.4)), len(caras) - 1)
     k = ("irl", caras[i])
     if k not in _cache:
-        _cache[k] = tarjeta_imagen(imagen(caras[i], conf), alto=ALTO_YAMI + 20, borde=(255, 255, 255), grosor=6)
+        _cache[k] = tarjeta_imagen(imagen(caras[i], conf), alto=ALTO_YAMI + 20, borde=(255, 255, 255), grosor=6,
+                                   brillo=CIAN if COLORES else None)
     im = _cache[k]
     a = entrada(t, c["t"], fin)
     s = 1.0 + 0.035 * min(energia, 1.2)

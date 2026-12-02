@@ -1,38 +1,25 @@
-# Reel 8 — "No son yandere" (respuesta al debate de Kurumi) · BORRADOR para aprobar
-Idea del usuario (guion base de Gemini), adaptado y verificado el 1-dic-2026. ≈ 55 s + outro. ≈ 760 créditos (1 toma).
+# Reel 8 — "No son yandere" (respuesta al debate de Kurumi) · v2 con más sabor, PARA APROBAR
+≈ 57 s + outro 10 s. ≈ 800 créditos (1 toma). Fuentes y verificación: ver abajo.
 
 ## Texto para la voz
-Dos de las yandere más famosas del anime… ni siquiera son yandere. Y sí: yo también caí.
+Dos de las yandere más famosas del anime… ni siquiera son yandere. Y sí: yo también caí redondita.
 Ven, no tengas miedo… yo te explico.
-Para ser yandere, la locura tiene que nacer del amor: obsesión romántica y celos. Si no, es otro arquetipo.
-Uno: Yumeko Jabami, de Kakegurui. Siempre sale en edits de yandere por esa mirada desquiciada. Pero… ¿alguna vez la
-viste celosa, o haciendo daño por amor? Nunca. Su obsesión no es una persona: es la adrenalina de apostarlo todo.
-Dos: Kurumi Tokisaki, de Date A Live. Aparece en casi todas las listas… pero, como dicen muchos fans, su interés por
-Shido empieza por su poder, no por amor. Por eso en el fandom le dicen sadodere, porque disfruta jugar con su presa…
-o yangire: violenta por su pasado y su misión, no por romance.
-El fandom las adoptó como yandere honorarias, por pura estética y carisma.
-¿A qué otro personaje meten en estas listas por error? Y dime… ¿quieres que te explique las cuatro "dere" clásicas, y
-de dónde salieron?
+La regla es simple: una yandere enloquece por amor. Obsesión romántica, celos… Si la locura viene de otro lado, es otro tipo de personaje.
+Uno: Yumeko Jabami, de Kakegurui. Su cara de "te voy a destruir" sale en todos los edits. Pero… ¿celosa? ¿Haciendo daño por amor? Jamás. Yumeko no está enamorada de nadie… está enamorada del riesgo.
+Dos: Kurumi Tokisaki, de Date A Live. Como dicen muchos fans, su interés por Shido empieza por su poder: menos "te amo"… y más "te quiero… para mí". Por eso en el fandom le dicen sadodere: disfruta jugar con su presa.
+Son yandere honorarias: entraron al club por estética, no por requisitos.
+¿A quién más meten en estas listas por error? Y dime… ¿te explico las cuatro "dere" clásicas?
 
-## Verificación (qué se puede decir y cómo)
-- Yandere = amor obsesivo/romántico que se vuelve enfermizo [pixiv: https://dic.pixiv.net/en/a/yandere ; Wikipedia Yandere].
-- Yumeko: su motor es la emoción de arriesgarlo todo, no el dinero ni el romance; la etiqueta yandere viene de fans/IA,
-  no del canon [https://en.wikipedia.org/wiki/List_of_Kakegurui_characters ; https://myanimelist.net/character/119413].
-- Kurumi: MAL la describe "muy obsesionada con Shido"; la objeción común es que su obsesión es por su poder, no amor
-  [https://thefilibusterblog.com/top-26-best-female-yandere-characters-in-anime/ ; https://myanimelist.net/character/70069].
-  → decir "como dicen muchos fans", no como hecho canónico.
-- Sadodere: SÍ existe, pero como término de fandom (sobre todo en inglés): "sado" + "dere", disfruta manipular/provocar
-  [https://honeysanime.com/what-is-sadodere-definition-meaning-it-hurts-so-good ; https://www.legit.ng/1347283-most-popular-dere-types-anime-manga-explained.html].
-  No aparece en la enciclopedia japonesa de pixiv → "en el fandom le dicen".
-- Yangire: término de fandom occidental (violento sin motivo romántico) [https://the-dere-types.fandom.com/wiki/Yandegire];
-  no se encontró definición japonesa → "en el fandom".
-- "Dere oficiales": NO existen; todas son jerga de fans. Las 4 clásicas: tsundere (la primera en popularizarse), kuudere,
-  dandere y yandere [https://www.cbr.com/anime-types-of-dere/ ; https://knowyourmeme.com/memes/dere ;
-  https://kotaku.com/how-to-identify-popular-japanese-character-types-1155221567]. Por eso la pregunta final dice
-  "las cuatro dere clásicas", no "las oficiales".
-- Quitado del guion de Gemini: "te han mentido", "domina todas las listas mundiales" (exagerado), "tsundere cuando se
-  enamora" (sin fuente).
+## Verificación
+- Yandere = locura por amor romántico obsesivo [https://dic.pixiv.net/en/a/yandere].
+- Yumeko: su motor es la emoción del riesgo, no el romance; "yandere" es etiqueta de fans [https://en.wikipedia.org/wiki/List_of_Kakegurui_characters].
+- Kurumi: obsesión con Shido (MAL); objeción común: es por su poder, no amor → "como dicen muchos fans"
+  [https://myanimelist.net/character/70069 ; https://thefilibusterblog.com/top-26-best-female-yandere-characters-in-anime/].
+- Sadodere: término de fandom (sobre todo en inglés), no japonés oficial → "en el fandom le dicen"
+  [https://honeysanime.com/what-is-sadodere-definition-meaning-it-hurts-so-good].
+- No hay "dere oficiales": son jerga de fans; las 4 clásicas: tsundere, kuudere, dandere, yandere [https://www.cbr.com/anime-types-of-dere/].
+- Se quitó "yangire" (término de fandom occidental, poco conocido) para no saturar.
 
 ## Imágenes
-Kurumi: cosplays de Tsuki con la chibi. Yumeko: portada oficial de Kakegurui (chica) + Yami IRL reaccionando
-(o cosplay de Yumeko si el usuario lo pide a GPT: uniforme rojo/negro, cabello negro largo, de busto, sin escote).
+Yumeko: cosplays de Yami y Tsuki (`yami-yumeko.jpg`, `tsuki-yumeko.jpg`, recortados sin falda/ligueros) + portada de Kakegurui.
+Kurumi: cosplays de Tsuki con la chibi. Colores: subtítulos naranja/morado/azul, Yami 2D con halo morado, IRL con halo azul.
