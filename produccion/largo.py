@@ -26,6 +26,7 @@ from comun import RAIZ, SALIDA, duracion, ffmpeg
 W, H, FPS = 1280, 720, 30
 # Disposición (se cambia con `formato: vertical` en el YAML → Reel 1080x1920 con zonas seguras)
 VERTICAL = False
+MARCA = True      # tipografía oficial: Dela Gothic One (títulos) + Mochiy Pop One (secundario); `marca: false` = Inter
 COLORES = False   # `colores: true` → subtítulos naranja/morado/azul y Yami con halo de color
 BASE, TOP, CY_FOTO, ALTO_COS = H, 40, H // 2 - 30, 560
 
@@ -33,6 +34,8 @@ BASE, TOP, CY_FOTO, ALTO_COS = H, 40, H // 2 - 30, 560
 def aplicar_formato(conf):
     global W, H, VERTICAL, BASE, TOP, CY_FOTO, ALTO_COS, ALTO_YAMI, COLORES
     COLORES = bool(conf.get("colores", False))
+    global MARCA
+    MARCA = bool(conf.get("marca", True))
     if conf.get("formato") == "vertical":
         W, H, VERTICAL = 1080, 1920, True
         BASE, TOP, CY_FOTO, ALTO_COS, ALTO_YAMI = 1440, 230, 770, 760, 560
@@ -45,6 +48,17 @@ COBRE = (232, 115, 74)
 
 def fuente(peso, tam):
     return ImageFont.truetype(str(FUENTES / f"InterDisplay-{peso}.otf"), tam)
+
+
+DELA, MOCHIY = "DelaGothicOne-Regular.ttf", "MochiyPopOne-Regular.ttf"
+
+
+def f_titulo(tam):
+    return ImageFont.truetype(str(FUENTES / DELA), tam) if MARCA else fuente("Black", tam)
+
+
+def f_suave(tam):
+    return ImageFont.truetype(str(FUENTES / MOCHIY), tam) if MARCA else fuente("SemiBold", tam)
 
 
 def suave(x):
@@ -442,7 +456,7 @@ def tarjeta(texto, sub=None):
     """Rótulo superior izquierdo: concepto en grande + fuente en chico."""
     k = (texto, sub)
     if k not in _tarjetas:
-        f1, f2 = fuente("Black", 40), fuente("SemiBold", 24)
+        f1, f2 = f_titulo(38), f_suave(23)
         w1 = f1.getbbox(texto)[2]
         w2 = f2.getbbox(sub)[2] if sub else 0
         w, h = max(w1, w2) + 56, 78 + (36 if sub else 0)
@@ -513,13 +527,22 @@ def capitulo(f, c, t, conf):
     if a > 0.05:
         capa = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         dc = ImageDraw.Draw(capa)
-        dc.text((x, 230), c.get("numero", ""), font=fuente("SemiBold", 30), fill=COBRE + (255,))
+        dc.text((x, 230), c.get("numero", ""), font=f_suave(30), fill=COBRE + (255,))
         y = 272
         for linea in c["capitulo"].split("\n"):
-            dc.text((x, y), linea, font=fuente("Black", 72), fill=(255, 255, 255, 255))
-            y += 82
+            if MARCA:
+                import marca
+                kk = ("capm", linea)
+                if kk not in _cache:
+                    _cache[kk] = marca.texto_marca(linea, DELA, 66, destello=False)
+                im_l = _cache[kk]
+                capa.alpha_composite(im_l, (x - 30, y - 34))
+                y += 86
+            else:
+                dc.text((x, y), linea, font=fuente("Black", 72), fill=(255, 255, 255, 255))
+                y += 82
         if c.get("sub"):
-            dc.text((x + 2, y + 12), c["sub"], font=fuente("SemiBold", 28), fill=(235, 200, 185, 255))
+            dc.text((x + 2, y + 12), c["sub"], font=f_suave(28), fill=(235, 200, 185, 255))
         dc.rectangle((x, 220, x + int(140 * suave(dt / 0.7)), 224), fill=COBRE + (255,))
         f.alpha_composite(con_alfa(capa, a))
     if c.get("retrato"):
@@ -562,7 +585,7 @@ def portada(f, c, t, conf):
         im = tarjeta_imagen(imagen(c["portada"], conf), ancho=d.get("ancho", 170), borde=COBRE, grosor=4, r=12)
         out = Image.new("RGBA", (max(im.width, 260), im.height + 40), (0, 0, 0, 0))
         out.alpha_composite(im)
-        ImageDraw.Draw(out).text((24, im.height - 14), d.get("titulo", ""), font=fuente("ExtraBold", 22),
+        ImageDraw.Draw(out).text((24, im.height - 14), d.get("titulo", ""), font=f_suave(20),
                                  fill=(255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0))
         _cache[k] = out
     im = _cache[k]
@@ -633,7 +656,7 @@ def cta(f, c, t):
     k = ("cta", c["cta"], W)
     if k not in _cache:
         lineas = c["cta"].split("\n")
-        fz = fuente("Black", 70 if VERTICAL else 52)
+        fz = f_titulo(64 if VERTICAL else 48)
         tw = max(fz.getbbox(l)[2] for l in lineas)
         lh = fz.size + 16
         w, h = tw + 220, lh * len(lineas) + 60
@@ -659,6 +682,22 @@ def gancho(f, c, t):
     dur = c.get("dur_gancho", 3.0)
     a = entrada(t, c["t"], c["t"] + dur, 0.2, 0.3)
     k = ("gancho", c["gancho"], W)
+    if k not in _cache and MARCA:
+        import marca
+        piezas = []
+        for i, l in enumerate(c["gancho"].split("\n")):
+            deg = marca.YAMI if i % 2 else [(255, 255, 255), (235, 225, 255)]
+            pz = marca.texto_marca(l, DELA, 96 if VERTICAL else 70, degradado=deg, destello=(i % 2 == 1))
+            if pz.width > W - 20:
+                pz = pz.resize((W - 20, int(pz.height * (W - 20) / pz.width)), Image.LANCZOS)
+            piezas.append(pz)
+        alto = sum(int(p.height * 0.78) for p in piezas) + 40
+        capa = Image.new("RGBA", (W, alto), (0, 0, 0, 0))
+        y = 0
+        for pz in piezas:
+            capa.alpha_composite(pz, ((W - pz.width) // 2, y))
+            y += int(pz.height * 0.78)
+        _cache[k] = capa
     if k not in _cache:
         lineas = c["gancho"].split("\n")
         tam = 84 if VERTICAL else 64
@@ -677,9 +716,9 @@ def gancho(f, c, t):
     if dt < 0.18:
         s = 0.8 + 0.2 * suave(dt / 0.18)
         im2 = im.resize((int(im.width * s), int(im.height * s)))
-        f.alpha_composite(con_alfa(im2, a), ((W - im2.width) // 2, TOP + 20))
+        f.alpha_composite(con_alfa(im2, a), ((W - im2.width) // 2, TOP - (30 if MARCA else -20)))
     else:
-        f.alpha_composite(con_alfa(im, a), (0, TOP + 20))
+        f.alpha_composite(con_alfa(im, a), (0, TOP - (30 if MARCA else -20)))
 
 
 _fs = None

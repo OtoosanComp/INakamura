@@ -52,6 +52,11 @@
   halo morado, Yami IRL con halo azul. Usarlo en todo lo nuevo. Guiones con más sabor (humor ligero, frases con chispa),
   sin perder la verificación. Reel 8 "No son yandere" (Yumeko/Kurumi): entregado; pregunta final abre el tema de las
   4 "dere" clásicas (posible largo). La voz larga se ajusta quitando pausas > 0.38 s antes que acelerar.
+- **Tipografía OFICIAL de la marca (2-dic):** A = **Dela Gothic One** (títulos, ganchos, rótulos, capítulos, CTA) y
+  C = **Mochiy Pop One** (textos secundarios, nombres, frases tiernas/cómicas, títulos de portada). Ambas OFL en
+  `assets/fuentes/`. Estilo `produccion/marca.py` → `texto_marca()`: degradado por personaje (Yami: cobre→rosa→morado;
+  Tsuki: azul hielo→lavanda), contorno doble, halo de neón y destellos ✦. `largo.py` la usa por defecto (`marca: false`
+  vuelve a Inter). Subtítulos dinámicos siguen en Inter (más legibles en movimiento). Miniaturas y portadas: igual.
 - En general el formato del largo 02 v2 gustó: estructura, guion, Yami 2D + IRL estilo PNGtuber, chibi de censura.
 
 Rama `proyecto-meta` del repo OtoosanComp/INakamura (rama huérfana, separada del POS). El usuario trabaja **solo desde el
