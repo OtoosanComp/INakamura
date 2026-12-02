@@ -48,6 +48,10 @@
 - **Etiquetas discutidas** (1-dic, comentario en YouTube: "Kurumi no es yandere"): antes de meter a un personaje en un
   ranking/lista, revisar si la etiqueta se debate; si sí, decirlo ("las que los fans llaman…", "¿cuenta?") y ponerlo en
   pantalla (`fuente: "¿Yandere? Los fans lo debaten"`). Kurumi: su obsesión por Shido es más por su poder que por amor.
+- **Colores (2-dic):** `colores: true` → la palabra activa del subtítulo rota naranja/morado/azul; Yami 2D con borde y
+  halo morado, Yami IRL con halo azul. Usarlo en todo lo nuevo. Guiones con más sabor (humor ligero, frases con chispa),
+  sin perder la verificación. Reel 8 "No son yandere" (Yumeko/Kurumi): entregado; pregunta final abre el tema de las
+  4 "dere" clásicas (posible largo). La voz larga se ajusta quitando pausas > 0.38 s antes que acelerar.
 - En general el formato del largo 02 v2 gustó: estructura, guion, Yami 2D + IRL estilo PNGtuber, chibi de censura.
 
 Rama `proyecto-meta` del repo OtoosanComp/INakamura (rama huérfana, separada del POS). El usuario trabaja **solo desde el
@@ -89,7 +93,7 @@ Lee `biblia/biblia-yami.md` antes de escribir nada. Skills del proyecto: `yami-g
 - Reel 5 (por qué el mundo se obsesionó con las yandere): entregado (55 s), con cosplays de las gemelas (`cosplay/…`,
   recortes de cara en `personajes/gemelas/cosplay/`). Siguiente: video largo de las yandere (junta Reels 1–5).
 - ElevenLabs: plan **Starter pagado** (con uso comercial). 33,654 créditos por periodo; se reinician el 25 dic 2026.
-  Usados: ~16,270 al 28-nov (largo 01, r5, largo 02, frase de YouTube). Quedan ~17,380 → largo 02 (~8k) + ~10 Reels a 1 toma (o 2 tomas si sobra).
+  Usados: ~17,200 al 2-dic (largos 01 y 02, r5, r8, frases de cierre). Quedan ~16,450 → largo 02 (~8k) + ~10 Reels a 1 toma (o 2 tomas si sobra).
   Sin cobro excedente en Starter: al acabarse se detiene. Presupuesto: Reel ≈ 800 créditos por toma; largo ≈ 7,900 (1 toma,
   por partes; repetir solo la parte que falle). Mezcla al mes: 2 largos + Reels. El usuario pidió **1 sola toma** e imágenes sin gastar de más.
 - Mezcla: cada pista se iguala antes de mezclar (voz -16, música -31, efectos -27 LUFS; final -14). `render.py --remezclar`
