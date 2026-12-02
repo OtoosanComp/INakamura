@@ -3,6 +3,7 @@ id: r-gta-3-dinero
 de: largo01-gta6
 formato: vertical
 subs_dinamicos: true
+colores: true
 musica: assets/musica/tense-bassline.mp3
 musica_lufs: -50
 portada_t: 0.6
