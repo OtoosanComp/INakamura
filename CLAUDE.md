@@ -36,7 +36,8 @@
 - **Outro de marca en TODOS los Reels y largos** (29-nov): logo OtooTales con el gato, 10 s (`assets/outro/`, sin la
   marca de CapCut, recortado en círculo). `largo.py` lo pega solo (`outro: false` lo quita); en el outro la música sube a
   `outro_lufs: -30`. Así los Reels quedan en ~66–70 s (contenido ≤ 60 s + outro) y pasan del minuto para TikTok.
-- **Música en Reels y largos: `musica_lufs: -50`**, casi imperceptible, solo de fondo (a -29, -36 y -42 el usuario la oyó alta). La voz está bien así.
+- **Música:** con la música genérica, `musica_lufs: -50` (a -29/-36/-42 el usuario la oyó alta). Con la canción de Tsuki
+  (largo 03 en adelante) va audible todo el video: `-31` + `ducking: 1.6` (ver Largo 03 v2). La voz está bien así.
 - **Aprendizajes del análisis de YouTube Studio al largo de GTA (1-dic; promedio de vista: 7 s):**
   1. **Gancho:** el tema (nombre del juego/anime/caso) se dice en la PRIMERA frase y desde el cuadro 0 se ve una imagen
      reconocible del tema (arte oficial/portada). Nada de reflexión genérica de 18 s ni fotos que no correspondan
@@ -75,7 +76,8 @@
   caras fijas `ti_*` (de `personajes/tsuki/irl/originales/`) que rebotan con la voz, marco y halo ROJO NEÓN; la cara
   por turno sale de `turnos_caras: {"inicio del texto": [caras]}` (si no, rota `turnos_irl_tsuki`). La boca 2D de
   Tsuki ya no deja aro oscuro (`tsuki_expresiones.boca_abierta`). Música: «Nami x Nami» (canción de Tsuki, del
-  usuario, `assets/musica/tsuki-nami-x-nami.mp3`); en el largo a -45 LUFS (a -50 "no hay música"), Reels siguen a -50.
+  usuario, `assets/musica/tsuki-nami-x-nami.mp3`) en bucle TODO el video y TODOS los Reels: `musica_lufs: -31` +
+  `ducking: 1.6` (baja poco al hablar; queda ~21 dB bajo la voz). El usuario: "la canción debe estar en todo el video".
   Portadas con `lado_portada: der` van arriba a la derecha (no tapan a quien habla a la izquierda).
 - En general el formato del largo 02 v2 gustó: estructura, guion, Yami 2D + IRL estilo PNGtuber, chibi de censura.
 

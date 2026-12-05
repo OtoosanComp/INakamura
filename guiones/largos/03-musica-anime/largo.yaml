@@ -4,7 +4,8 @@ id: largo03-musica
 guion: guion-voz.md
 voz: [assets/voces/largo03-dialogo.mp3]
 musica: assets/musica/tsuki-nami-x-nami.mp3   # «Nami x Nami», canción de Tsuki (del usuario)
-musica_lufs: -45                # audible pero bajo la voz (con ducking); -50 no se oía
+musica_lufs: -31                # la canción suena TODO el video en bucle, de fondo (a -45/-50 no se oía)
+ducking: 1.6                    # baja poquito cuando hablan (4 = baja mucho)
 subs_dinamicos: true
 colores: true
 turnos: turnos.json          # quien habla aparece en su lado (Yami der · Tsuki izq), anime/IRL alternando

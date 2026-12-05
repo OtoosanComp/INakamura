@@ -999,10 +999,10 @@ def mezclar_audio(conf, d, cues, total):
     fxn = d / "efectos_n.wav"
     normalizar(fx, fxn, -30)
     mezcla = d / "mezcla.wav"
-    # la música baja ~6 dB cuando habla Yami (ducking) y vuelve en las pausas
+    # la música baja cuando hablan (ducking, `ducking: ratio`, 4 por defecto; 1 = no baja) y vuelve en las pausas
     ffmpeg("-i", vn, "-i", mn, "-i", fxn, "-filter_complex",
            "[0]asplit=2[v][sc];[1]aformat=channel_layouts=stereo[m];[sc]aformat=channel_layouts=stereo,apad[sc2];"
-           "[m][sc2]sidechaincompress=threshold=0.02:ratio=4:attack=80:release=700:makeup=1[md];"
+           f"[m][sc2]sidechaincompress=threshold=0.02:ratio={conf.get('ducking', 4)}:attack=80:release=700:makeup=1[md];"
            "[v][md][2]amix=inputs=3:duration=longest:normalize=0", mezcla)
     final_a = d / "audio_final.wav"
     normalizar(mezcla, final_a, -14)

@@ -6,7 +6,8 @@ formato: vertical
 subs_dinamicos: true
 colores: true
 musica: assets/musica/tsuki-nami-x-nami.mp3
-musica_lufs: -50
+musica_lufs: -31   # la canción de Tsuki suena todo el Reel, de fondo
+ducking: 1.6
 portada_t: 0.6
 titulo: ¿Por qué no puedes saltarte el opening?
 tramos:
