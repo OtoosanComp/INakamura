@@ -15,9 +15,6 @@ fondos:
   - id: m-escenario
     prompt: empty concert stage with purple and blue spotlights, smoke, drum kit and microphone stand, epic atmosphere
     semilla: 511
-  - id: m-audifonos
-    prompt: close up of large black over-ear headphones lying on a wooden desk, glowing smartphone beside them, cozy bedroom at night, purple neon light, object only
-    semilla: 527
   - id: m-vinilo
     prompt: vinyl record player spinning on a wooden shelf, stacks of records, warm lamp, cozy retro room at night
     semilla: 531

@@ -15,7 +15,7 @@ portada_t: 2.0
 imagenes:
   piano:      {archivo: assets/fondos/m-piano-salon.jpg}
   escenario:  {archivo: assets/fondos/m-escenario.jpg}
-  audifonos:  {archivo: assets/fondos/m-audifonos.jpg}
+  audifonos:  {archivo: assets/fondos/m-guitarra.jpg}
   vinilo:     {archivo: assets/fondos/m-vinilo.jpg}
   partitura:  {archivo: assets/fondos/m-partitura.jpg}
   guitarra:   {archivo: assets/fondos/m-guitarra.jpg}
