@@ -151,6 +151,8 @@ def resolver_cues(conf, datos):
             _, i1 = _buscar(normas, c["hasta"], i0)
             c["t_fin"] = pal[i1]["fin"] + 0.35
         cues.append(c)
+    if conf.get("turnos"):
+        turnos_auto(conf, cues)
     rellenar(conf, datos, cues)
     cues.sort(key=lambda c: c["t"])
     # un rótulo suelto que cae encima de una tarjeta de capítulo espera a que ésta termine
@@ -165,11 +167,34 @@ def resolver_cues(conf, datos):
 
 def _fin_cue(c):
     fines = [c["t"] + 0.5]
-    for clave, dur in (("yami", None), ("irl", None), ("cosplay", "dur_cosplay"), ("sticker", "dur_sticker"),
+    for clave, dur in (("yami", None), ("irl", None), ("tsuki", None), ("tsuki_irl", None), ("cosplay", "dur_cosplay"), ("sticker", "dur_sticker"),
                        ("capitulo", "dur"), ("foto", "dur_foto")):
         if c.get(clave):
             fines.append(c.get("t_fin", c["t"] + 4.0) if dur is None else c["t"] + c.get(dur, 6.0 if clave != "capitulo" else 3.2))
     return max(fines)
+
+
+def turnos_auto(conf, cues):
+    """Con `turnos: turnos.json` (de dialogo.py): en cada turno aparece quien habla (Yami a la derecha, Tsuki a la
+    izquierda), alternando versión anime / IRL. Turnos muy cortos (< 2.5 s) se pegan al anterior de la misma voz.
+    `turnos_expr: {indice: expresión}` cambia la cara de un turno (p. ej. {3: risa})."""
+    ts = json.loads((Path(conf["_dir"]) / conf["turnos"]).read_text(encoding="utf-8"))
+    expr = {int(k): v for k, v in (conf.get("turnos_expr") or {}).items()}
+    cuenta = {"yami": 0, "tsuki": 0}
+    for i, x in enumerate(ts):
+        if x["fin"] - x["ini"] < 1.2:
+            continue
+        v = x["voz"]
+        n = cuenta[v]
+        cuenta[v] += 1
+        c = {"t": max(x["ini"] - 0.15, 0), "t_fin": x["fin"] + 0.25, "auto": True}
+        if v == "yami":
+            c.update(yami=expr.get(i, "seria"), lado="der")
+        elif n % 2 == 0 or expr.get(i):
+            c.update(tsuki=expr.get(i, "seria"), lado="izq")
+        else:
+            c.update(tsuki_irl=True, lado="izq")
+        cues.append(c)
 
 
 def rellenar(conf, datos, cues):
@@ -485,15 +510,42 @@ ALTO_YAMI = 470
 _animador = None
 
 
-def yami_cara(expr, boca, parpadeo):
-    """Tarjeta de Yami anime. `seria` habla (boca) y parpadea; las demás expresiones son fijas."""
+LISTAS_TSUKI = RAIZ / "personajes" / "tsuki" / "anime" / "listas"
+IRL_TSUKI = RAIZ / "personajes" / "tsuki" / "irl"
+MENTA = (110, 235, 195)   # halo de Tsuki (sus ojos verdes)
+
+
+def yami_cara(expr, boca, parpadeo, quien="yami"):
+    """Tarjeta anime que HABLA. `seria` abre la boca y parpadea (si existen esas versiones); las demás son fijas."""
+    carpeta = LISTAS if quien == "yami" else LISTAS_TSUKI
     nombre = expr
     if expr == "seria":
         nombre = "seria" + ("-habla" if boca else "") + ("-parpadeo" if parpadeo else "")
-    k = ("yami", nombre)
+        if not (carpeta / f"{nombre}.png").exists():
+            nombre = "seria" + ("-habla" if boca else "")
+    k = (quien, nombre)
     if k not in _cache:
-        _cache[k] = tarjeta_imagen(Image.open(LISTAS / f"{nombre}.png").convert("RGB"), alto=ALTO_YAMI,
-                                   **({"borde": MORADO, "brillo": MORADO} if COLORES else {}))
+        im = Image.open(carpeta / f"{nombre}.png")
+        if im.mode == "RGBA":   # PNG con transparencia: fondo oscuro de la marca detrás
+            fondo = Image.new("RGBA", im.size, (28, 16, 40, 255))
+            fondo.alpha_composite(im)
+            im = fondo
+        color = MORADO if quien == "yami" else MENTA
+        _cache[k] = tarjeta_imagen(im.convert("RGB"), alto=ALTO_YAMI,
+                                   **({"borde": color, "brillo": color} if COLORES else {}))
+    return _cache[k]
+
+
+def tsuki_irl_cara(boca, parpadeo):
+    """Tsuki realista que HABLA: neutral / habla / parpadeo / habla-parpadeo (misma foto, solo cambian boca y ojos)."""
+    nombre = "habla" if boca else "neutral"
+    if parpadeo:
+        nombre = "habla-parpadeo" if boca else "parpadeo"
+    k = ("tsuki_irl", nombre)
+    if k not in _cache:
+        im = Image.open(IRL_TSUKI / f"{nombre}.jpg").convert("RGB").crop((180, 60, 1010, 1100))
+        _cache[k] = tarjeta_imagen(im, alto=ALTO_YAMI + 20, borde=(255, 255, 255), grosor=6,
+                                   brillo=MENTA if COLORES else None)
     return _cache[k]
 
 
@@ -783,17 +835,20 @@ def cuadro(t, conf, cues, subs, total, d_out=None, palabras=None):
             f.alpha_composite(con_alfa(im, a), (x, TOP))
         if c.get("foto") and c["t"] <= t < c["t"] + c.get("dur_foto", 7.0):
             foto_persona(f, c, t, conf)
-        if c.get("yami") and c["t"] <= t < c.get("t_fin", c["t"] + 4.0):
-            izq, der = (True, der) if c.get("lado", "der") == "izq" else (izq, True)
+        quien = "yami" if c.get("yami") else ("tsuki" if c.get("tsuki") else ("tsuki_irl" if c.get("tsuki_irl") else None))
+        if quien and c["t"] <= t < c.get("t_fin", c["t"] + 4.0):
+            lado = c.get("lado", "der" if quien == "yami" else "izq")
+            izq, der = (True, der) if lado == "izq" else (izq, True)
             fin_y = c.get("t_fin", c["t"] + 4.0)
             boca, parp, energia = animador(d_out, palabras).estado(t)
-            im = yami_cara(c["yami"], boca, parp)
+            expr = c.get(quien) if quien != "tsuki_irl" else "seria"
+            im = tsuki_irl_cara(boca, parp) if quien == "tsuki_irl" else yami_cara(expr, boca, parp, quien)
             a = entrada(t, c["t"], fin_y)
-            izq = c.get("lado", "der") == "izq"
-            x_final = 30 if izq else W - im.width - 30
-            x_fuera = -im.width - 10 if izq else W + 10
+            en_izq = lado == "izq"
+            x_final = 30 if en_izq else W - im.width - 30
+            x_fuera = -im.width - 10 if en_izq else W + 10
             x = int(x_fuera + (x_final - x_fuera) * a)
-            y = int(BASE - im.height - 70 - 6 * energia * (c["yami"] != "seria"))
+            y = int(BASE - im.height - 70 - 6 * energia * (expr != "seria"))
             f.alpha_composite(im, (x, y))
         if c.get("cosplay") and c["t"] <= t < c["t"] + c.get("dur_cosplay", 6.0):
             izq, der = (True, der) if c.get("lado_cosplay", "izq") == "izq" else (izq, True)
@@ -976,7 +1031,7 @@ if __name__ == "__main__":
     elif a.paso == "cues":
         conf, datos, cues, subs = cargar(a.conf)
         for c in cues:
-            que = " ".join(f"{k}={c[k]}" for k in ("img", "capitulo", "tarjeta", "yami", "irl", "cosplay", "portada", "sticker", "foto") if c.get(k))
+            que = " ".join(f"{k}={c[k]}" for k in ("img", "capitulo", "tarjeta", "yami", "tsuki", "tsuki_irl", "irl", "cosplay", "portada", "sticker", "foto") if c.get(k))
             print(f"{c['t']:7.1f}  {c.get('t_fin', 0) or '':>6} {que}")
     elif a.paso == "muestra":
         conf, datos, cues, subs = cargar(a.conf)

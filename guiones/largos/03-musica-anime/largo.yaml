@@ -1,3 +1,5 @@
+# Video largo 03 — La psicología detrás de la música del anime (Yami + Tsuki). Render: produccion/largo.py
+# Voz: produccion/dialogo.py (Yami = Ingrid, Tsuki = COANbszvV52xy2i5YDYX) → assets/voces/largo03-dialogo.mp3
 id: largo03-musica
 guion: guion-voz.md
 voz: [assets/voces/largo03-dialogo.mp3]
@@ -5,5 +7,112 @@ musica: assets/musica/tense-bassline.mp3
 musica_lufs: -50
 subs_dinamicos: true
 colores: true
-imagenes: {}
-cues: []
+turnos: turnos.json          # quien habla aparece en su lado (Yami der · Tsuki izq), anime/IRL alternando
+turnos_expr: {}
+portada_t: 2.0
+
+imagenes:
+  piano:      {archivo: assets/fondos/m-piano-salon.jpg}
+  escenario:  {archivo: assets/fondos/m-escenario.jpg}
+  audifonos:  {archivo: assets/fondos/m-audifonos.jpg}
+  vinilo:     {archivo: assets/fondos/m-vinilo.jpg}
+  partitura:  {archivo: assets/fondos/m-partitura.jpg}
+  guitarra:   {archivo: assets/fondos/m-guitarra.jpg}
+  diapason:   {archivo: assets/fondos/m-diapason.jpg}
+  tele:       {archivo: assets/fondos/m-tele-opening.jpg}
+  cerebro:    {archivo: assets/fondos/m-cerebro-neon.jpg}
+  cronometro: {archivo: assets/fondos/m-cronometro.jpg}
+  opera:      {archivo: assets/fondos/m-opera.jpg}
+  perro:      {archivo: assets/fondos/m-perro-campana.jpg}
+  cielo:      {archivo: assets/fondos/m-cielo-batalla.jpg}
+  silencio:   {archivo: assets/fondos/m-silencio.jpg}
+  tinta:      {archivo: assets/fondos/m-tinta-ma.jpg}
+  azotea:     {archivo: assets/fondos/m-azotea-atardecer.jpg}
+  album:      {archivo: assets/fondos/m-album-fotos.jpg}
+  sala:       {archivo: assets/fondos/m-sala-radio.jpg}
+  libros:     {archivo: assets/fondos/h-libros-psicologia.jpg}
+  monitor:    {archivo: assets/fondos/h-cuarto-gamer.jpg}
+  # Tsuki IRL (fotos extra) y las gemelas
+  t_musica:   {archivo: personajes/tsuki/irl/originales/07_escuchando_musica.png}
+  t_cafe:     {archivo: personajes/tsuki/irl/originales/08_tomando_cafe.png}
+  t_sonrisa:  {archivo: personajes/tsuki/irl/originales/02_media_sonrisa.png}
+  t_sorpresa: {archivo: personajes/tsuki/irl/originales/03_sorpresa.png}
+  gemelas:    {archivo: personajes/gemelas/cosplay/gemelas-selfie.png}
+  s_risa:     {archivo: personajes/yami/irl/stickers/risa.jpg}
+  s_guino:    {archivo: personajes/yami/irl/stickers/guino.jpg}
+  s_shh:      {archivo: personajes/yami/irl/stickers/shh.jpg}
+  s_sorpresa: {archivo: personajes/yami/irl/stickers/sorpresa.jpg}
+  hd_seria:   {archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-seria.jpg}
+  hd_sonrisa: {archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-sonrisa.jpg}
+  # portadas oficiales (caché, no repo)
+  p_naruto:   {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20-dE6UHbFFg1A5.jpg", nombre: naruto.jpg, titulo: "NARUTO"}
+  p_gurren:   {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2001-XwRnjzGeFWRQ.png", nombre: gurren.png, titulo: "GURREN LAGANN"}
+  p_klk:      {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b18679-lbkq7iYESoFW.png", nombre: klk.png, titulo: "KILL LA KILL"}
+  p_jjk:      {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg", nombre: jjk.jpg, titulo: "JUJUTSU KAISEN"}
+
+cues:
+  # 0. Gancho
+  - {seccion: 0, img: tele, gancho: "3 SEGUNDOS PARA\nHACERTE LLORAR", dur_gancho: 4}
+  - {en: "Te ponen tres notas", img: piano}
+  - {en: "Tu cuerpo reacciona", img: cerebro}
+  - {en: "Y el truco más devastador", img: silencio, tarjeta: "EL ARMA SECRETA", fuente: "Te la revelo al final…", dur: 6}
+  # 1. Presentación
+  - {seccion: 1, img: escenario}
+  - {en: "es mi gemela", tarjeta: "TSUKI", fuente: "La experta en música", dur: 6}
+  - {en: "Hola, soy Tsuki", img: guitarra}
+  - {en: "no somos la misma persona", cosplay: gemelas, lado_cosplay: der, inclina: 4, dur_cosplay: 5}
+  # 2. Mitos
+  - {seccion: 2, img: diapason, capitulo: "DOS MITOS", numero: "CAPÍTULO 1", retrato: hd_seria}
+  - {en: "como cuatrocientos treinta y dos", tarjeta: "MITO 1: 432 Hz", fuente: "Pseudociencia", dur: 6}
+  - {en: "La música se afina", tarjeta: "LA = 440 Hz", fuente: "Estándar internacional (algunas orquestas: 442)", dur: 7}
+  - {en: "guarda tu cartera", sticker: s_risa, lado: der}
+  - {en: "Dos: eso de que", img: partitura, tarjeta: "MITO 2: MAYOR = FELIZ", fuente: "En el anime, falso", dur: 7}
+  - {en: "Lo que te mueve", img: vinilo}
+  - {en: "O sea, no es magia", img: cerebro}
+  # 3. Progresión real
+  - {seccion: 3, img: piano, capitulo: "LA PROGRESIÓN\nREAL", numero: "CAPÍTULO 2", sub: "王道進行 · Ōdō shinkō"}
+  - {en: "Mucho pop occidental", img: audifonos}
+  - {en: "Esta progresión de cuatro acordes", img: partitura, tarjeta: "IV → V → iii → vi", fuente: "La «progresión del anime»", dur: 9}
+  - {en: "Los japoneses tienen una palabra", img: azotea, tarjeta: "SETSUNAI · 切ない", fuente: "Euforia + tristeza", dur: 9}
+  - {en: "Es la fiesta de graduación", cosplay: t_sonrisa, lado_cosplay: der, inclina: 4, dur_cosplay: 4}
+  # 4. Dopamina
+  - {seccion: 4, img: cronometro, capitulo: "90 SEGUNDOS\nDE DOPAMINA", numero: "CAPÍTULO 3"}
+  - {en: "casi todos los openings duran", tarjeta: "TV SIZE ≈ 1:30", dur: 6}
+  - {en: "Es como tener que contar", sticker: s_risa, lado: der}
+  - {en: "Y aquí entra mi parte", img: cerebro, tarjeta: "DOPAMINA EN LA ANTICIPACIÓN", fuente: "Salimpoor et al., 2011 · McGill", dur: 9}
+  - {en: "Un opening de noventa segundos", img: tele}
+  - {en: "el efecto de mera exposición", tarjeta: "EFECTO DE MERA EXPOSICIÓN", fuente: "Robert Zajonc", dur: 8}
+  - {en: "Por eso en el episodio uno", img: monitor}
+  - {en: "Haz la prueba", img: audifonos, cosplay: t_musica, lado_cosplay: izq, inclina: -4, dur_cosplay: 6}
+  # 5. Leitmotiv
+  - {seccion: 5, img: opera, capitulo: "PÁVLOV CON\nSENTIMIENTOS", numero: "CAPÍTULO 4"}
+  - {en: "El compositor Richard Wagner", tarjeta: "LEITMOTIV", fuente: "Richard Wagner", dur: 7}
+  - {en: "piensa en la marcha", img: escenario}
+  - {en: "Y en psicología eso funciona", img: perro, tarjeta: "CONDICIONAMIENTO CLÁSICO", fuente: "Iván Pávlov", dur: 8}
+  - {en: "El ejemplo rey", img: piano, portada: p_naruto, dur_portada: 7, tarjeta: "SADNESS AND SORROW", fuente: "Naruto", dur: 7}
+  - {en: "Ya no lloras por lo que ves", img: silencio}
+  # 5b. Tus 14 años
+  - {seccion: 6, img: album, capitulo: "EL OPENING DE\nTUS 14 AÑOS", numero: "CAPÍTULO 5", retrato: hd_sonrisa}
+  - {en: "En psicología se llama", tarjeta: "PICO DE REMINISCENCIA", fuente: "Los recuerdos de la adolescencia pesan más", dur: 9}
+  - {en: "En dos mil trece", img: sala, tarjeta: "LA MÚSICA DE TUS PAPÁS", fuente: "Krumhansl y Zupnick, 2013", dur: 8}
+  - {en: "Por eso el opening que escuchaste", img: vinilo, cosplay: t_cafe, lado_cosplay: der, inclina: 4, dur_cosplay: 5}
+  # 6. Pelea final
+  - {seccion: 7, img: cielo, capitulo: "EL OPENING EN\nLA PELEA FINAL", numero: "CAPÍTULO 6"}
+  - {en: "Pasa en Gurren Lagann", portada: p_gurren, dur_portada: 2.2}
+  - {en: "en Kill la Kill", portada: p_klk, dur_portada: 2.0}
+  - {en: "en Jujutsu Kaisen", portada: p_jjk, dur_portada: 3.0}
+  - {en: "Esa piel de gallina tiene nombre", img: escenario, tarjeta: "FRISSON", fuente: "Escalofríos estéticos", dur: 8}
+  - {en: "El opening en la batalla", img: cielo}
+  - {en: "Y lo peor es que funciona", sticker: s_guino, lado: der}
+  # 7. Silencio
+  - {seccion: 8, img: silencio, capitulo: "EL ARMA\nSECRETA", numero: "CAPÍTULO 7"}
+  - {en: "En la estética japonesa", img: tinta, tarjeta: "MA · 間", fuente: "El espacio entre las cosas", dur: 9}
+  - {en: "Fíjate en las escenas", img: escenario}
+  - {en: "el audio se corta en seco", img: silencio}
+  - {en: "Tu cerebro se acostumbra", img: cerebro}
+  # 8. Cierre
+  - {seccion: 9, img: azotea, capitulo: "PARA\nCERRAR", numero: "FINAL"}
+  - {en: "Por eso esas canciones", img: album}
+  - {en: "Cuéntanos en los comentarios", img: vinilo, gancho: "¿QUÉ OPENING\nTE ROMPE?", dur_gancho: 4}
+  - {en: "Yo ya sé cuál", sticker: s_shh, lado: der}
+  - {en: "Si te gustó", cosplay: gemelas, lado_cosplay: der, inclina: 3, dur_cosplay: 6, tarjeta: "Suscríbete", fuente: "Otoosantales", dur: 6}
