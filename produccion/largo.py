@@ -74,7 +74,7 @@ def secciones(md):
         if linea.startswith("## "):
             if linea.startswith("## Fuentes"):
                 break
-            if not re.match(r"## (\d+\.|Aviso)", linea):
+            if not re.match(r"## (\d+[a-z]?\.|Aviso)", linea):
                 actual = None
                 continue
             actual = {"titulo": linea[3:].strip(), "texto": []}

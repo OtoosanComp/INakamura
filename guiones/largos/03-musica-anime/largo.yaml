@@ -1,0 +1,9 @@
+id: largo03-musica
+guion: guion-voz.md
+voz: [assets/voces/largo03-dialogo.mp3]
+musica: assets/musica/tense-bassline.mp3
+musica_lufs: -50
+subs_dinamicos: true
+colores: true
+imagenes: {}
+cues: []
