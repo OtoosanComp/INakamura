@@ -61,6 +61,16 @@
   car/s + pausas entre turnos). Objetivo: anuncios a mitad (≥ 8 min) y más horas de reproducción (llevaban 9 h al 5-dic).
 - **Tsuki** entra como "la experta en música" (voz ElevenLabs `COANbszvV52xy2i5YDYX`, la eligió el usuario). Yami lleva la
   psicología; se pasan la palabra con humor. Largo 03: `guiones/largos/03-musica-anime/guion.md` (YAMI:/TSUKI:).
+- **Largo 03 (música del anime, 5-dic): ARMADO** (10:37 con outro). Flujo de DOS voces: `produccion/dialogo.py guion.md
+  textos` → partes por voz (< 2,900 car.) → ElevenLabs 1 toma → `assets/voces/<id>-<voz>-parteN.mp3` → `dialogo.py guion.md
+  armar <id>` → `<id>-dialogo.mp3` + `guion-voz.md` + `turnos.json`. En `largo.yaml`, `turnos: turnos.json` pone sola la
+  tarjeta de quien habla (Yami der · Tsuki izq), alternando anime/IRL (`turnos_expr`, `turnos_irl_yami`).
+  Tsuki animada: `produccion/tsuki_expresiones.py` → `personajes/tsuki/anime/listas/` (habla con boca, SIN parpadeo: el
+  fleco cruza los ojos); Tsuki IRL: `personajes/tsuki/irl/{neutral,habla,parpadeo,habla-parpadeo}.jpg` (halo menta).
+  Reels: pre r09–r11 (`remate: false`), post r12–r15 (CTA) en `reels/` con `turnos_de: ../turnos.json`; textos en
+  `reels/publicar.txt`; YouTube en `publicar-youtube.txt` + `miniaturas/miniatura-a.jpg`.
+  `largo.py ... video` rehace solas las partes más viejas que el YAML o la alineación (antes reusaba la imagen vieja).
+  En Reels, el letrero de un concepto NO va en la primera frase (se encima con el gancho de 0–3.2 s).
 - En general el formato del largo 02 v2 gustó: estructura, guion, Yami 2D + IRL estilo PNGtuber, chibi de censura.
 
 Rama `proyecto-meta` del repo OtoosanComp/INakamura (rama huérfana, separada del POS). El usuario trabaja **solo desde el
@@ -102,14 +112,15 @@ Lee `biblia/biblia-yami.md` antes de escribir nada. Skills del proyecto: `yami-g
 - Reel 5 (por qué el mundo se obsesionó con las yandere): entregado (55 s), con cosplays de las gemelas (`cosplay/…`,
   recortes de cara en `personajes/gemelas/cosplay/`). Siguiente: video largo de las yandere (junta Reels 1–5).
 - ElevenLabs: plan **Starter pagado** (con uso comercial). 33,654 créditos por periodo; se reinician el 25 dic 2026.
-  Usados: ~17,200 al 2-dic (largos 01 y 02, r5, r8, frases de cierre). Quedan ~16,450 → largo 02 (~8k) + ~10 Reels a 1 toma (o 2 tomas si sobra).
+  Usados: ~26,700 al 5-dic (largos 01, 02 y 03 —este 9,109—, r5, r8, frases de cierre). Quedan ~6,900 → ~8 Reels a 1 toma
+  o la mitad de un largo; los Reels que salen de un largo no gastan (se cortan del audio). Otro largo de 10 min ≈ 9,200.
   Sin cobro excedente en Starter: al acabarse se detiene. Presupuesto: Reel ≈ 800 créditos por toma; largo ≈ 7,900 (1 toma,
   por partes; repetir solo la parte que falle). Mezcla al mes: 2 largos + Reels. El usuario pidió **1 sola toma** e imágenes sin gastar de más.
 - Mezcla: cada pista se iguala antes de mezclar (voz -16, música -31, efectos -27 LUFS; final -14). `render.py --remezclar`
   rehace solo el audio de un Reel ya armado. (Antes la voz de ElevenLabs quedaba 15 dB bajo los efectos.)
 - Voces de CapCut: opción gratis para Reels; el usuario exporta la voz y se usa con `--audio` (pendiente de probar).
 - Meta de largos: 1 por semana en YouTube (8–10 min). Primer largo: esquema en `guiones/semana-01-kotonoha/largo-domingo-ESQUEMA.md`.
-- Pendiente: idea de APK (analizada, no iniciada); Yami realista como prueba; voz de Tsuki.
+- Pendiente: idea de APK (analizada, no iniciada); Yami realista como prueba. Voz y animación de Tsuki: HECHAS (largo 03).
 
 ## Al empezar una sesión
 1. `bash produccion/setup.sh` (los modelos no persisten entre contenedores).

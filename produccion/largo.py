@@ -1001,11 +1001,14 @@ def video(ruta_conf, solo=None, sin_partes=False):
     total = datos["duracion"] + conf.get("cola", 0.6 if VERTICAL else 1.5)
     seg = conf.get("parte_seg", 15.0 if VERTICAL else PARTE_SEG)
     n = math.ceil(total / seg)
+    # una parte ya hecha solo se reutiliza si es más nueva que el YAML y la alineación (si no, quedaría la imagen vieja)
+    ref = max(p.stat().st_mtime for p in (Path(ruta_conf), d / "alineacion.json") if p.exists())
     trabajos = []
     for i in range(n):
         t0, t1 = i * seg, min((i + 1) * seg, total)
         destino = d / f"parte{i + 1}.mp4"
-        if (solo is None and destino.exists()) or (solo is not None and solo != i + 1):
+        vigente = destino.exists() and destino.stat().st_mtime > ref
+        if (solo is None and vigente) or (solo is not None and solo != i + 1):
             continue
         trabajos.append((ruta_conf, i + 1, t0, t1, destino))
     if not sin_partes:

@@ -126,8 +126,17 @@ cues:
 
     HACE LLORAR A JAPÓN'
   dur_gancho: 3.2
+- en: aquí está el culpable
+  tarjeta: 王道進行 · ŌDŌ SHINKŌ
+  fuente: IV → V → iii → vi · «la progresión del anime»
+  dur: 8
 - en: Mucho pop occidental
   img: audifonos
+- en: Los japoneses tienen una palabra
+  img: azotea
+  tarjeta: SETSUNAI · 切ない
+  fuente: Euforia + tristeza
+  dur: 9
 - en: Es la fiesta de graduación
   cosplay: t_sonrisa
   lado_cosplay: der

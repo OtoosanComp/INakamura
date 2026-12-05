@@ -1,0 +1,65 @@
+VIDEO LARGO 03 — YouTube (domingo, 7 pm CDMX) · 10:37 con el outro (pasa de 8 min → anuncios a mitad)
+
+TÍTULO (con gancho; elige uno, < 70 caracteres)
+1) El anime te hace llorar en 3 segundos… y así lo logra  ← recomendado
+2) Por qué los openings de anime te hacen llorar | Psicología
+3) El truco más cruel de la música del anime (no es una nota)
+
+MINIATURA
+- miniaturas/miniatura-a.jpg → "3 NOTAS Y YA LLORAS" (Tsuki con audífonos + Yami llorando). Va con el título 1 o 2.
+
+DESCRIPCIÓN (las 2 primeras líneas son las que se ven sin abrir; ahí va el gancho)
+Tres notas de piano y ya tienes un nudo en la garganta por un anime que viste hace 10 años. No es magia: es tu cerebro. 🎧
+Yami (la de la mente) y Tsuki, su gemela experta en música, te explican el truco… y el arma secreta que usan los directores.
+
+En este video:
+• Dos mitos: los "432 Hz que alteran tu mente" y "mayor = feliz, menor = triste"
+• La progresión real (王道進行, Ōdō shinkō) y el "setsunai": euforia y tristeza al mismo tiempo
+• Por qué un opening de 90 segundos es dopamina pura (Salimpoor et al., 2011)
+• Pávlov con sentimientos: leitmotiv y Sadness and Sorrow de Naruto
+• Por qué el opening de tus 14 años pega más (pico de reminiscencia)
+• El opening en la pelea final: Gurren Lagann, Kill la Kill, Jujutsu Kaisen
+• El arma secreta: el silencio (Ma, 間)
+
+¿Qué opening te rompe cada vez que lo escuchas? Te leemos en los comentarios. 👇
+
+CAPÍTULOS
+0:00 Llorar en 3 segundos
+0:38 Te presento a Tsuki
+1:15 Dos mitos (432 Hz y mayor/menor)
+2:24 La progresión real
+3:42 90 segundos de dopamina
+5:11 Pávlov con sentimientos
+6:16 El opening de tus 14 años
+7:12 El opening en la pelea final
+8:30 El arma secreta
+9:30 Para cerrar
+
+FUENTES
+- Salimpoor et al. (2011), Nature Neuroscience — dopamina en la anticipación y el pico musical: https://www.doi.org/10.1038/NN.2726
+- Progresión real / 王道進行: https://en.wikipedia.org/wiki/Royal_road_progression · https://mtosmt.org/issues/mto.26.32.1/mto.26.32.1.li.html
+- Afinación estándar (La = 440 Hz): https://en.wikipedia.org/wiki/A440_(pitch_standard)
+- Efecto de mera exposición (Zajonc, 1968): https://en.wikipedia.org/wiki/Mere-exposure_effect
+- Leitmotiv (Wagner): https://en.wikipedia.org/wiki/Leitmotif
+- Condicionamiento clásico (Pávlov): https://en.wikipedia.org/wiki/Classical_conditioning
+- Krumhansl y Zupnick (2013), Psychological Science — "cascading reminiscence bumps": https://www.psychologicalscience.org/journals/psychological-science/0956797613486486/
+- Pico de recuerdos evocados por música (Jakubowski et al., 2020): https://news.cornell.edu/index%2ephp/node/282295
+- Opening en el episodio final: https://tvtropes.org/pmwiki/pmwiki.php/Main/LastEpisodeThemeReprise
+- Frisson: https://en.wikipedia.org/wiki/Frisson
+- Ma (間): https://en.wikipedia.org/wiki/Ma_(negative_space)
+
+Yami I. Nakamura y Tsuki son creadoras virtuales: imagen y voz generadas con IA. Guion e investigación propios.
+Portadas © de sus respectivos autores; se muestran solo como referencia (uso de comentario).
+
+#anime #psicologia #musica
+
+ETIQUETAS
+música anime, openings anime, psicología de la música, por qué lloro con el anime, progresión real, royal road,
+setsunai, Sadness and Sorrow, Naruto, Gurren Lagann, Kill la Kill, Jujutsu Kaisen, leitmotiv, dopamina, frisson,
+432 Hz mito, Yami Nakamura, Tsuki
+
+AL SUBIR (YouTube Studio)
+- Subtítulos: sube `largo03-musica.es-419.srt` (Español Latinoamérica).
+- "Contenido alterado o sintético": SÍ (Yami/Tsuki realistas y voces IA).
+- Público: "No, no es contenido creado para niños".
+- Comentario fijado: "¿Qué opening te rompe cada vez que lo escuchas? Di el anime y el número de opening 👇"

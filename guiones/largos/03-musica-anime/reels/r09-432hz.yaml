@@ -12,6 +12,8 @@ titulo: ¿432 Hz manipula tu mente?
 tramos:
 - - 79.0
   - 108.9
+- - 109.2
+  - 121.5
 - - 133.2
   - 140.8
 - - 606.8
@@ -135,6 +137,11 @@ cues:
 - en: guarda tu cartera
   sticker: s_risa
   lado: der
+- en: 'Dos: eso de que'
+  img: partitura
+  tarjeta: 'MITO 2: MAYOR = FELIZ'
+  fuente: En el anime, falso
+  dur: 6
 - en: O sea, no es magia
   img: cerebro
 - en: Cuéntanos en los comentarios

@@ -103,6 +103,7 @@ imagenes:
     archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-sonrisa.jpg
   p_naruto:
     url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20-dE6UHbFFg1A5.jpg
+    ancho: 340
     nombre: naruto.jpg
     titulo: NARUTO
   p_gurren:
@@ -124,7 +125,7 @@ cues:
 
     PARA LLORAR'
   dur_gancho: 3.2
-- en: El compositor Richard Wagner
+- en: una melodía asignada
   tarjeta: LEITMOTIV
   fuente: Richard Wagner
   dur: 7
