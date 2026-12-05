@@ -6,6 +6,8 @@ titulo: Hikaru Nara no es triste… y aun así duele
 publicar: Siguiente Reel del calendario (ideal en abril, o cuando quieras)
 pilar: Psicología de anime (40 %)
 outro: true
+musica: assets/musica/tsuki-nami-x-nami.mp3   # «Nami x Nami», canción de Tsuki (del usuario)
+musica_lufs: -31
 gancho_pantalla: "NO ES UNA CANCIÓN TRISTE…\nY AUN ASÍ DUELE"
 cierre_pantalla: "¿TE SIGUE DOLIENDO\nESTE OPENING?"
 resaltar: [Hikaru, Nara, triste, generación, primavera, menor, feliz, color, Kaori, reinterpreta, reevaluación, despedida, alegría, abril, felices, adiós, doliendo]

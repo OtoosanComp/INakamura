@@ -312,19 +312,29 @@ def normalizar(entrada, salida, objetivo=-14.0, pico=-1.5):
 NIVEL_VOZ, NIVEL_MUSICA, NIVEL_EFECTOS = -16.0, -31.0, -27.0
 
 
-def mezclar(out, ruta_voz, total, inicios, entradas_yami, destino):
-    """Iguala cada pista a su nivel ANTES de mezclar (la voz de ElevenLabs llega mucho más baja que la de Kokoro)."""
-    audio.musica(total, out / "musica.wav")
+def musica_propia(ruta, segundos, destino, desde=0.0):
+    """Pone en bucle una pista del usuario (assets/musica/…) y la corta a la duración pedida."""
+    ffmpeg("-stream_loop", "-1", "-i", RAIZ / ruta, "-ss", f"{desde:.3f}", "-t", f"{segundos:.3f}",
+           "-ac", 2, "-ar", 48000, destino)
+
+
+def mezclar(out, ruta_voz, total, inicios, entradas_yami, destino, musica=None, nivel_musica=None):
+    """Iguala cada pista a su nivel ANTES de mezclar (la voz de ElevenLabs llega mucho más baja que la de Kokoro).
+    musica: pista del usuario en bucle (p. ej. assets/musica/tsuki-nami-x-nami.mp3) en vez del colchón generado."""
+    if musica:
+        musica_propia(musica, total, out / "musica.wav")
+    else:
+        audio.musica(total, out / "musica.wav")
     audio.efectos(total, inicios, out / "efectos.wav", entradas_yami=entradas_yami)
     pistas = {}
-    for nombre, ruta, nivel in (("voz", ruta_voz, NIVEL_VOZ), ("musica", out / "musica.wav", NIVEL_MUSICA),
+    for nombre, ruta, nivel in (("voz", ruta_voz, NIVEL_VOZ), ("musica", out / "musica.wav", nivel_musica or NIVEL_MUSICA),
                                 ("efectos", out / "efectos.wav", NIVEL_EFECTOS)):
         pistas[nombre] = out / f"_{nombre}_nivel.wav"
         normalizar(ruta, pistas[nombre], objetivo=nivel, pico=-3.0)
     cruda = out / "mezcla_cruda.wav"
     ffmpeg("-i", pistas["voz"], "-i", pistas["musica"], "-i", pistas["efectos"], "-filter_complex",
            "[0:a]apad,asplit=2[v][sc];"
-           "[1:a][sc]sidechaincompress=threshold=0.02:ratio=6:attack=20:release=400[md];"
+           f"[1:a][sc]sidechaincompress=threshold=0.02:ratio={1.6 if musica else 6}:attack=20:release=400[md];"
            "[v][md][2:a]amix=inputs=3:normalize=0:duration=longest,"
            f"atrim=0:{total:.3f}", "-ar", 48000, "-ac", 2, cruda)
     normalizar(cruda, destino)
@@ -341,7 +351,7 @@ def remezclar(ruta_guion):
     inicios = [e["ini"] for e in rep["escenas"]]
     entradas = [e["ini"] for e in rep["escenas"] if e["visual"].startswith("yami/") and e["ini"] > 0]
     mezcla = out / "mezcla.wav"
-    mezclar(out, out / f"{g['id']}_voz.wav", total, inicios, entradas, mezcla)
+    mezclar(out, out / f"{g['id']}_voz.wav", total, inicios, entradas, mezcla, g.get("musica"), g.get("musica_lufs"))
     for video in (out / f"{g['id']}.mp4", out / f"{g['id']}_subtitulado.mp4"):
         tmp = video.with_suffix(".tmp.mp4")
         ffmpeg("-i", video, "-i", mezcla, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
@@ -351,12 +361,15 @@ def remezclar(ruta_guion):
     print(f"✓ audio rehecho: {out}")
 
 
-def agregar_outro(videos, out, segundos=10.0):
+def agregar_outro(videos, out, segundos=10.0, musica=None, desde=0.0):
     """Pega el outro de OtooTales (assets/outro/outro-vertical.mp4, sin audio) al final de cada MP4,
     con música de fondo de cola (-24 LUFS, con fundidos). Activado con `outro: true` en el guion."""
     outro = RAIZ / "assets" / "outro" / "outro-vertical.mp4"
     cola_cruda, cola = out / "_cola_cruda.wav", out / "_cola.wav"
-    audio.musica(segundos, cola_cruda, semilla=9)
+    if musica:
+        musica_propia(musica, segundos, cola_cruda, desde=desde)
+    else:
+        audio.musica(segundos, cola_cruda, semilla=9)
     normalizar(cola_cruda, cola, objetivo=-24.0, pico=-3.0)
     for video in videos:
         tmp = video.with_suffix(".outro.mp4")
@@ -405,7 +418,7 @@ def render(ruta_guion, solo_voz=False, audio_externo=None):
     inicios = [0.0] + [t0 for t0, _ in tramos[1:]]
     entradas_yami = [a for e, a in zip(g["escenas"], inicios) if e["visual"].startswith("yami/") and a > 0]
     mezcla = out / "mezcla.wav"
-    mezclar(out, ruta_voz, total, inicios, entradas_yami, mezcla)
+    mezclar(out, ruta_voz, total, inicios, entradas_yami, mezcla, g.get("musica"), g.get("musica_lufs"))
 
     print("· video")
     finales = inicios[1:] + [total]
@@ -462,7 +475,7 @@ def render(ruta_guion, solo_voz=False, audio_externo=None):
 
     if g.get("outro"):
         print("· outro")
-        agregar_outro([limpio, out / f"{g['id']}_subtitulado.mp4"], out)
+        agregar_outro([limpio, out / f"{g['id']}_subtitulado.mp4"], out, musica=g.get("musica"), desde=total)
     dur = duracion(limpio)
     (out / "publicar.txt").write_text(
         f"{g['titulo']}\nPublicar: {g['publicar']}\n\n--- DESCRIPCIÓN (copiar) ---\n{g['descripcion'].strip()}\n\n"
