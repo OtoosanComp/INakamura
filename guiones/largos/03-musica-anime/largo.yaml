@@ -8,7 +8,8 @@ musica_lufs: -50
 subs_dinamicos: true
 colores: true
 turnos: turnos.json          # quien habla aparece en su lado (Yami der · Tsuki izq), anime/IRL alternando
-turnos_expr: {}
+turnos_expr: {3: risa, 4: pensativa, 15: paz, 32: señala, 33: sorprendida, 41: risa}   # índice de turnos.json → cara
+turnos_irl_yami: [i_neutral, i_risa, i_pensativa, i_burlona, i_sorpresa, i_maliciosa]
 portada_t: 2.0
 
 imagenes:
@@ -32,6 +33,12 @@ imagenes:
   sala:       {archivo: assets/fondos/m-sala-radio.jpg}
   libros:     {archivo: assets/fondos/h-libros-psicologia.jpg}
   monitor:    {archivo: assets/fondos/h-cuarto-gamer.jpg}
+  i_neutral:  {archivo: personajes/yami/irl/stickers/irl-neutral.jpg}
+  i_risa:     {archivo: personajes/yami/irl/stickers/irl-risa.jpg}
+  i_pensativa: {archivo: personajes/yami/irl/stickers/irl-pensativa.jpg}
+  i_burlona:  {archivo: personajes/yami/irl/stickers/irl-burlona.jpg}
+  i_sorpresa: {archivo: personajes/yami/irl/stickers/irl-sorpresa.jpg}
+  i_maliciosa: {archivo: personajes/yami/irl/stickers/irl-maliciosa.jpg}
   # Tsuki IRL (fotos extra) y las gemelas
   t_musica:   {archivo: personajes/tsuki/irl/originales/07_escuchando_musica.png}
   t_cafe:     {archivo: personajes/tsuki/irl/originales/08_tomando_cafe.png}

@@ -16,8 +16,8 @@ fondos:
     prompt: empty concert stage with purple and blue spotlights, smoke, drum kit and microphone stand, epic atmosphere
     semilla: 511
   - id: m-audifonos
-    prompt: headphones resting on a desk next to a glowing smartphone, cozy bedroom at night, purple neon light, close up
-    semilla: 521
+    prompt: close up of large black over-ear headphones lying on a wooden desk, glowing smartphone beside them, cozy bedroom at night, purple neon light, object only
+    semilla: 527
   - id: m-vinilo
     prompt: vinyl record player spinning on a wooden shelf, stacks of records, warm lamp, cozy retro room at night
     semilla: 531
@@ -43,8 +43,8 @@ fondos:
     prompt: grand old opera house interior, red velvet seats, golden balconies, chandelier, empty, dramatic lighting
     semilla: 601
   - id: m-perro-campana
-    prompt: cute small dog sitting next to a brass bell on a wooden floor, warm cozy room, soft light, anime style animal
-    semilla: 611
+    prompt: cute shiba inu puppy dog with floppy ears and a dog nose, sitting next to a small brass bell on a wooden floor, warm cozy room, anime style
+    semilla: 617
     negativo_extra: blood, injury, cage
   - id: m-cielo-batalla
     prompt: epic sky after a battle, dramatic clouds parting, rays of golden light, ruined city silhouette in the distance, hopeful

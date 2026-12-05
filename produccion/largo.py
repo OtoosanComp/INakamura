@@ -188,7 +188,12 @@ def turnos_auto(conf, cues):
         n = cuenta[v]
         cuenta[v] += 1
         c = {"t": max(x["ini"] - 0.15, 0), "t_fin": x["fin"] + 0.25, "auto": True}
-        if v == "yami":
+        irl_yami = conf.get("turnos_irl_yami")
+        if v == "yami" and irl_yami and n % 3 == 1 and not expr.get(i):
+            k = n // 3
+            c.update(irl=[irl_yami[(k + j) % len(irl_yami)] for j in range(3)], lado="der",
+                     cambio=max((x["fin"] - x["ini"]) / 3, 1.5))
+        elif v == "yami":
             c.update(yami=expr.get(i, "seria"), lado="der")
         elif n % 2 == 0 or expr.get(i):
             c.update(tsuki=expr.get(i, "seria"), lado="izq")
