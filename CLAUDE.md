@@ -41,6 +41,8 @@ Lee `biblia/biblia-yami.md` antes de escribir nada. Skills del proyecto: `yami-g
   portadas oficiales al mencionar cada anime (`portada:`; se descargan a la caché, no se suben al repo público).
 - Reel 5 (por qué el mundo se obsesionó con las yandere): entregado (55 s), con cosplays de las gemelas (`cosplay/…`,
   recortes de cara en `personajes/gemelas/cosplay/`). Siguiente: video largo de las yandere (junta Reels 1, 4 y 5).
+- Reel 6 (Hikaru Nara, `guiones/semana-03-shigatsu/`): entregado (64 s con outro), solo Yami, portada de Shigatsu y
+  música del usuario de fondo («Nami x Nami», `musica:` + `musica_lufs: -31`, sigue en el outro).
 - ElevenLabs: ~7,900 de 10,000 créditos usados este mes (plan gratis, sin uso comercial).
 - Mezcla: cada pista se iguala antes de mezclar (voz -16, música -31, efectos -27 LUFS; final -14). `render.py --remezclar`
   rehace solo el audio de un Reel ya armado. (Antes la voz de ElevenLabs quedaba 15 dB bajo los efectos.)
