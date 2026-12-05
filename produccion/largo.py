@@ -862,7 +862,8 @@ def cuadro(t, conf, cues, subs, total, d_out=None, palabras=None):
             y = int(BASE - im.height - 70 - 6 * energia * (expr != "seria"))
             f.alpha_composite(im, (x, y))
         if c.get("cosplay") and c["t"] <= t < c["t"] + c.get("dur_cosplay", 6.0):
-            izq, der = (True, der) if c.get("lado_cosplay", "izq") == "izq" else (izq, True)
+            if not VERTICAL:   # en vertical la foto va arriba: no ocupa el lado de los subtítulos
+                izq, der = (True, der) if c.get("lado_cosplay", "izq") == "izq" else (izq, True)
             hay_foto = True
             cosplay(f, c, t, conf)
         if c.get("portada") and c["t"] <= t < c["t"] + c.get("dur_portada", 5.0):
