@@ -1,0 +1,66 @@
+# Fondos del largo 03 (música del anime). 16:9, calidad media. Solo escenarios/objetos: sin personas, sin texto.
+formato: horizontal
+escalar: false
+estilo: >-
+  anime background art, cinematic lighting, beautiful detailed scenery, purple and blue tones with warm accents,
+  masterpiece, best quality, no humans
+negativo: >-
+  blood, gore, weapon, violence, nsfw, nude, 1girl, girl, woman, man, person, human, face, body, hands,
+  text, letters, words, watermark, signature, logo, lowres, blurry, deformed
+
+fondos:
+  - id: m-piano-salon
+    prompt: grand piano in an empty music classroom at sunset, golden light through windows, dust particles, nostalgic
+    semilla: 501
+  - id: m-escenario
+    prompt: empty concert stage with purple and blue spotlights, smoke, drum kit and microphone stand, epic atmosphere
+    semilla: 511
+  - id: m-audifonos
+    prompt: headphones resting on a desk next to a glowing smartphone, cozy bedroom at night, purple neon light, close up
+    semilla: 521
+  - id: m-vinilo
+    prompt: vinyl record player spinning on a wooden shelf, stacks of records, warm lamp, cozy retro room at night
+    semilla: 531
+  - id: m-partitura
+    prompt: open sheet music on a piano stand, candle light, soft bokeh, close up, elegant, dark purple background
+    semilla: 541
+  - id: m-guitarra
+    prompt: electric guitar leaning on an amplifier in a small rehearsal room, neon lights, posters on the wall
+    semilla: 551
+  - id: m-diapason
+    prompt: still life, metal tuning fork and metronome on a black velvet table, single spotlight, scientific mood, object only
+    semilla: 561
+  - id: m-tele-opening
+    prompt: old crt television glowing with colorful abstract light in a dark living room at night, nostalgic 2000s room
+    semilla: 571
+  - id: m-cerebro-neon
+    prompt: abstract glowing neon network of light lines shaped like a brain hologram floating in dark space, purple and blue, sci-fi
+    semilla: 581
+  - id: m-cronometro
+    prompt: still life, vintage stopwatch on a dark table, dramatic light, motion blur sparkles, object only
+    semilla: 591
+  - id: m-opera
+    prompt: grand old opera house interior, red velvet seats, golden balconies, chandelier, empty, dramatic lighting
+    semilla: 601
+  - id: m-perro-campana
+    prompt: cute small dog sitting next to a brass bell on a wooden floor, warm cozy room, soft light, anime style animal
+    semilla: 611
+    negativo_extra: blood, injury, cage
+  - id: m-cielo-batalla
+    prompt: epic sky after a battle, dramatic clouds parting, rays of golden light, ruined city silhouette in the distance, hopeful
+    semilla: 621
+  - id: m-silencio
+    prompt: empty dark room with a single beam of moonlight on the floor, total silence mood, minimalist, deep shadows
+    semilla: 631
+  - id: m-tinta-ma
+    prompt: japanese sumi-e ink painting of a single branch and a small moon with large empty white space, minimalist, zen
+    semilla: 641
+  - id: m-azotea-atardecer
+    prompt: school rooftop at sunset with fence and cherry blossom petals flying, bittersweet nostalgic mood
+    semilla: 651
+  - id: m-album-fotos
+    prompt: old photo album open on a table with polaroid pictures blurred, cassette tapes and a walkman, nostalgic warm light
+    semilla: 661
+  - id: m-sala-radio
+    prompt: 1990s family living room with an old radio cassette player on a shelf, warm afternoon light, cozy and nostalgic
+    semilla: 671
