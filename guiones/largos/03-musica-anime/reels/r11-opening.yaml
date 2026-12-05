@@ -1,0 +1,147 @@
+# Reel (ANTES del largo) — ¿Por qué no puedes saltarte el opening?. Cortado del largo 03, sin voz nueva.
+id: r11-opening
+de: largo03-musica
+guion: x
+formato: vertical
+subs_dinamicos: true
+colores: true
+musica: assets/musica/tense-bassline.mp3
+musica_lufs: -50
+portada_t: 0.6
+titulo: ¿Por qué no puedes saltarte el opening?
+tramos:
+- - 227.1
+  - 249.6
+- - 250.1
+  - 267.9
+- - 295.4
+  - 301.6
+- - 301.9
+  - 311.2
+remate: false
+turnos: auto
+turnos_de: ../turnos.json
+turnos_irl_yami:
+- i_neutral
+- i_risa
+- i_pensativa
+- i_burlona
+- i_sorpresa
+- i_maliciosa
+imagenes:
+  piano:
+    archivo: assets/fondos/m-piano-salon.jpg
+  escenario:
+    archivo: assets/fondos/m-escenario.jpg
+  audifonos:
+    archivo: assets/fondos/m-guitarra.jpg
+  vinilo:
+    archivo: assets/fondos/m-vinilo.jpg
+  partitura:
+    archivo: assets/fondos/m-partitura.jpg
+  guitarra:
+    archivo: assets/fondos/m-guitarra.jpg
+  diapason:
+    archivo: assets/fondos/m-diapason.jpg
+  tele:
+    archivo: assets/fondos/m-tele-opening.jpg
+  cerebro:
+    archivo: assets/fondos/m-cerebro-neon.jpg
+  cronometro:
+    archivo: assets/fondos/m-cronometro.jpg
+  opera:
+    archivo: assets/fondos/m-opera.jpg
+  perro:
+    archivo: assets/fondos/m-perro-campana.jpg
+  cielo:
+    archivo: assets/fondos/m-cielo-batalla.jpg
+  silencio:
+    archivo: assets/fondos/m-silencio.jpg
+  tinta:
+    archivo: assets/fondos/m-tinta-ma.jpg
+  azotea:
+    archivo: assets/fondos/m-azotea-atardecer.jpg
+  album:
+    archivo: assets/fondos/m-album-fotos.jpg
+  sala:
+    archivo: assets/fondos/m-sala-radio.jpg
+  libros:
+    archivo: assets/fondos/h-libros-psicologia.jpg
+  monitor:
+    archivo: assets/fondos/h-cuarto-gamer.jpg
+  i_neutral:
+    archivo: personajes/yami/irl/stickers/irl-neutral.jpg
+  i_risa:
+    archivo: personajes/yami/irl/stickers/irl-risa.jpg
+  i_pensativa:
+    archivo: personajes/yami/irl/stickers/irl-pensativa.jpg
+  i_burlona:
+    archivo: personajes/yami/irl/stickers/irl-burlona.jpg
+  i_sorpresa:
+    archivo: personajes/yami/irl/stickers/irl-sorpresa.jpg
+  i_maliciosa:
+    archivo: personajes/yami/irl/stickers/irl-maliciosa.jpg
+  t_musica:
+    archivo: personajes/tsuki/irl/originales/07_escuchando_musica.png
+  t_cafe:
+    archivo: personajes/tsuki/irl/originales/08_tomando_cafe.png
+  t_sonrisa:
+    archivo: personajes/tsuki/irl/originales/02_media_sonrisa.png
+  t_sorpresa:
+    archivo: personajes/tsuki/irl/originales/03_sorpresa.png
+  gemelas:
+    archivo: personajes/gemelas/cosplay/gemelas-selfie.png
+  s_risa:
+    archivo: personajes/yami/irl/stickers/risa.jpg
+  s_guino:
+    archivo: personajes/yami/irl/stickers/guino.jpg
+  s_shh:
+    archivo: personajes/yami/irl/stickers/shh.jpg
+  s_sorpresa:
+    archivo: personajes/yami/irl/stickers/sorpresa.jpg
+  hd_seria:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-seria.jpg
+  hd_sonrisa:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-sonrisa.jpg
+  p_naruto:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20-dE6UHbFFg1A5.jpg
+    nombre: naruto.jpg
+    titulo: NARUTO
+  p_gurren:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx2001-XwRnjzGeFWRQ.png
+    nombre: gurren.png
+    titulo: GURREN LAGANN
+  p_klk:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b18679-lbkq7iYESoFW.png
+    nombre: klk.png
+    titulo: KILL LA KILL
+  p_jjk:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg
+    nombre: jjk.jpg
+    titulo: JUJUTSU KAISEN
+cues:
+- seccion: 0
+  img: tele
+  gancho: '¿POR QUÉ NO PUEDES
+
+    SALTARTE EL OPENING?'
+  dur_gancho: 3.2
+- en: casi todos los openings duran
+  tarjeta: TV SIZE ≈ 1:30
+  dur: 6
+- en: Es como tener que contar
+  sticker: s_risa
+  lado: der
+- en: Y aquí entra mi parte
+  img: cerebro
+  tarjeta: DOPAMINA EN LA ANTICIPACIÓN
+  fuente: Salimpoor et al., 2011 · McGill
+  dur: 9
+- en: Por eso en el episodio uno
+  img: monitor
+- en: Haz la prueba
+  img: audifonos
+  cosplay: t_musica
+  lado_cosplay: izq
+  inclina: -4
+  dur_cosplay: 6

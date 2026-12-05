@@ -38,7 +38,7 @@ def aplicar_formato(conf):
     MARCA = bool(conf.get("marca", True))
     if conf.get("formato") == "vertical":
         W, H, VERTICAL = 1080, 1920, True
-        BASE, TOP, CY_FOTO, ALTO_COS, ALTO_YAMI = 1440, 230, 770, 760, 560
+        BASE, TOP, CY_FOTO, ALTO_COS, ALTO_YAMI = 1560, 230, 740, 640, 400
 PARTE_SEG = 120.0
 FUNDIDO = 0.6
 PAUSA_ENTRE_PARTES = 0.7
@@ -178,7 +178,8 @@ def turnos_auto(conf, cues):
     """Con `turnos: turnos.json` (de dialogo.py): en cada turno aparece quien habla (Yami a la derecha, Tsuki a la
     izquierda), alternando versión anime / IRL. Turnos muy cortos (< 2.5 s) se pegan al anterior de la misma voz.
     `turnos_expr: {indice: expresión}` cambia la cara de un turno (p. ej. {3: risa})."""
-    ts = json.loads((Path(conf["_dir"]) / conf["turnos"]).read_text(encoding="utf-8"))
+    ruta_t = SALIDA / conf["id"] / "turnos.json" if conf["turnos"] == "auto" else Path(conf["_dir"]) / conf["turnos"]
+    ts = json.loads(ruta_t.read_text(encoding="utf-8"))
     expr = {int(k): v for k, v in (conf.get("turnos_expr") or {}).items()}
     cuenta = {"yami": 0, "tsuki": 0}
     for i, x in enumerate(ts):
@@ -311,9 +312,11 @@ def subtitulo_dinamico(f, bloques, t, izq_ocupado, der_ocupado, hay_foto=False):
     else:
         return
     activa = max([i for i, p in enumerate(b["pal"]) if p["ini"] - 0.05 <= t] or [0])
-    if VERTICAL:
-        cy = 1290 if hay_foto else (610 if (izq_ocupado or der_ocupado) else 1150)
-        cx, tam = W // 2, 74
+    if VERTICAL:   # tarjeta de quien habla abajo a un lado → subtítulo en la otra mitad, a su altura
+        if izq_ocupado != der_ocupado:
+            cx, cy, tam = (int(W * 0.66) if izq_ocupado else int(W * 0.34)), 1250, 60
+        else:
+            cx, cy, tam = W // 2, (1250 if hay_foto else 1150), 74
     elif izq_ocupado and der_ocupado:
         cx, cy, tam = W // 2, H - 95, 44
     elif der_ocupado:
@@ -323,6 +326,9 @@ def subtitulo_dinamico(f, bloques, t, izq_ocupado, der_ocupado, hay_foto=False):
     else:
         cx, cy, tam = W // 2, int(H * 0.62), 62
     im = render_bloque(b, activa, tam)
+    maxw = int(W * 0.62) if (VERTICAL and izq_ocupado != der_ocupado) else W - 40
+    if im.width > maxw:   # que no se salga de su mitad de pantalla
+        im = im.resize((maxw, int(im.height * maxw / im.width)), Image.LANCZOS)
     dt = t - b["ini"]
     if dt < 0.12:  # aparece con un pequeño "pop"
         s = 0.85 + 0.15 * suave(dt / 0.12)

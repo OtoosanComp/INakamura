@@ -36,6 +36,7 @@ def main(ruta):
     d = SALIDA / conf["id"]
     d.mkdir(parents=True, exist_ok=True)
     piezas, palabras, t = [], [], 0.0
+    mapa = []   # (ini_original, fin_original, desplazamiento) para reubicar los turnos de quién habla
     sil = d / "pausa.wav"
     ffmpeg("-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", PAUSA, sil)
     for k, (a, b) in enumerate(conf["tramos"]):
@@ -51,6 +52,7 @@ def main(ruta):
                "afade=t=in:d=0.03,areverse,afade=t=in:d=0.04,areverse", "-ar", 48000, "-ac", 1, out)
         palabras += [{"palabra": p["palabra"], "ini": p["ini"] - ini + t, "fin": p["fin"] - ini + t, "escena": 0}
                      for p in dentro]
+        mapa.append((ini, fin, t - ini))
         t += duracion(out) + PAUSA
         piezas += [out, sil]
     cierres = conf.get("cierre") or []
@@ -75,6 +77,17 @@ def main(ruta):
     datos = {"secciones": [{"titulo": conf["id"], "texto": " ".join(p["palabra"] for p in palabras), "ini": 0.0,
                             "fin": total}], "palabras": palabras, "info": {"de": conf["de"]}, "duracion": total}
     (d / "alineacion.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1))
+    # turnos (Yami/Tsuki) del largo, recortados y movidos a los tiempos del Reel
+    if conf.get("turnos_de"):
+        origen = json.loads((Path(ruta).parent / conf["turnos_de"]).read_text(encoding="utf-8"))
+        nuevos = []
+        for x in origen:
+            for a, b, desp in mapa:
+                i0, i1 = max(x["ini"], a), min(x["fin"], b)
+                if i1 - i0 > 0.4:
+                    nuevos.append({"voz": x["voz"], "ini": round(i0 + desp, 3), "fin": round(i1 + desp, 3),
+                                   "texto": x["texto"]})
+        (d / "turnos.json").write_text(json.dumps(nuevos, ensure_ascii=False, indent=1), encoding="utf-8")
     print(conf["id"], round(total, 1), "s")
     if total > 60:
         print("¡OJO! pasa de 60 s")
