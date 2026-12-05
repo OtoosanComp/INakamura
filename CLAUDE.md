@@ -57,6 +57,10 @@
   `assets/fuentes/`. Estilo `produccion/marca.py` → `texto_marca()`: degradado por personaje (Yami: cobre→rosa→morado;
   Tsuki: azul hielo→lavanda), contorno doble, halo de neón y destellos ✦. `largo.py` la usa por defecto (`marca: false`
   vuelve a Inter). Subtítulos dinámicos siguen en Inter (más legibles en movimiento). Miniaturas y portadas: igual.
+- **Duración de los largos (5-dic):** 10 min + unos segundos CON el outro (≈ 9,000–9,200 caracteres de voz a ~15.5
+  car/s + pausas entre turnos). Objetivo: anuncios a mitad (≥ 8 min) y más horas de reproducción (llevaban 9 h al 5-dic).
+- **Tsuki** entra como "la experta en música" (voz ElevenLabs `COANbszvV52xy2i5YDYX`, la eligió el usuario). Yami lleva la
+  psicología; se pasan la palabra con humor. Largo 03: `guiones/largos/03-musica-anime/guion.md` (YAMI:/TSUKI:).
 - En general el formato del largo 02 v2 gustó: estructura, guion, Yami 2D + IRL estilo PNGtuber, chibi de censura.
 
 Rama `proyecto-meta` del repo OtoosanComp/INakamura (rama huérfana, separada del POS). El usuario trabaja **solo desde el
