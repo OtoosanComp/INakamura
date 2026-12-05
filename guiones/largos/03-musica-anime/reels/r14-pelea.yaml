@@ -5,7 +5,7 @@ guion: x
 formato: vertical
 subs_dinamicos: true
 colores: true
-musica: assets/musica/tense-bassline.mp3
+musica: assets/musica/tsuki-nami-x-nami.mp3
 musica_lufs: -50
 portada_t: 0.6
 titulo: El opening en la pelea final
@@ -30,7 +30,40 @@ turnos_irl_yami:
 - i_burlona
 - i_sorpresa
 - i_maliciosa
+turnos_irl_tsuki: [ti_neutral, ti_sonrisa, ti_suave, ti_pensativa, ti_sorpresa, ti_manos]
+turnos_caras:
+  "Y antes de que preguntes": [ti_sonrisa, ti_neutral]
+  "Dos: eso de que": [ti_neutral, ti_pensativa, ti_sorpresa]
+  "Empecemos con uno de los secretos": [ti_neutral, ti_suave, ti_sonrisa]
+  "Los japoneses tienen una palabra": [ti_suave, ti_manos, ti_neutral]
+  "Súmale una limitación": [ti_neutral, ti_sorpresa, ti_sonrisa]
+  "El ejemplo rey": [ti_musica, ti_suave, ti_manos]
+  "El protagonista está molido": [ti_sorpresa, ti_neutral, ti_sonrisa]
+  "En la estética japonesa": [ti_manos, ti_pensativa, ti_suave]
+  "Por eso esas canciones": [ti_suave, ti_neutral, ti_sonrisa]
+  "…y yo soy Tsuki": [ti_sonrisa]
 imagenes:
+  ti_neutral:
+    archivo: personajes/tsuki/irl/originales/01_neutral.png
+    recorte: [180, 60, 1010, 1100]
+  ti_sonrisa:
+    archivo: personajes/tsuki/irl/originales/02_media_sonrisa.png
+    recorte: [132, 20, 962, 1060]
+  ti_sorpresa:
+    archivo: personajes/tsuki/irl/originales/03_sorpresa.png
+    recorte: [180, 60, 1010, 1100]
+  ti_pensativa:
+    archivo: personajes/tsuki/irl/originales/04_pensativa.png
+    recorte: [215, 20, 1045, 1060]
+  ti_suave:
+    archivo: personajes/tsuki/irl/originales/05_hablando_suave.png
+    recorte: [180, 60, 1010, 1100]
+  ti_manos:
+    archivo: personajes/tsuki/irl/originales/06_susurro.png
+    recorte: [0, 20, 768, 980]
+  ti_musica:
+    archivo: personajes/tsuki/irl/originales/07_escuchando_musica.png
+    recorte: [0, 20, 768, 980]
   piano:
     archivo: assets/fondos/m-piano-salon.jpg
   escenario:

@@ -198,6 +198,14 @@ def turnos_auto(conf, cues):
             c.update(yami=expr.get(i, "seria"), lado="der")
         elif n % 2 == 0 or expr.get(i):
             c.update(tsuki=expr.get(i, "seria"), lado="izq")
+        elif conf.get("turnos_irl_tsuki"):
+            # Tsuki IRL estilo PNGtuber (como Yami): la cara de la expresión adecuada, rebotando con la voz.
+            # `turnos_caras: {"inicio del texto del turno": [caras]}`; si no, rota `turnos_irl_tsuki`.
+            caras = next((v for k, v in (conf.get("turnos_caras") or {}).items() if x["texto"].startswith(k)), None)
+            if not caras:
+                lst = conf["turnos_irl_tsuki"]
+                caras = [lst[(n + j) % len(lst)] for j in range(3)]
+            c.update(irl=caras, lado="izq", quien="tsuki", cambio=max((x["fin"] - x["ini"]) / len(caras), 1.5))
         else:
             c.update(tsuki_irl=True, lado="izq")
         cues.append(c)
@@ -523,7 +531,8 @@ _animador = None
 
 LISTAS_TSUKI = RAIZ / "personajes" / "tsuki" / "anime" / "listas"
 IRL_TSUKI = RAIZ / "personajes" / "tsuki" / "irl"
-MENTA = (110, 235, 195)   # halo de Tsuki (sus ojos verdes)
+MENTA = (110, 235, 195)   # halo de Tsuki anime (sus ojos verdes)
+ROJO_NEON = (255, 45, 85)  # marco y halo de Tsuki IRL
 
 
 def yami_cara(expr, boca, parpadeo, quien="yami"):
@@ -654,6 +663,8 @@ def portada(f, c, t, conf):
     im = _cache[k]
     if VERTICAL:
         f.alpha_composite(con_alfa(im, a), (int(W - im.width - 20 + 40 * (1 - a)), TOP - 10))
+    elif c.get("lado_portada") == "der":   # arriba a la derecha: libre aunque hable alguien a la izquierda
+        f.alpha_composite(con_alfa(im, a), (int(W - im.width - 20 + 40 * (1 - a)), TOP))
     elif c.get("cosplay") and c.get("lado_cosplay", "izq") == "izq":   # no encimar con la foto de cosplay
         f.alpha_composite(con_alfa(im, a), (int(W - im.width - 20 + 40 * (1 - a)), BASE - im.height - 100))
     else:
@@ -661,14 +672,16 @@ def portada(f, c, t, conf):
 
 
 def yami_irl(f, c, t, conf, energia):
-    """Yami realista "hablando" estilo PNGtuber: rebota con la voz y cambia de expresión cada ~2.4 s."""
+    """Yami (o Tsuki, `quien: tsuki`) realista "hablando" estilo PNGtuber: rebota con la voz y cambia de expresión."""
     fin = c.get("t_fin", c["t"] + 4.0)
     caras = c["irl"] if isinstance(c["irl"], list) else [c["irl"]]
     i = min(int((t - c["t"]) / c.get("cambio", 2.4)), len(caras) - 1)
-    k = ("irl", caras[i])
+    tsuki = c.get("quien") == "tsuki"
+    k = ("irl", caras[i], tsuki)
     if k not in _cache:
-        _cache[k] = tarjeta_imagen(imagen(caras[i], conf), alto=ALTO_YAMI + 20, borde=(255, 255, 255), grosor=6,
-                                   brillo=CIAN if COLORES else None)
+        _cache[k] = tarjeta_imagen(imagen(caras[i], conf), alto=ALTO_YAMI + 20,
+                                   borde=(255, 120, 140) if tsuki else (255, 255, 255), grosor=6,
+                                   brillo=(ROJO_NEON if tsuki else CIAN) if COLORES else None)
     im = _cache[k]
     a = entrada(t, c["t"], fin)
     s = 1.0 + 0.035 * min(energia, 1.2)

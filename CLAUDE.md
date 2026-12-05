@@ -71,6 +71,12 @@
   `reels/publicar.txt`; YouTube en `publicar-youtube.txt` + `miniaturas/miniatura-a.jpg`.
   `largo.py ... video` rehace solas las partes más viejas que el YAML o la alineación (antes reusaba la imagen vieja).
   En Reels, el letrero de un concepto NO va en la primera frase (se encima con el gancho de 0–3.2 s).
+  **v2 (5-dic, notas del usuario):** Tsuki IRL "hablando" (boca pegada) se veía rara → ahora es PNGtuber como Yami IRL:
+  caras fijas `ti_*` (de `personajes/tsuki/irl/originales/`) que rebotan con la voz, marco y halo ROJO NEÓN; la cara
+  por turno sale de `turnos_caras: {"inicio del texto": [caras]}` (si no, rota `turnos_irl_tsuki`). La boca 2D de
+  Tsuki ya no deja aro oscuro (`tsuki_expresiones.boca_abierta`). Música: «Nami x Nami» (canción de Tsuki, del
+  usuario, `assets/musica/tsuki-nami-x-nami.mp3`); en el largo a -45 LUFS (a -50 "no hay música"), Reels siguen a -50.
+  Portadas con `lado_portada: der` van arriba a la derecha (no tapan a quien habla a la izquierda).
 - En general el formato del largo 02 v2 gustó: estructura, guion, Yami 2D + IRL estilo PNGtuber, chibi de censura.
 
 Rama `proyecto-meta` del repo OtoosanComp/INakamura (rama huérfana, separada del POS). El usuario trabaja **solo desde el

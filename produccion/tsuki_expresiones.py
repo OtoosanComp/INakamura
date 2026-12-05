@@ -21,7 +21,7 @@ EXPRESIONES = {
     "carcajada": "Hoja_B_fila2_pose03", "saludo": "Hoja_B_fila3_pose03", "baquetas": "Hoja_B_fila3_pose04",
     "orgullosa": "Hoja_B_fila1_pose03",
 }
-BOCA = (739, 656, 25, 15)               # centro x, y y radios (en la imagen x4)
+BOCA = (745, 657, 24, 15)               # centro x, y y radios (en la imagen x4)
 OJOS = [(160 * 4, 109 * 4, 70, 30), (214 * 4, 130 * 4, 44, 24)]
 
 
@@ -35,17 +35,23 @@ def x4(nombre):
 
 
 def boca_abierta(im):
+    """Boca abierta estilo anime (media luna: arriba recta, abajo redonda). La capa que tapa los labios cerrados
+    lleva el color de piel en TODO el lienzo y solo se difumina la transparencia: así no deja un aro oscuro."""
     im = im.copy()
     cx, cy, rx, ry = BOCA
     arr = np.asarray(im)
-    piel = tuple(int(v) for v in arr[int(cy + ry * 2.6), int(cx)][:3]) + (255,)
-    capa = Image.new("RGBA", im.size, (0, 0, 0, 0))   # tapa los labios cerrados
-    ImageDraw.Draw(capa).ellipse((cx - rx * 1.5, cy - ry * 1.1, cx + rx * 1.5, cy + ry * 1.2), fill=piel)
-    im.alpha_composite(capa.filter(ImageFilter.GaussianBlur(4)))
+    parche = arr[int(cy - ry * 3.2):int(cy - ry * 2.2), int(cx - rx):int(cx + rx), :3].reshape(-1, 3)
+    piel = tuple(int(v) for v in np.median(parche, axis=0))
+    m = Image.new("L", im.size, 0)
+    ImageDraw.Draw(m).ellipse((cx - rx * 1.75, cy - ry * 1.0, cx + rx * 1.85, cy + ry * 1.25), fill=255)
+    capa = Image.new("RGBA", im.size, piel + (255,))
+    capa.putalpha(m.filter(ImageFilter.GaussianBlur(3)))
+    im.alpha_composite(capa)
     d = ImageDraw.Draw(im)
-    d.ellipse((cx - rx, cy - ry * 0.6, cx + rx, cy + ry), fill=(92, 34, 48, 255))
-    d.ellipse((cx - rx * 0.6, cy + ry * 0.15, cx + rx * 0.6, cy + ry * 0.95), fill=(214, 112, 124, 255))
-    d.arc((cx - rx, cy - ry * 0.6, cx + rx, cy + ry), 200, 340, fill=(120, 60, 70, 255), width=4)
+    alto = ry * 1.1
+    d.chord((cx - rx, cy - alto, cx + rx, cy + alto), 0, 180, fill=(96, 36, 52, 255))
+    d.chord((cx - rx * 0.55, cy + alto * 0.25, cx + rx * 0.55, cy + alto * 0.95), 0, 180, fill=(222, 118, 130, 255))
+    d.line((cx - rx - 2, cy, cx + rx + 2, cy), fill=(80, 34, 46, 255), width=3)
     return im
 
 
