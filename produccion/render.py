@@ -351,6 +351,27 @@ def remezclar(ruta_guion):
     print(f"✓ audio rehecho: {out}")
 
 
+def agregar_outro(videos, out, segundos=10.0):
+    """Pega el outro de OtooTales (assets/outro/outro-vertical.mp4, sin audio) al final de cada MP4,
+    con música de fondo de cola (-24 LUFS, con fundidos). Activado con `outro: true` en el guion."""
+    outro = RAIZ / "assets" / "outro" / "outro-vertical.mp4"
+    cola_cruda, cola = out / "_cola_cruda.wav", out / "_cola.wav"
+    audio.musica(segundos, cola_cruda, semilla=9)
+    normalizar(cola_cruda, cola, objetivo=-24.0, pico=-3.0)
+    for video in videos:
+        tmp = video.with_suffix(".outro.mp4")
+        ffmpeg("-i", video, "-i", outro, "-i", cola, "-filter_complex",
+               "[1:v]scale=1080:1920,fps=30,format=yuv420p,setsar=1[ov];[0:v]setsar=1[mv];"
+               "[2:a]afade=t=in:d=0.4,afade=t=out:st=8.5:d=1.5,aresample=48000[ca];[0:a]aresample=48000[ma];"
+               "[mv][ma][ov][ca]concat=n=2:v=1:a=1[v][a]",
+               "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+               "-maxrate", "10M", "-bufsize", "20M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+               "-movflags", "+faststart", tmp)
+        tmp.replace(video)
+    for f in (cola_cruda, cola):
+        f.unlink(missing_ok=True)
+
+
 # ---------------------------------------------------------------- principal
 
 def render(ruta_guion, solo_voz=False, audio_externo=None):
@@ -439,6 +460,9 @@ def render(ruta_guion, solo_voz=False, audio_externo=None):
            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "10M", "-bufsize", "20M",
            "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", out / f"{g['id']}_subtitulado.mp4")
 
+    if g.get("outro"):
+        print("· outro")
+        agregar_outro([limpio, out / f"{g['id']}_subtitulado.mp4"], out)
     dur = duracion(limpio)
     (out / "publicar.txt").write_text(
         f"{g['titulo']}\nPublicar: {g['publicar']}\n\n--- DESCRIPCIÓN (copiar) ---\n{g['descripcion'].strip()}\n\n"
@@ -448,7 +472,7 @@ def render(ruta_guion, solo_voz=False, audio_externo=None):
         "[ ] Descripción con 'Contenido educativo y de divulgación, sin material gráfico'\n"
         "[ ] Máximo 3 hashtags, sin enlaces\n"
         "[ ] Subtítulos: usar el _subtitulado.mp4, o el .srt en CapCut Web/Escritorio\n"
-        f"[ ] Duración {dur:.1f} s (≤ 60 s)\n\n--- FUENTES ---\n" + "\n".join(g.get("fuentes", [])) + "\n",
+        f"[ ] Duración {dur:.1f} s (contenido ≤ 60 s{' + outro de 10 s' if g.get('outro') else ''})\n\n--- FUENTES ---\n" + "\n".join(g.get("fuentes", [])) + "\n",
         encoding="utf-8")
     reporte = {"id": g["id"], "duracion_s": round(dur, 2), "voz_s": round(tramos[-1][1], 2), "tono": tono,
                "escenas": [{"visual": e["visual"], "ini": round(a, 2), "fin": round(b, 2)}
@@ -457,7 +481,7 @@ def render(ruta_guion, solo_voz=False, audio_externo=None):
     (out / "reporte.json").write_text(json.dumps(reporte, ensure_ascii=False, indent=2))
     for tmp in ("musica.wav", "efectos.wav", "mezcla.wav"):
         (out / tmp).unlink(missing_ok=True)
-    aviso = "" if dur <= MAX_SEG else f"  ⚠ dura {dur:.1f} s: recorta el guion"
+    aviso = "" if dur - (10.0 if g.get("outro") else 0.0) <= MAX_SEG else f"  ⚠ dura {dur:.1f} s: recorta el guion"
     print(f"✓ {limpio} ({dur:.1f} s){aviso}")
     return reporte
 
