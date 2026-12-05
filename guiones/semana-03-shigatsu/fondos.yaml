@@ -1,0 +1,18 @@
+estilo: >-
+  anime illustration, cinematic soft lighting, spring atmosphere, pink and warm tones, melancholic,
+  highly detailed background, masterpiece, best quality
+negativo: >-
+  blood, gore, weapon, nsfw, nude, cleavage, text, letters, watermark, signature, logo, lowres, bad anatomy, deformed
+fondos:
+  - id: piano-sakura
+    prompt: grand piano alone on a school stage, cherry blossom petals falling through a big window, spring afternoon light, no people
+    semilla: 301
+    negativo_extra: 1girl, boy, person, human, face, hands
+  - id: mundo-color
+    prompt: city street half black and white monochrome, half bursting with vivid colors, cherry blossom petals and rainbow light spreading across, no people
+    semilla: 311
+    negativo_extra: 1girl, boy, person, human, face
+  - id: carta-sakura
+    prompt: still life, a handwritten letter in an envelope on a wooden desk, cherry blossom petals, a small violin beside it, soft spring sunlight, nostalgic, object only
+    semilla: 321
+    negativo_extra: 1girl, boy, person, human, face, hands

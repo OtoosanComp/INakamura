@@ -1,0 +1,47 @@
+# Reel 6 — Hikaru Nara (opening de Shigatsu wa Kimi no Uso). Reel suelto, solo Yami. Con outro de OtooTales.
+# Basado en el texto del usuario; datos en docs/verificacion-hikaru-nara.md (Fa# menor según Hooktheory, no mayor;
+# la letra habla de oscuridad → colores, no de "gris"; el mundo monocromo es de la historia).
+id: s03-r6-hikaru-nara
+titulo: Hikaru Nara no es triste… y aun así duele
+publicar: Siguiente Reel del calendario (ideal en abril, o cuando quieras)
+pilar: Psicología de anime (40 %)
+outro: true
+gancho_pantalla: "NO ES UNA CANCIÓN TRISTE…\nY AUN ASÍ DUELE"
+cierre_pantalla: "¿TE SIGUE DOLIENDO\nESTE OPENING?"
+resaltar: [Hikaru, Nara, triste, generación, primavera, menor, feliz, color, Kaori, reinterpreta, reevaluación, despedida, alegría, abril, felices, adiós, doliendo]
+
+escenas:
+  - visual: fondo/piano-sakura
+    portada: shigatsu
+    texto: "[Hikaru Nara|Jikáru Nára], el opening de [Shigatsu wa Kimi no Uso|Shigátsu wa kími no úso], ni siquiera es una canción triste… y aun así rompió a toda una generación."
+  - visual: yami/seria
+    tras: fondo/piano-sakura
+    texto: "Escúchala sin conocer la serie: ritmo rapidísimo, un coro lleno de energía. Suena a pura primavera."
+  - visual: yami/sorprendida
+    tras: fondo/mundo-color
+    etiqueta: "FA# MENOR · 160 BPM"
+    texto: "Y el dato curioso: según [Hooktheory|juk tíori], está en tonalidad menor… y aun así te hace sentir feliz."
+  - visual: yami/pensativa
+    tras: fondo/mundo-color
+    etiqueta: "REEVALUACIÓN"
+    texto: "En el capítulo uno, la letra habla de alguien que te saca de la oscuridad y llena tu mundo de color. Suena a romance. Pero cuando conoces la verdad sobre Kaori, tu cerebro reinterpreta la canción completa."
+  - visual: fondo/carta-sakura
+    texto: "Ya no es una bienvenida. Es una despedida… disfrazada de alegría."
+  - visual: yami/tierna
+    tras: fondo/carta-sakura
+    texto: "Por eso duele cada abril. No lloramos porque suene triste… lloramos porque suena a lo felices que fueron antes de decir adiós."
+  - visual: yami/seria
+    tras: fondo/piano-sakura
+    texto: "¿A ti también te sigue doliendo este opening? Te leo."
+
+descripcion: |
+  Hikaru Nara (Goose house), el opening de Shigatsu wa Kimi no Uso, suena a pura alegría… ¿por qué duele tanto? 🎹🌸
+  Spoiler leve del final. Contenido educativo y de divulgación. Portada © de sus respectivos autores.
+  Avatar virtual con IA.
+hashtags: ["#shigatsuwakiminouso", "#anime", "#hikarunara"]
+comentario_fijado: "¿En qué capítulo te rompió este opening? 🌸👇"
+
+fuentes:
+  - "Hikaru Nara (Goose house), opening 1; anime A-1 Pictures, oct-2014 a mar-2015: docs/verificacion-hikaru-nara.md"
+  - "Tonalidad Fa# menor, 160 BPM (transcripción de Hooktheory)"
+  - "Reevaluación (teoría de la evaluación cognitiva, Lazarus) y música agridulce (Sachs, Damasio y Habibi, 2015)"
