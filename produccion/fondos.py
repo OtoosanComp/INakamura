@@ -57,6 +57,12 @@ def main():
                    width=512, height=896,
                    generator=torch.Generator().manual_seed(f.get("semilla", 7))).images[0]
         grande = escalar_x4(img).resize((1215, 2160), Image.LANCZOS)
+        if f.get("oleo", conf.get("oleo")):  # estilo pintura al óleo (pinceladas programadas, ver oleo.py)
+            import cv2
+            import numpy as np
+            from oleo import pintar
+            grande = Image.fromarray(cv2.cvtColor(pintar(cv2.cvtColor(np.asarray(grande), cv2.COLOR_RGB2BGR)),
+                                                  cv2.COLOR_BGR2RGB))
         grande.save(SALIDA / f"{f['id']}.jpg", quality=90)
         print(f"{f['id']}: {time.time() - t:.0f} s", flush=True)
 

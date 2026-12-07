@@ -14,3 +14,4 @@ peft==0.22.0
 spandrel==0.4.2
 PyYAML==6.0.4
 pillow==13.0.0
+opencv-contrib-python-headless

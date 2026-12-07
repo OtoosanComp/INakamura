@@ -1,0 +1,63 @@
+# Reel 7 — ¿Por qué justificamos a los villanos guapos? (efecto halo + hibristofilia). Reel suelto, con outro.
+# Guion base del usuario (hecho con Gemini), versión ajustada y aprobada el 7-dic: sin "genocidio/tortura" (monetización),
+# sin el chiste del FBI con Hisoka, hibristofilia sin diagnosticar al público, cierre con pregunta (no hay largo aún).
+# Datos: docs/verificacion-villanos-guapos.md. Fondos al ÓLEO (fondos.yaml, oleo: true).
+id: s04-r7-villanos-guapos
+titulo: Si fueran feos, ya los habrías cancelado
+publicar: Siguiente Reel del calendario
+pilar: Psicología de anime (40 %)
+outro: true
+musica: assets/musica/tense-bassline.mp3
+musica_lufs: -31
+gancho_pantalla: "SI FUERAN FEOS…\nYA LOS HABRÍAS CANCELADO"
+cierre_pantalla: "¿A QUÉ VILLANO\nLE PERDONASTE TODO?"
+resaltar: [Sukuna, Esdeath, Hisoka, feos, cancelado, Shibuya, sufrir, romperla, guapísimos, carisma, trampas, halo, atractivo, bueno, hibristofilia, crímenes, rara, fuego, monstruo, excepción, villano, guapo]
+
+escenas:
+  - visual: fondo/trono-villano
+    texto: "Seamos honestos: si [Sukuna|Sukúna], [Esdeath|Ésdez] o [Hisoka|Jisóka] fueran feos, ya los habrías cancelado."
+  - visual: yami/seria
+    tras: fondo/trono-villano
+    texto: "No tengas miedo… yo te explico."
+  - visual: fondo/ciudad-ruinas
+    portada: jujutsu-kaisen
+    texto: "[Sukuna|Sukúna] arrasó con un pedazo enorme de [Shibuya|Shibúya]."
+  - visual: cosplay/tsuki-esdeath
+    tras: fondo/palacio-hielo
+    portada: akame-ga-kill
+    texto: "[Esdeath|Ésdez] disfruta hacer sufrir a sus enemigos."
+  - visual: fondo/naipes-joker
+    portada: hunter-x-hunter
+    texto: "E [Hisoka|Jisóka]… pelea con la gente solo para ver si vale la pena romperla."
+  - visual: yami/sorprendida
+    tras: fondo/trono-villano
+    texto: "Pero como son guapísimos y tienen carisma, el fandom dice: «ay, es que nadie lo entiende»."
+  - visual: yami/pensativa
+    tras: fondo/halo-dorado
+    etiqueta: "EFECTO HALO · THORNDIKE, 1920"
+    texto: "No estás mal: tu cerebro cae en dos trampas. La primera es el efecto halo: si alguien es atractivo, asumimos que también es bueno… o al menos, no tan malo."
+  - visual: yami/seria
+    tras: fondo/naipes-joker
+    etiqueta: "HIBRISTOFILIA"
+    texto: "La segunda tiene nombre raro: hibristofilia, la atracción por quien comete crímenes. En la vida real es rara."
+  - visual: fondo/vela-cristal
+    texto: "Porque la ficción es el único lugar donde jugamos con fuego sin quemarnos."
+  - visual: yami/tierna
+    tras: fondo/vela-cristal
+    texto: "No nos enamoramos del monstruo por el daño que hace… sino por la fantasía de ser su única excepción."
+  - visual: yami/seria
+    tras: fondo/trono-villano
+    texto: "¿A qué villano le perdonaste todo nomás porque estaba guapo?"
+
+descripcion: |
+  Sukuna, Esdeath, Hisoka… ¿por qué les perdonamos todo? 👑🔥 Efecto halo + hibristofilia, explicado sin morbo.
+  Personajes de ficción: lectura con conceptos de psicología, no diagnóstico. Contenido educativo y de divulgación,
+  sin material gráfico. Portadas © de sus respectivos autores. Avatar virtual con IA.
+hashtags: ["#anime", "#psicologia", "#villanos"]
+comentario_fijado: "Confiesa: ¿a qué villano le perdonaste todo? 👀👇"
+
+fuentes:
+  - "Efecto halo: Thorndike, E. L. (1920). A constant error in psychological ratings. J. of Applied Psychology, 4(1), 25-29."
+  - "Hibristofilia: término de John Money (1986); atracción por personas que cometieron crímenes. Wikipedia: Hybristophilia."
+  - "Sukuna en el Incidente de Shibuya (Jujutsu Kaisen): su dominio arrasó una zona de ~140-200 m (fan wiki/prensa)."
+  - "Esdeath (Akame ga Kill!): sádica, disfruta el sufrimiento de sus enemigos. Hisoka (Hunter x Hunter): busca rivales fuertes."

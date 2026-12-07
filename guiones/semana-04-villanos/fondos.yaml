@@ -1,0 +1,33 @@
+# Reel 7 (villanos guapos / efecto halo). Fondos SIN personajes (nada de Sukuna/Esdeath/Hisoka: solo escenarios y
+# símbolos), y con acabado de PINTURA AL ÓLEO (oleo: true → produccion/oleo.py después de escalar).
+oleo: true
+estilo: >-
+  oil painting, classical painting, dramatic chiaroscuro lighting, rich deep colors, dark fantasy atmosphere,
+  highly detailed, masterpiece, best quality
+negativo: >-
+  blood, gore, corpse, weapon, nsfw, nude, cleavage, text, letters, watermark, signature, logo, lowres, deformed
+fondos:
+  - id: trono-villano
+    prompt: an empty dark throne on a stage with a single spotlight, red velvet curtains, rose petals on the floor, ominous and elegant, no people
+    semilla: 401
+    negativo_extra: 1girl, 1boy, person, human, face, hands
+  - id: ciudad-ruinas
+    prompt: a ruined tokyo street crossing at night, broken neon signs, dust and smoke in the air, red moon, empty, no people
+    semilla: 411
+    negativo_extra: 1girl, 1boy, person, human, face, hands
+  - id: palacio-hielo
+    prompt: a grand ice palace hall, frozen chandeliers, cold blue light, a military cap resting on an ice throne, no people
+    semilla: 421
+    negativo_extra: 1girl, 1boy, person, human, face, hands
+  - id: naipes-joker
+    prompt: close-up still life of playing cards scattered on a dark velvet table, a deck fanned out, card suits hearts and spades, a single spotlight, magenta and purple tones, empty chair far behind, object only
+    semilla: 433
+    negativo_extra: 1girl, 1boy, man, woman, person, human, face, hands, clown, joker, character, people, figure
+  - id: halo-dorado
+    prompt: a golden halo of light glowing behind an empty marble pedestal, a cracked mirror beside it, dark room, divine light rays, still life
+    semilla: 441
+    negativo_extra: 1girl, 1boy, person, human, face, hands
+  - id: vela-cristal
+    prompt: a single candle flame protected inside a glass dome, in a dark room, warm glow, moths around the glass, still life
+    semilla: 451
+    negativo_extra: 1girl, 1boy, person, human, face, hands
