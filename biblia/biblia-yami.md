@@ -20,6 +20,11 @@ Meta: 30 días de constancia para buscar la invitación a Content Monetization.
 - **Frase:** "No tengas miedo... yo te explico por qué pasó."
 - **Cierre:** "¿Tú qué hubieras hecho?" — **sin "uwu" ni muletillas de ese estilo.**
 
+## Tipografía de la marca (Reels y largos)
+- **Dela Gothic One:** subtítulos, ganchos, títulos, etiquetas, capítulos y CTA.
+- **Mochiy Pop One:** nombres de las gemelas sobre sus fotos, textos secundarios y frases tiernas o cómicas.
+- Estilo: degradado por personaje (Yami: cobre → rosa → morado; Tsuki: azul hielo → lavanda), contorno doble, halo de neón y ✦.
+
 ## Tema: "El Elegido"
 Psicología oscura + true crime con estilo anime, al estilo de los narradores de leyendas pero con nuestro plus:
 ellos cuentan con humor; **nosotros explicamos la mente** (psicología + anime + miedo suave). No nos burlamos de víctimas.

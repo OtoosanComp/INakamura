@@ -21,6 +21,7 @@ import yaml
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 import audio
+import marca as estilo  # tipografía oficial: Dela Gothic One (títulos/subtítulos) + Mochiy Pop One (nombres)
 import subtitulos
 import voz
 from comun import ALTO, ANCHO, CACHE, FPS, RAIZ, SALIDA, duracion, ffmpeg
@@ -37,8 +38,19 @@ ENTRADA_YAMI = 0.55  # segundos que tarda Yami en subir desde abajo
 COMPLETO = False  # --completo: versión con fotos completas de las gemelas (salida/<id>-completo/)
 
 
+DELA, MOCHIY = "DelaGothicOne-Regular.ttf", "MochiyPopOne-Regular.ttf"
+
+
 def fuente(peso, tam):
     return ImageFont.truetype(str(FUENTES / f"InterDisplay-{peso}.otf"), tam)
+
+
+def f_titulo(tam):
+    return ImageFont.truetype(str(FUENTES / DELA), tam)
+
+
+def f_suave(tam):
+    return ImageFont.truetype(str(FUENTES / MOCHIY), tam)
 
 
 def suave(x):
@@ -68,6 +80,24 @@ class Capa:
 
 
 def texto_grande(lineas, y_centro, tam=96, ancho_max=960):
+    """Gancho/cierre con la tipografía de la marca: 1.ª línea blanca, 2.ª con degradado de Yami y destello ✦."""
+    piezas = []
+    for i, l in enumerate(lineas):
+        deg = estilo.YAMI if i % 2 else [(255, 255, 255), (235, 225, 255)]
+        pz = estilo.texto_marca(l, DELA, tam, degradado=deg, destello=(i % 2 == 1))
+        if pz.width > ancho_max + 100:
+            pz = pz.resize((ancho_max + 100, int(pz.height * (ancho_max + 100) / pz.width)), Image.LANCZOS)
+        piezas.append(pz)
+    paso = [int(p.height * 0.74) for p in piezas]
+    img = Image.new("RGBA", (ANCHO, sum(paso) + max(p.height for p in piezas)), (0, 0, 0, 0))
+    y = 0
+    for pz, dy in zip(piezas, paso):
+        img.alpha_composite(pz, ((ANCHO - pz.width) // 2, y))
+        y += dy
+    return Capa(img, 0, y_centro - img.height / 2)
+
+
+def texto_grande_inter(lineas, y_centro, tam=96, ancho_max=960):
     medir = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
     while tam > 40 and max(medir.textlength(l, font=fuente("Black", tam)) for l in lineas) > ancho_max:
         tam -= 2  # se encoge hasta caber en pantalla
@@ -88,13 +118,13 @@ def texto_grande(lineas, y_centro, tam=96, ancho_max=960):
 
 
 def etiqueta(texto, y=240):
-    f = fuente("ExtraBold", 46)
+    f = f_titulo(40)
     d = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
     w = int(d.textlength(texto, font=f)) + 64
     img = Image.new("RGBA", (w, 86), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     d.rounded_rectangle((0, 0, w - 1, 85), radius=43, fill=COBRE + (235,))
-    d.text((32, 14), texto, font=f, fill=(255, 255, 255))
+    d.text((32, 16), texto, font=f, fill=(255, 255, 255))
     return Capa(img, (ANCHO - w) / 2, y)
 
 
@@ -109,7 +139,7 @@ def tarjeta_portada(clave, x=40, y=770, ancho=250):
     img = Image.open(ruta).convert("RGB")
     alto_img = int(ancho * img.height / img.width)
     img = img.resize((ancho, alto_img), Image.LANCZOS)
-    f1, f2 = fuente("Black", 30), fuente("SemiBold", 26)
+    f1, f2 = f_titulo(28), f_suave(24)
     lienzo = Image.new("RGBA", (ancho + 40, alto_img + 120), (0, 0, 0, 0))
     sombra = Image.new("RGBA", lienzo.size, (0, 0, 0, 0))
     ImageDraw.Draw(sombra).rounded_rectangle((20, 26, 20 + ancho, 26 + alto_img), 18, fill=(0, 0, 0, 190))
@@ -121,7 +151,7 @@ def tarjeta_portada(clave, x=40, y=770, ancho=250):
     d.rounded_rectangle((20, 20, 19 + ancho, 19 + alto_img), 18, outline=COBRE + (220,), width=4)
     titulo = datos["titulo"]
     while d.textlength(titulo, font=f1) > ancho + 10 and f1.size > 18:
-        f1 = fuente("Black", f1.size - 2)
+        f1 = f_titulo(f1.size - 2)
     d.text((20, 32 + alto_img), titulo, font=f1, fill=(255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0))
     d.text((20, 32 + alto_img + f1.size + 6), f"ANIME · {datos['anio']}", font=f2, fill=COBRE, stroke_width=3,
            stroke_fill=(0, 0, 0))
@@ -208,6 +238,8 @@ class Escena:
                 self.fondo = self._cubrir(caras["base"]).filter(ImageFilter.GaussianBlur(36))
                 self.fondo = Image.eval(self.fondo, lambda v: int(v * 0.42))
             self.tarjetas = {k: self._tarjeta(c, cuadrada=(nombre == "ojo"), alto_max=alto) for k, c in caras.items()}
+            if tipo == "cosplay":
+                self.tarjetas = {k: self._con_nombre(v, nombre) for k, v in self.tarjetas.items()}
         self.z0, self.z1 = (1.0, 1.09) if rng.random() < 0.6 else (1.09, 1.0)
         self.dx, self.dy = rng.uniform(-0.5, 0.5), rng.uniform(-0.5, 0.5)
 
@@ -236,6 +268,28 @@ class Escena:
         lienzo.paste(cara, (m, m), mascara)
         ImageDraw.Draw(lienzo).rounded_rectangle((m, m, m + w - 1, m + h - 1), 34, outline=COBRE + (200,), width=4)
         return lienzo
+
+    @staticmethod
+    def _con_nombre(tarjeta, nombre):
+        """Rótulo de marca bajo la foto de las gemelas: «YAMI ✦ YUNO» con el degradado de quien sale."""
+        quien, _, personaje = nombre.partition("-")
+        if quien == "gemelas":
+            texto, deg = "YAMI & TSUKI", estilo.YAMI[:2] + estilo.TSUKI[1:]
+        else:
+            texto = quien.upper() + (f" · {personaje.replace('-', ' ').upper()}" if personaje else "")
+            deg = estilo.TSUKI if quien == "tsuki" else estilo.YAMI
+        brillo = (150, 140, 255) if quien == "tsuki" else (186, 104, 255)
+        r = estilo.texto_marca(texto, MOCHIY, 58, degradado=deg, brillo=brillo)
+        if r.width > tarjeta.width + 120:
+            r = r.resize((tarjeta.width + 120, int(r.height * (tarjeta.width + 120) / r.width)), Image.LANCZOS)
+        # va ARRIBA de la foto (abajo lo tapan los subtítulos); el lienzo crece igual arriba y abajo
+        # para que la tarjeta siga centrada en el mismo lugar
+        w = max(tarjeta.width, r.width)
+        extra = max(0, int(r.height * 0.55) - 40)
+        out = Image.new("RGBA", (w, tarjeta.height + 2 * extra), (0, 0, 0, 0))
+        out.alpha_composite(tarjeta, ((w - tarjeta.width) // 2, extra))
+        out.alpha_composite(r, ((w - r.width) // 2, extra + 40 - int(r.height * 0.55)))
+        return out
 
     def cuadro(self, t):
         dur = max(self.fin - self.ini, 0.1)
@@ -412,7 +466,8 @@ def render(ruta_guion, solo_voz=False, audio_externo=None):
         palabras = voz.tiempos_palabras(ruta_voz, textos, tramos)
     bs = subtitulos.bloques(palabras)
     subtitulos.escribir_srt(bs, out / f"{g['id']}.es_LA.srt")
-    subtitulos.escribir_ass(bs, out / "subtitulos.ass", g.get("resaltar", []), y=Y_SUBS)
+    subtitulos.escribir_ass(bs, out / "subtitulos.ass", g.get("resaltar", []), y=Y_SUBS,
+                            fuente="Dela Gothic One", tam=76)
 
     print("· audio")
     inicios = [0.0] + [t0 for t0, _ in tramos[1:]]

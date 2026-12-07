@@ -7,6 +7,8 @@ description: Producir los videos de Yami (voz Kokoro en La3, fondos anime locale
 
 Todo corre en el contenedor (CPU, sin GPU, sin créditos). Los modelos se guardan en `~/.cache/proyecto-meta`.
 
+- Tipografía: Dela Gothic One (subtítulos, ganchos, etiquetas) + Mochiy Pop One (nombres de las gemelas); ver CLAUDE.md.
+
 ## 1. Preparar el entorno (cada sesión nueva, ~5-10 min)
 ```bash
 bash produccion/setup.sh

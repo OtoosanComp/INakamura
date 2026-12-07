@@ -52,7 +52,7 @@ def escribir_srt(bs, ruta):
             f.write(f"{n}\n{_ts_srt(b['ini'])} --> {_ts_srt(b['fin'])}\n{_limpio(b['texto'])}\n\n")
 
 
-def escribir_ass(bs, ruta, resaltar=(), fuente="Inter Display Black", y=1180):
+def escribir_ass(bs, ruta, resaltar=(), fuente="Dela Gothic One", y=1180, tam=76):
     clave = [r.lower() for r in resaltar]
 
     def colorear(texto):
@@ -75,7 +75,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Yami,{fuente},92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,7,4,5,80,80,0,1
+Style: Yami,{fuente},{tam},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,0,0,1,7,4,5,80,80,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

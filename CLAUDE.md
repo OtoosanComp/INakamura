@@ -30,6 +30,11 @@ Lee `biblia/biblia-yami.md` antes de escribir nada. Skills del proyecto: `yami-g
 - Kotonoha: ilustración ORIGINAL inspirada (`assets/fondos/kotonoha-retrato.jpg`), no arte oficial (derechos/monetización).
 - Imágenes: Yami = recortes de rostro de sus referencias (sin tomas sugerentes); fondos = anime generado localmente
   (MeinaMix V11 + LCM, OpenRAIL-M). Nunca clips/capturas de anime.
+- **Tipografía OFICIAL también en los Reels (7-dic, pedido del usuario):** la misma de los largos. **Dela Gothic One**
+  en subtítulos (ASS, tam 76), gancho/cierre (`texto_grande` → `marca.texto_marca`, 2.ª línea con degradado de Yami y ✦)
+  y etiquetas; **Mochiy Pop One** en el rótulo de las gemelas sobre su foto (`cosplay/<quien>-<personaje>` →
+  «TSUKI · MIKASA», degradado de Tsuki azul→lavanda o de Yami cobre→morado; `gemelas-…` → «YAMI & TSUKI»).
+  Fuentes OFL en `assets/fuentes/`; estilo en `produccion/marca.py`. Inter ya no se usa en lo nuevo.
 - Subtítulos: se entregan quemados (`_subtitulado.mp4`) + `.es_LA.srt` aparte (CapCut móvil no importa .srt).
 - ECC está vendorizado en `herramientas/ecc` (commit fijado); solo 15 skills activas. `herramientas/ecc-activar.sh` para más.
 - Claude-Mem, Free-LLM/OmniRoute y MoneyPrinterV2 no sirven en la nube (ver `docs/pendientes-skills.md`).
