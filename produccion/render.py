@@ -13,6 +13,7 @@ Salida en salida/<id>/:
 import argparse
 import json
 import math
+import re
 import subprocess
 from pathlib import Path
 
@@ -272,7 +273,7 @@ class Escena:
     @staticmethod
     def _con_nombre(tarjeta, nombre):
         """Rótulo de marca bajo la foto de las gemelas: «YAMI ✦ YUNO» con el degradado de quien sale."""
-        quien, _, personaje = nombre.partition("-")
+        quien, _, personaje = re.sub(r"\d+$", "", nombre).partition("-")  # tsuki-sukuna2 → SUKUNA
         if quien == "gemelas":
             texto, deg = "YAMI & TSUKI", estilo.YAMI[:2] + estilo.TSUKI[1:]
         else:
@@ -513,7 +514,7 @@ def render(ruta_guion, solo_voz=False, audio_externo=None):
         gancho.pegar(f, 1.0 if t < 2.4 else suave((2.9 - t) / 0.5))
         if i == len(escenas) - 1:
             cierre.pegar(f, suave((t - e.ini) / 0.4))
-        sello.pegar(f, 1.0)
+        sello.pegar(f, 0.0 if t < 2.4 else suave((t - 2.4) / 0.5))  # aparece cuando se va el gancho (no se enciman)
         cuadro = acabado.aplicar(f, n, t)
         if n == int(0.6 * FPS):  # portada para subir como 'cover' del Reel
             Image.fromarray(cuadro).save(out / "portada.jpg", quality=92)

@@ -48,7 +48,12 @@ Lee `biblia/biblia-yami.md` antes de escribir nada. Skills del proyecto: `yami-g
   recortes de cara en `personajes/gemelas/cosplay/`). Siguiente: video largo de las yandere (junta Reels 1, 4 y 5).
 - Reel 6 (Hikaru Nara, `guiones/semana-03-shigatsu/`): entregado (64 s con outro), solo Yami, portada de Shigatsu y
   música del usuario de fondo («Nami x Nami», `musica:` + `musica_lufs: -31`, sigue en el outro).
-- ElevenLabs: ~7,900 de 10,000 créditos usados este mes (plan gratis, sin uso comercial).
+- Reel 7 (villanos guapos, `guiones/semana-04-villanos/`): entregado (55 s + outro). Guion del usuario (Gemini) ajustado;
+  fondos al ÓLEO (`fondos.yaml` → `oleo: true`, `produccion/oleo.py`, pinceladas programadas); «Tense Bassline» de fondo;
+  voz con pausas acortadas a 0.38 s (`produccion/pausas.py`); cosplays Tsuki Sukuna/Esdeath y Yami Hisoka.
+  Completas (Patreon) en `~/.cache/proyecto-meta/cosplay-completo/` — se PIERDEN al cambiar de contenedor; el usuario las tiene.
+  El sello @yami.nakamura aparece al irse el gancho (antes se enciman en la portada).
+- ElevenLabs: plan Starter (33,654/mes); al 7-dic quedaban ~4,500.
 - Mezcla: cada pista se iguala antes de mezclar (voz -16, música -31, efectos -27 LUFS; final -14). `render.py --remezclar`
   rehace solo el audio de un Reel ya armado. (Antes la voz de ElevenLabs quedaba 15 dB bajo los efectos.)
 - Voces de CapCut: opción gratis para Reels; el usuario exporta la voz y se usa con `--audio` (pendiente de probar).

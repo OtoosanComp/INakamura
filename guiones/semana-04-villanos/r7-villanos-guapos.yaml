@@ -1,6 +1,7 @@
 # Reel 7 — ¿Por qué justificamos a los villanos guapos? (efecto halo + hibristofilia). Reel suelto, con outro.
 # Guion base del usuario (hecho con Gemini), versión ajustada y aprobada el 7-dic: sin "genocidio/tortura" (monetización),
 # sin el chiste del FBI con Hisoka, hibristofilia sin diagnosticar al público, cierre con pregunta (no hay largo aún).
+# Cosplays (11-dic): Tsuki como Sukuna y Yami como Hisoka (recortes de cara; completas fuera del repo).
 # Datos: docs/verificacion-villanos-guapos.md. Fondos al ÓLEO (fondos.yaml, oleo: true).
 id: s04-r7-villanos-guapos
 titulo: Si fueran feos, ya los habrías cancelado
@@ -14,19 +15,22 @@ cierre_pantalla: "¿A QUÉ VILLANO\nLE PERDONASTE TODO?"
 resaltar: [Sukuna, Esdeath, Hisoka, feos, cancelado, Shibuya, sufrir, romperla, guapísimos, carisma, trampas, halo, atractivo, bueno, hibristofilia, crímenes, rara, fuego, monstruo, excepción, villano, guapo]
 
 escenas:
-  - visual: fondo/trono-villano
+  - visual: cosplay/tsuki-sukuna2
+    tras: fondo/trono-villano
     texto: "Seamos honestos: si [Sukuna|Sukúna], [Esdeath|Ésdez] o [Hisoka|Jisóka] fueran feos, ya los habrías cancelado."
   - visual: yami/seria
     tras: fondo/trono-villano
     texto: "No tengas miedo… yo te explico."
-  - visual: fondo/ciudad-ruinas
+  - visual: cosplay/tsuki-sukuna
+    tras: fondo/ciudad-ruinas
     portada: jujutsu-kaisen
     texto: "[Sukuna|Sukúna] arrasó con un pedazo enorme de [Shibuya|Shibúya]."
   - visual: cosplay/tsuki-esdeath
     tras: fondo/palacio-hielo
     portada: akame-ga-kill
     texto: "[Esdeath|Ésdez] disfruta hacer sufrir a sus enemigos."
-  - visual: fondo/naipes-joker
+  - visual: cosplay/yami-hisoka2
+    tras: fondo/naipes-joker
     portada: hunter-x-hunter
     texto: "E [Hisoka|Jisóka]… pelea con la gente solo para ver si vale la pena romperla."
   - visual: yami/sorprendida
