@@ -27,7 +27,7 @@ lo tapo con el chibi "¡Tsuki, tápate!", pero es mejor pedirlos así desde el p
 `v-trono`, `v-tribunal`, `v-ciudad-ruinas`, `v-palacio-hielo`, `v-naipes`, `v-halo`, `v-oficina`, `v-cuaderno`,
 `v-organo`, `v-cartas`, `v-vela`, `v-cine`, `v-montana-rusa`, `v-casa-embrujada`, `v-espejo` → `assets/fondos/`.
 
-## Voz (lo que falta para armarlo)
-- Guion: ≈ 9,270 caracteres → ≈ 9,300 créditos de ElevenLabs (Yami ≈ 7,000 · Tsuki ≈ 2,350), 1 sola toma.
-- Hay 4,505 créditos (se reinician el 25-dic). **No alcanza**: hay que comprar créditos o subir de plan antes de generar.
+## Voz
+- **Solo Yami** (voz Ingrid, 1 toma, 4 partes): ≈ 9,350 caracteres → 4,689 créditos (con el descuento del 50 % del
+  conector). Tsuki solo sale en fotos y cosplays; su voz se queda para los videos de música.
 - Con la voz lista: `dialogo.py guion.md armar largo04` → `largo.py largo.yaml voz|video` (como el largo 03).
