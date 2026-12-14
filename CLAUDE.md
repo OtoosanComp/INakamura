@@ -80,20 +80,11 @@
   `ducking: 1.6` (baja poco al hablar; queda ~21 dB bajo la voz). El usuario: "la canción debe estar en todo el video".
   Portadas con `lado_portada: der` van arriba a la derecha (no tapan a quien habla a la izquierda).
 - En general el formato del largo 02 v2 gustó: estructura, guion, Yami 2D + IRL estilo PNGtuber, chibi de censura.
-- **Largo 04 (villanos guapos, 14-dic): GUION LISTO, SIN VOZ** (`guiones/largos/04-villanos/guion.md`, ≈ 9,270 car.,
-  ~10:35 con outro; base: guion de Gemini del usuario + verificación). Tsuki = "abogada de los villanos" (fan de Esdeath).
-  Fondos al óleo `v-*` (`fondos.yaml` con `oleo: true`; `fondos.py` ya aplica `oleo.py`). Cosplays pedidos y material en
-  `cosplays-y-material.md`. Falta: créditos de ElevenLabs (hay 4,505; necesita ~9,300), cosplays, `largo.yaml`, Reels.
-
-Rama `proyecto-meta` del repo OtoosanComp/INakamura (rama huérfana, separada del POS). El usuario trabaja **solo desde el
-teléfono** con Claude Code en la nube: no tiene PC. Todo se produce en el contenedor y se le entrega con la herramienta de
-envío de archivos. Escribe en español de México.
-
-## Qué es
-Contenido para **Yami Nakamura**, avatar IA (psicología oscura + anime + true crime) para monetizar en Facebook/Instagram.
-Lee `biblia/biblia-yami.md` antes de escribir nada. Skills del proyecto: `yami-guion`, `yami-video`, `meta-publicar`.
-
-## Decisiones tomadas (no re-discutir)
+- **Largo 04 (villanos guapos, 14-dic): VOZ LISTA + v1 ARMADO** (`guiones/largos/04-villanos/`). Pedido del usuario:
+  **SOLO habla Yami**; Tsuki sale en fotos/cosplays (su voz solo cuando haga falta como experta en música). Voz Ingrid
+  1 toma, 4 partes (`assets/voces/largo04-yami-parte{1-4}.mp3` → `dialogo.py ... armar largo04` → 639 s, ~10:50 con outro,
+  4,689 créditos). Fondos al óleo `v-*` (`fondos.yaml` con `oleo: true`). Faltan los cosplays que pidió Claude
+  (`cosplays-y-material.md`: Yami-Sukuna, Hisoka, Yami-Light, gemelas villanas) → agregarlos a `largo.yaml` y re-renderizar.
 - Reels de **60 s o menos**, gancho en el segundo 1, idealmente uno al día **sin horario fijo** (no mencionar horarios en los videos).
   **Calendario interno**: Reels lun/mié/vie a la 1 pm y 8 pm; largo **domingo 7 pm (CDMX) en YouTube**, 8–10 min.
   Los Reels son la base del largo. Largo: entregar guion `.txt` (voz en off la hace el usuario en CapCut), Yami realista, poco lipsync.
@@ -123,7 +114,8 @@ Lee `biblia/biblia-yami.md` antes de escribir nada. Skills del proyecto: `yami-g
   portadas oficiales al mencionar cada anime (`portada:`; se descargan a la caché, no se suben al repo público).
 - Reel 5 (por qué el mundo se obsesionó con las yandere): entregado (55 s), con cosplays de las gemelas (`cosplay/…`,
   recortes de cara en `personajes/gemelas/cosplay/`). Siguiente: video largo de las yandere (junta Reels 1–5).
-- ElevenLabs: plan **Starter pagado** (con uso comercial). 33,654 créditos por periodo; se reinician el 25 dic 2026.
+- ElevenLabs: plan **Creator** desde el 14-dic (121,141 créditos/mes; antes Starter). Por el conector MCP la voz cuesta
+  la mitad (largo de 10 min ≈ 4,700). Lo de abajo es historia del Starter:
   Usados: 29,149 al 14-dic (largos 01, 02 y 03 —este 9,109—, r5, r7, r8, frases de cierre). Quedan 4,505 → ~5 Reels a 1 toma
   y NO alcanza para un largo; los Reels que salen de un largo no gastan (se cortan del audio). Otro largo de 10 min ≈ 9,200.
   Sin cobro excedente en Starter: al acabarse se detiene. Presupuesto: Reel ≈ 800 créditos por toma; largo ≈ 7,900 (1 toma,
