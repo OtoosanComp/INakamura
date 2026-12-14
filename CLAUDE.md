@@ -83,8 +83,9 @@
 - **Largo 04 (villanos guapos, 14-dic): VOZ LISTA + v1 ARMADO** (`guiones/largos/04-villanos/`). Pedido del usuario:
   **SOLO habla Yami**; Tsuki sale en fotos/cosplays (su voz solo cuando haga falta como experta en música). Voz Ingrid
   1 toma, 4 partes (`assets/voces/largo04-yami-parte{1-4}.mp3` → `dialogo.py ... armar largo04` → 639 s, ~10:50 con outro,
-  4,689 créditos). Fondos al óleo `v-*` (`fondos.yaml` con `oleo: true`). Faltan los cosplays que pidió Claude
-  (`cosplays-y-material.md`: Yami-Sukuna, Hisoka, Yami-Light, gemelas villanas) → agregarlos a `largo.yaml` y re-renderizar.
+  4,689 créditos). Fondos al óleo `v-*` (`fondos.yaml` con `oleo: true`). **v2 (14-dic)** con los cosplays del
+  usuario (Tsuki-Sukuna, Yami-Hisoka, Yami-Light + Tsuki-L, Tsuki con sudadera; ver `cosplays-y-material.md`) y miniatura
+  `miniaturas/miniatura-a.jpg`. Fotos anchas: `alto_cosplay` 330–500 para que no tapen los subtítulos.
 - Reels de **60 s o menos**, gancho en el segundo 1, idealmente uno al día **sin horario fijo** (no mencionar horarios en los videos).
   **Calendario interno**: Reels lun/mié/vie a la 1 pm y 8 pm; largo **domingo 7 pm (CDMX) en YouTube**, 8–10 min.
   Los Reels son la base del largo. Largo: entregar guion `.txt` (voz en off la hace el usuario en CapCut), Yami realista, poco lipsync.

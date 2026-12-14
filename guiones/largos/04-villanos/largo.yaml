@@ -44,6 +44,15 @@ imagenes:
   c_esdeath: {archivo: personajes/gemelas/cosplay/tsuki-esdeath-censura.jpg}
   c_toga:    {archivo: personajes/gemelas/cosplay/yami-toga.png}
   c_selfie:  {archivo: personajes/gemelas/cosplay/gemelas-selfie.png}
+  # cosplays del 14-dic (los de escote o sugerentes NO se usan)
+  c_sukuna:         {archivo: personajes/gemelas/cosplay/tsuki-sukuna-cara.jpg}
+  c_sukuna_trono:   {archivo: personajes/gemelas/cosplay/tsuki-sukuna-trono.jpg}
+  c_sukuna_mano:    {archivo: personajes/gemelas/cosplay/tsuki-sukuna-mano.jpg}
+  c_hisoka:         {archivo: personajes/gemelas/cosplay/yami-hisoka.jpg}
+  c_hisoka2:        {archivo: personajes/gemelas/cosplay/yami-hisoka-2.jpg}
+  c_light:          {archivo: personajes/gemelas/cosplay/yami-light.jpg}
+  c_light_l:        {archivo: personajes/gemelas/cosplay/gemelas-light-l.jpg}
+  t_sudadera:       {archivo: personajes/tsuki/irl/sudadera-otoosan.jpg}
   m_largo03: {archivo: guiones/largos/03-musica-anime/miniaturas/miniatura-a.jpg}
   # Yami HD (tarjetas de capítulo)
   hd_seria:    {archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-seria.jpg}
@@ -75,24 +84,25 @@ imagenes:
 cues:
   # 0. Gancho (cuadro 0: portada reconocible + gancho)
   - {seccion: 0, img: ciudad, gancho: "SI FUERAN FEOS…\nYA LOS HABRÍAS\nCANCELADO", dur_gancho: 4.5, portada: p_jjk_g, dur_portada: 5.5}
-  - {en: "un personaje arrasa", portada: p_akame, lado_portada: der, dur_portada: 3}
+  - {en: "un personaje arrasa", cosplay: c_sukuna, lado_cosplay: der, inclina: 4, dur_cosplay: 5}
   - {en: "y en vez de pedir", img: trono, portada: p_hxh, lado_portada: der, dur_portada: 3.5}
   - {en: "En el anime todo se perdona", irl: [i_burlona, i_maliciosa], hasta: "simetría facial"}
   - {en: "Aviso rápido", tarjeta: "SPOILERS LIGEROS", fuente: "Psicología, no diagnóstico", dur: 5}
   # 1. Presentación (Tsuki en imágenes)
   - {seccion: 1, img: trono, yami: seria, lado: der, hasta: "yo te explico"}
   - {en: "mi gemela", tarjeta: "TSUKI", fuente: "Abogada de los villanos", dur: 5}
-  - {en: "Jura que no defiende", cosplay: t_sonrisa, lado_cosplay: der, inclina: 4, dur_cosplay: 4}
+  - {en: "Jura que no defiende", cosplay: t_sudadera, lado_cosplay: der, inclina: 4, dur_cosplay: 4}
   - {en: "hasta le hizo cosplay", cosplay: c_esdeath, lado_cosplay: der, inclina: 4, dur_cosplay: 5}
   - {en: "Pues hoy la ciencia", img: tribunal}
   - {en: "dos trampas de la mente", tarjeta: "EFECTO HALO + HIBRISTOFILIA", fuente: "…y la ficción como laboratorio seguro", dur: 8}
   # 2. Los acusados
   - {seccion: 2, img: tribunal, capitulo: "LOS\nACUSADOS", numero: "CAPÍTULO 1", retrato: hd_seria}
   - {en: "Expediente uno", img: ciudad, portada: p_jjk, lado_portada: der, dur_portada: 8, tarjeta: "EXPEDIENTE 01 · SUKUNA", fuente: "Jujutsu Kaisen · arrasó Shibuya", dur: 8}
-  - {en: "Le llueven", irl: [i_burlona, i_risa], lado: izq, hasta: "tiene presencia"}
+  - {en: "Le llueven", cosplay: c_sukuna_trono, lado_cosplay: izq, inclina: -4, dur_cosplay: 6, alto_cosplay: 500}
   - {en: "Expediente dos", img: hielo, portada: p_akame, lado_portada: der, dur_portada: 8, tarjeta: "EXPEDIENTE 02 · ESDEATH", fuente: "Akame ga Kill! · sádica declarada", dur: 8}
   - {en: "Su abogada alega", cosplay: c_esdeath, lado_cosplay: izq, inclina: -4, dur_cosplay: 4.5}
   - {en: "Expediente tres", img: naipes, portada: p_hxh, lado_portada: der, dur_portada: 8, tarjeta: "EXPEDIENTE 03 · HISOKA", fuente: "Hunter x Hunter · pelea por diversión", dur: 8}
+  - {en: "y aun así tiene", cosplay: c_hisoka, lado_cosplay: izq, inclina: -4, dur_cosplay: 4.2}
   - {en: "hasta Tsuki se quedó", cosplay: t_sorpresa, lado_cosplay: izq, inclina: -4, dur_cosplay: 3.5}
   - {en: "La pregunta del millón", img: tribunal, yami: pensativa, lado: der, hasta: "les perdonamos todo"}
   # 3. Efecto halo
@@ -113,8 +123,9 @@ cues:
   - {en: "en una encuesta de fans", tarjeta: "EL MÁS ODIADO", fuente: "Encuesta de fans (Reddit) · My Hero Academia", dur: 6}
   - {en: "el Dragón Celestial", portada: p_op, lado_portada: der, dur_portada: 6}
   - {en: "El punto es la diferencia", img: ciudad, portada: p_jjk, lado_portada: der, dur_portada: 6}
-  - {en: "mira qué estilo", sticker: s_guino, lado: izq}
+  - {en: "diseño de estrella de rock", cosplay: c_sukuna_mano, lado_cosplay: izq, inclina: -4, dur_cosplay: 5.5}
   - {en: "el halo de la inteligencia", img: cuaderno, portada: p_dn, lado_portada: der, dur_portada: 9, tarjeta: "HALO DE LA INTELIGENCIA", fuente: "Light Yagami · Death Note", dur: 7}
+  - {en: "todavía hay comentarios", cosplay: c_light, lado_cosplay: izq, inclina: -3, dur_cosplay: 6.5}
   - {en: "El halo no borra", yami: seria, lado: der, hasta: "sobre la maldad"}
   # 5. La música también es halo (la parte de Tsuki)
   - {seccion: 5, img: organo, capitulo: "LOS VILLANOS\nSUENAN GUAPOS", numero: "CAPÍTULO 4", retrato: hd_sonrisa2}
@@ -129,14 +140,14 @@ cues:
   - {en: "la apodó", tarjeta: "«SÍNDROME DE BONNIE Y CLYDE»", fuente: "Así le dijo John Money", dur: 6}
   - {en: "Existe de verdad", irl: [i_pensativa, i_neutral], hasta: "se casan con ellos"}
   - {en: "Pero ojo", tarjeta: "RARA Y POCO ESTUDIADA", fuente: "No es un diagnóstico propio del DSM", dur: 7}
-  - {en: "si te gusta", portada: p_hxh, lado_portada: der, dur_portada: 5}
+  - {en: "si te gusta", portada: p_hxh, lado_portada: der, dur_portada: 5, cosplay: c_hisoka2, lado_cosplay: izq, inclina: -4, dur_cosplay: 5, alto_cosplay: 380}
   - {en: "no es un trastorno", yami: tierna, lado: der, hasta: "por lo peligroso"}
   - {en: "Y algo de eso se ha medido", img: halo, tarjeta: "TRÍADA OSCURA", fuente: "Carter, Campbell y Muncer, 2014 · Durham", dur: 9}
   - {en: "El segundo", sticker: s_sorpresa, lado: der}
   # 7. Las dos fantasías
   - {seccion: 7, img: trono, capitulo: "LAS DOS\nFANTASÍAS", numero: "CAPÍTULO 6", retrato: hd_seria}
   - {en: "la fantasía del poder", tarjeta: "FANTASÍA 1: PODER ABSOLUTO", dur: 7}
-  - {en: "Y llega un", portada: p_jjk, lado_portada: der, dur_portada: 5}
+  - {en: "Y llega un", portada: p_jjk, lado_portada: der, dur_portada: 5.5, cosplay: c_sukuna, lado_cosplay: izq, inclina: -4, dur_cosplay: 5.5}
   - {en: "La segunda es la más fuerte", img: vela, tarjeta: "FANTASÍA 2: SER LA EXCEPCIÓN", dur: 8}
   - {en: "Y aquí Tsuki tiene un punto", img: hielo, portada: p_akame, lado_portada: der, dur_portada: 8, cosplay: c_esdeath, lado_cosplay: izq, inclina: -4, dur_cosplay: 5}
   - {en: "Spoiler", irl: [i_maliciosa, i_risa, i_burlona], hasta: "Con intereses"}
@@ -158,4 +169,4 @@ cues:
   - {en: "Que te guste un villano", yami: tierna, lado: der, hasta: "lado de la pantalla"}
   - {en: "te ganó el efecto halo", sticker: s_guino, lado: der}
   - {en: "Cuéntame", img: trono, gancho: "¿QUÉ VILLANO\nLE PERDONAS TODO?", dur_gancho: 4}
-  - {en: "Si te gustó", cosplay: c_selfie, lado_cosplay: der, inclina: 3, dur_cosplay: 6, tarjeta: "Suscríbete", fuente: "Otoosantales", dur: 6}
+  - {en: "Si te gustó", cosplay: c_light_l, lado_cosplay: der, inclina: 3, dur_cosplay: 6.5, alto_cosplay: 330, tarjeta: "Suscríbete", fuente: "Otoosantales", dur: 6}

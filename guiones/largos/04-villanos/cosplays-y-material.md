@@ -16,6 +16,16 @@ lo tapo con el chibi "¡Tsuki, tápate!", pero es mejor pedirlos así desde el p
 **Ya los tenemos (no hay que pedirlos):** Tsuki-Esdeath con el chibi "¡Tsuki, tápate!" (funciona perfecto con
 "¡Era por la ciencia!"), Yami-Toga (villana de My Hero Academia, para el cierre), fotos y caras IRL de Yami y Tsuki.
 
+## Llegaron el 14-dic (ya están en el video v2 y en la miniatura) → `personajes/gemelas/cosplay/`
+- **Tsuki como Sukuna** (collage de 4 → `tsuki-sukuna-{cara,trono,mano,espalda}.jpg`): gancho, expediente 1,
+  "diseño de estrella de rock", "llega un Sukuna", miniatura.
+- **Yami como Hisoka** (`yami-hisoka.jpg`, `yami-hisoka-2.jpg` recortada a la cintura): expediente 3, "si te gusta
+  Hisoka", miniatura.
+- **Yami como Light + Tsuki como L** (`gemelas-light-l.jpg`; `yami-light.jpg` = solo Yami): halo de la inteligencia y cierre.
+- **Tsuki con la sudadera OtooSan Company** (`personajes/tsuki/irl/sudadera-otoosan.jpg`): presentación.
+- **No se usan** (regla de la biblia, fotos sugerentes): Tsuki de playera con escote inclinada, y la selfie de
+  Tsuki-Sukuna con el pecho vendado y la pierna descubierta. No se suben al repo.
+
 ## Material oficial que bajo yo al armar el video (va a la caché, no al repo; crédito en pantalla)
 - Portadas/arte oficial: **Jujutsu Kaisen**, **Akame ga Kill!**, **Hunter x Hunter**, **Death Note**, **My Hero Academia**,
   **One Piece**. En la descripción: "© de sus respectivos autores, uso de comentario".
