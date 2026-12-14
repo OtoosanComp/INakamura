@@ -80,6 +80,10 @@
   `ducking: 1.6` (baja poco al hablar; queda ~21 dB bajo la voz). El usuario: "la canción debe estar en todo el video".
   Portadas con `lado_portada: der` van arriba a la derecha (no tapan a quien habla a la izquierda).
 - En general el formato del largo 02 v2 gustó: estructura, guion, Yami 2D + IRL estilo PNGtuber, chibi de censura.
+- **Largo 04 (villanos guapos, 14-dic): GUION LISTO, SIN VOZ** (`guiones/largos/04-villanos/guion.md`, ≈ 9,270 car.,
+  ~10:35 con outro; base: guion de Gemini del usuario + verificación). Tsuki = "abogada de los villanos" (fan de Esdeath).
+  Fondos al óleo `v-*` (`fondos.yaml` con `oleo: true`; `fondos.py` ya aplica `oleo.py`). Cosplays pedidos y material en
+  `cosplays-y-material.md`. Falta: créditos de ElevenLabs (hay 4,505; necesita ~9,300), cosplays, `largo.yaml`, Reels.
 
 Rama `proyecto-meta` del repo OtoosanComp/INakamura (rama huérfana, separada del POS). El usuario trabaja **solo desde el
 teléfono** con Claude Code en la nube: no tiene PC. Todo se produce en el contenedor y se le entrega con la herramienta de
@@ -120,8 +124,8 @@ Lee `biblia/biblia-yami.md` antes de escribir nada. Skills del proyecto: `yami-g
 - Reel 5 (por qué el mundo se obsesionó con las yandere): entregado (55 s), con cosplays de las gemelas (`cosplay/…`,
   recortes de cara en `personajes/gemelas/cosplay/`). Siguiente: video largo de las yandere (junta Reels 1–5).
 - ElevenLabs: plan **Starter pagado** (con uso comercial). 33,654 créditos por periodo; se reinician el 25 dic 2026.
-  Usados: ~26,700 al 5-dic (largos 01, 02 y 03 —este 9,109—, r5, r8, frases de cierre). Quedan ~6,900 → ~8 Reels a 1 toma
-  o la mitad de un largo; los Reels que salen de un largo no gastan (se cortan del audio). Otro largo de 10 min ≈ 9,200.
+  Usados: 29,149 al 14-dic (largos 01, 02 y 03 —este 9,109—, r5, r7, r8, frases de cierre). Quedan 4,505 → ~5 Reels a 1 toma
+  y NO alcanza para un largo; los Reels que salen de un largo no gastan (se cortan del audio). Otro largo de 10 min ≈ 9,200.
   Sin cobro excedente en Starter: al acabarse se detiene. Presupuesto: Reel ≈ 800 créditos por toma; largo ≈ 7,900 (1 toma,
   por partes; repetir solo la parte que falle). Mezcla al mes: 2 largos + Reels. El usuario pidió **1 sola toma** e imágenes sin gastar de más.
 - Mezcla: cada pista se iguala antes de mezclar (voz -16, música -31, efectos -27 LUFS; final -14). `render.py --remezclar`
