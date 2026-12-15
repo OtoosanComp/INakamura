@@ -1,0 +1,55 @@
+# Fondos genéricos del largo 02 (16:9, calidad media). Solo escenarios y objetos: sin personas, sin sangre, sin armas.
+formato: horizontal
+escalar: false
+estilo: >-
+  anime background art, cinematic lighting, dark melancholic atmosphere, purple and crimson tones,
+  highly detailed, masterpiece, best quality, no humans
+negativo: >-
+  blood, gore, corpse, weapon, knife, gun, violence, nsfw, nude, 1girl, girl, woman, man, person, human, face, body,
+  text, letters, watermark, signature, logo, lowres, blurry, deformed
+
+fondos:
+  - id: h-calle-noche-japon
+    prompt: quiet residential street in a japanese suburb at night, utility poles and wires, single streetlight, closed shutters, wet asphalt, lonely
+    semilla: 301
+  - id: h-leyes
+    prompt: old thick law book open on a wooden desk with scales of justice, warm desk lamp, dark office at night, documents and stamps
+    semilla: 311
+  - id: h-cine-vacio
+    prompt: empty old movie theater, rows of red seats, glowing blank white screen, dust in the projector light beam, dark
+    semilla: 321
+  - id: h-monitor
+    prompt: dark bedroom at night, single computer monitor glowing on a desk, keyboard, cables, posters on the wall, purple neon light
+    semilla: 331
+  - id: h-celular-mapa
+    prompt: smartphone lying on a dark table at night, screen glowing with a city map, soft purple light, close up, object only
+    semilla: 341
+  - id: h-cuarto-gamer
+    prompt: cozy gamer room at night, game controller on a desk, two monitors glowing, purple and pink LED lights, anime figures on shelves
+    semilla: 351
+  - id: h-ojos-ventana
+    prompt: window at night seen from outside a dark house, curtains slightly open, light inside, rain, ominous mood, empty street
+    semilla: 371
+  # representativos para psicología y casos (corrección del 28-nov)
+  - id: h-libros-psicologia
+    prompt: still life, stack of old books on a wooden desk, open notebook and pen, reading glasses, warm desk lamp, bookshelf behind, cozy study at night, object only
+    semilla: 405
+    negativo_extra: skull, skeleton, bones, brain, monster, creature, face
+  - id: h-libreta-nombre
+    prompt: open notebook on a desk filled with many small hand drawn hearts, pink highlighter, polaroid photos pinned on a corkboard behind, dim purple light, obsessive mood
+    semilla: 411
+  - id: h-consultorio
+    prompt: empty therapist office, comfortable armchair and couch, bookshelf, soft window light, plant, calm but serious mood
+    semilla: 421
+  - id: h-periodico
+    prompt: old folded newspapers on a wooden table under a desk lamp, coffee cup, night, documentary mood, unreadable text
+    semilla: 431
+  - id: h-juzgado
+    prompt: empty courtroom with wooden benches and judge bench, dim light through tall windows, solemn atmosphere
+    semilla: 441
+  - id: h-comisaria
+    prompt: empty police station desk at night with stacks of paper files, old telephone, blinds with streetlight, lonely mood
+    semilla: 451
+  - id: h-mensajes
+    prompt: smartphone glowing on a bed at night showing many notification bubbles, dark bedroom, purple light, anxious mood, object only
+    semilla: 461

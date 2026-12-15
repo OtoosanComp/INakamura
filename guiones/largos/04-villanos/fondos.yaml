@@ -1,0 +1,57 @@
+# Fondos del largo 04 (villanos guapos). 16:9, acabado al ÓLEO como el Reel 7. Solo escenarios y símbolos:
+# nada de Sukuna/Esdeath/Hisoka/Light (los personajes salen en portadas oficiales con crédito o en cosplays).
+formato: horizontal
+escalar: false
+oleo: true
+estilo: >-
+  oil painting, classical painting, dramatic chiaroscuro lighting, rich deep colors, dark fantasy atmosphere,
+  highly detailed, masterpiece, best quality
+negativo: >-
+  blood, gore, corpse, weapon, nsfw, nude, cleavage, text, letters, words, watermark, signature, logo, lowres,
+  deformed, 1girl, 1boy, man, woman, person, human, face, hands, people, figure, character, silhouette, statue, crowd
+fondos:
+  - id: v-trono
+    prompt: an empty dark throne on a stage with a single spotlight, red velvet curtains, rose petals on the floor, ominous and elegant, wide shot
+    semilla: 401
+  - id: v-tribunal
+    prompt: still life close-up of a wooden judge gavel on its round sound block on a desk, stacks of old law books, brass scales of justice, dramatic window light, courtroom in the background, object only
+    semilla: 623
+  - id: v-ciudad-ruinas
+    prompt: a destroyed tokyo street crossing at night, collapsed buildings and rubble, cracked asphalt, broken neon signs, smoke in the air, giant red moon, empty, wide shot
+    semilla: 415
+  - id: v-palacio-hielo
+    prompt: a grand ice palace throne room, an empty throne carved of ice, frozen chandeliers, icicles, cold blue light, wide shot
+    semilla: 423
+  - id: v-naipes
+    prompt: close-up still life of many playing cards scattered on a dark purple velvet table, a fanned deck of cards, ace of spades and queen of hearts, single spotlight, object only
+    semilla: 437
+  - id: v-halo
+    prompt: a golden halo of light glowing above an empty marble pedestal, a cracked mirror beside it, dark room, divine light rays, still life
+    semilla: 441
+  - id: v-oficina
+    prompt: an empty corporate office at night, rows of computer desks, one desk lamp glowing, large windows with city skyline lights, moody blue and orange
+    semilla: 625
+  - id: v-cuaderno
+    prompt: a closed black notebook on a wooden study desk, a red apple beside it, rain on the window at night, candle light, still life
+    semilla: 631
+  - id: v-organo
+    prompt: close-up of the golden pipes of a huge pipe organ, red and purple stage lights, smoke, sheet music on the stand, epic and ominous, object only
+    semilla: 643
+  - id: v-cartas
+    prompt: still life, a pile of sealed paper envelopes with red wax seals and a red rose on a dark wooden table, striped shadows of window bars on the table, dim light, object only
+    semilla: 655
+  - id: v-vela
+    prompt: a single candle flame protected inside a glass dome, in a dark room, warm glow, moths around the glass, still life
+    semilla: 451
+  - id: v-cine
+    prompt: interior of a dark empty movie theater seen from the back rows, rows of red velvet seats, a huge bright glowing cinema screen at the front, light beam from the projector, wide shot
+    semilla: 665
+  - id: v-montana-rusa
+    prompt: scenery, a roller coaster track with a big vertical loop against a starry night sky, neon lights along the rails, amusement park lights far away, landscape, no humans
+    semilla: 679
+  - id: v-casa-embrujada
+    prompt: a haunted house attraction at a night fair, glowing jack o lanterns, fog, purple and orange lights, spooky but fun, empty, wide shot
+    semilla: 681
+  - id: v-espejo
+    prompt: still life, an ornate antique standing mirror with a golden frame, the mirror glass shows swirling dark purple smoke, candles on the floor around it, dark room, object only
+    semilla: 701

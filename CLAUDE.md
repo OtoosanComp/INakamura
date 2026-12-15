@@ -3,19 +3,89 @@
 > **Rama `proyecto-meta-videos-largos`**: aquí se trabajan los VIDEOS LARGOS (YouTube, 8–10 min, domingo 7 pm).
 > Video 01: `guiones/largos/01-gta6-jason-lucia/` — guion verificado (`guion-adaptado.md`), texto para la voz de CapCut
 > (`voz-capcut.txt`). El usuario sube la voz y las fotos a `entrada/` (o las manda por el chat).
-> Pendiente al armarlo: diseño horizontal 16:9 (Yami a un lado, imagen al otro), Yami realista, poco lipsync,
-> render por partes de ~2 min (si el contenedor se reinicia, solo se rehace una parte), entrega en 720p o por partes.
+> Video 01 ARMADO con voz ElevenLabs (Ingrid, 1 toma, `assets/voces/largo01-parte{1,2,3}.mp3`, 7,692 créditos):
+> `produccion/largo.py <largo.yaml> voz|cues|video [--parte N]` (16:9 720p, render por partes de 2 min en paralelo,
+> imágenes del usuario en `entrada/fotos/`, cambios de imagen/rótulos/stickers por frase en `largo.yaml`).
+> Publicación: `publicar-youtube.txt`. Plan: GTA el jueves 26-nov (única vez), largo 02 yandere el domingo.
+> Las fotos realistas sugerentes que mande el usuario NO se usan ni se suben (regla de la biblia).
+> v2 (pedido del usuario: más atractivo visual): Yami anime habla (lipsync `yami: seria`, `hasta:`) entrando por un lado
+> en frases clave; stickers Yami IRL; tarjetas de capítulo con retratos HD; arte OFICIAL de Rockstar (`rockstar:` →
+> se descarga a ~/.cache/proyecto-meta/imagenes, NO al repo) con crédito en pantalla; foto de Kahneman (Commons);
+> música del usuario `assets/musica/tense-bassline.mp3` en bucle a -29 LUFS con ducking bajo la voz; barra de progreso.
+> `largo.py ... muestra --t 24 91` saca cuadros sueltos para revisar; `... audio` rehace solo la mezcla.
+> Largo 02 (yandere, domingo): ARMADO. `guiones/largos/02-yandere/guion.md` (🔁 = audio reutilizado de r1/r4/r5) →
+> `produccion/montaje.py guion.md textos|armar largo02` (corta audios viejos en silencios + 3 partes nuevas) →
+> `assets/voces/largo02-montaje.mp3` → `largo.py largo.yaml voz|video`. Nuevos elementos en largo.py: `cosplay:` (foto
+> inclinada), `portada:` (portada oficial chica), `irl: [caras]` (Yami realista estilo PNGtuber, rebota con la voz),
+> fondos verticales de Reels se recortan a 16:9. Cosplays con escote: chibi "¡Tsuki, tápate!" (`personajes/yami/chibi/`).
+> De él salen r6 (ranking mundial) y r7 (videojuegos): ENTREGADOS (`guiones/largos/02-yandere/reels/`). Eslogan: "Ven, no tengas miedo… yo te explico."
 > Los Reels siguen en la rama `proyecto-meta`; al terminar un largo, fusionar aquí → proyecto-meta si hace falta.
 
-Rama `proyecto-meta` del repo OtoosanComp/INakamura (rama huérfana, separada del POS). El usuario trabaja **solo desde el
-teléfono** con Claude Code en la nube: no tiene PC. Todo se produce en el contenedor y se le entrega con la herramienta de
-envío de archivos. Escribe en español de México.
-
-## Qué es
-Contenido para **Yami Nakamura**, avatar IA (psicología oscura + anime + true crime) para monetizar en Facebook/Instagram.
-Lee `biblia/biblia-yami.md` antes de escribir nada. Skills del proyecto: `yami-guion`, `yami-video`, `meta-publicar`.
-
-## Decisiones tomadas (no re-discutir)
+## Notas del usuario para los siguientes largos y Reels (28-nov, tras revisar el largo 02 v2)
+- **Subtítulos dinámicos: SÍ** (`subs_dinamicos: true`: al centro del espacio libre, palabra activa en naranja neón). Se quedan así.
+- **Punto medio de visuales:** el v2 se pasó un poco (demasiadas apariciones). Usar `relleno` más espaciado
+  (p. ej. `espera: 4`, `cada: 7`, `dur: 5`) y menos stickers/cosplays seguidos; que cada aparición tenga motivo.
+- **Sí usar material real de la época** en casos y datos: recortes/portadas de periódicos, portadas de revistas o juegos,
+  con crédito en pantalla y "© de sus respectivos autores" en la descripción (uso de comentario). Siguen prohibidas las
+  fotos de víctimas, cuerpos, sangre o escenas del crimen.
+- **Reels que salen de un largo** (`produccion/reel_de_largo.py` + `largo.py` con `formato: vertical`): al final, después
+  de "¿Tú qué hubieras hecho?", va la voz reutilizable `assets/voces/cta-canal.mp3` ("Si quieres todo el contexto, busca
+  el video completo en Otoosantales", se agrega sola) + letrero cobrizo `cta: "VIDEO COMPLETO\nEN OTOOSANTALES"`. ≤ 60 s.
+  **No decir "YouTube" ni usar su rojo/logo en Facebook/Instagram** (Meta baja el alcance de lo que promociona otras
+  plataformas). `remate: youtube` (voz `cta-youtube.mp3` + letrero rojo) solo para Shorts que se suban a YouTube.
+- **Outro de marca en TODOS los Reels y largos** (29-nov): logo OtooTales con el gato, 10 s (`assets/outro/`, sin la
+  marca de CapCut, recortado en círculo). `largo.py` lo pega solo (`outro: false` lo quita); en el outro la música sube a
+  `outro_lufs: -30`. Así los Reels quedan en ~66–70 s (contenido ≤ 60 s + outro) y pasan del minuto para TikTok.
+- **Música:** con la música genérica, `musica_lufs: -50` (a -29/-36/-42 el usuario la oyó alta). Con la canción de Tsuki
+  (largo 03 en adelante) va audible todo el video: `-31` + `ducking: 1.6` (ver Largo 03 v2). La voz está bien así.
+- **Aprendizajes del análisis de YouTube Studio al largo de GTA (1-dic; promedio de vista: 7 s):**
+  1. **Gancho:** el tema (nombre del juego/anime/caso) se dice en la PRIMERA frase y desde el cuadro 0 se ve una imagen
+     reconocible del tema (arte oficial/portada). Nada de reflexión genérica de 18 s ni fotos que no correspondan
+     (en GTA salió Vinewood = Los Santos, no Vice City).
+  2. **Avisos cortos:** spoilers + "no es diagnóstico" en UNA frase hablada (≤ 5 s); el resto como rótulo en pantalla.
+  3. **Conceptos densos:** nunca > 10–12 s con la misma imagen; los términos clave aparecen uno por uno al decirlos
+     (p. ej. PREVISIBILIDAD → FIABILIDAD → FE), con zoom lento.
+  4. Ya aplicado desde el largo 02: subtítulos dinámicos, relleno, Yami IRL/2D, fondos representativos.
+- **Etiquetas discutidas** (1-dic, comentario en YouTube: "Kurumi no es yandere"): antes de meter a un personaje en un
+  ranking/lista, revisar si la etiqueta se debate; si sí, decirlo ("las que los fans llaman…", "¿cuenta?") y ponerlo en
+  pantalla (`fuente: "¿Yandere? Los fans lo debaten"`). Kurumi: su obsesión por Shido es más por su poder que por amor.
+- **Colores (2-dic):** `colores: true` → la palabra activa del subtítulo rota naranja/morado/azul; Yami 2D con borde y
+  halo morado, Yami IRL con halo azul. Usarlo en todo lo nuevo. Guiones con más sabor (humor ligero, frases con chispa),
+  sin perder la verificación. Reel 8 "No son yandere" (Yumeko/Kurumi): entregado; pregunta final abre el tema de las
+  4 "dere" clásicas (posible largo). La voz larga se ajusta quitando pausas > 0.38 s antes que acelerar.
+- **Tipografía OFICIAL de la marca (2-dic):** A = **Dela Gothic One** (títulos, ganchos, rótulos, capítulos, CTA) y
+  C = **Mochiy Pop One** (textos secundarios, nombres, frases tiernas/cómicas, títulos de portada). Ambas OFL en
+  `assets/fuentes/`. Estilo `produccion/marca.py` → `texto_marca()`: degradado por personaje (Yami: cobre→rosa→morado;
+  Tsuki: azul hielo→lavanda), contorno doble, halo de neón y destellos ✦. `largo.py` la usa por defecto (`marca: false`
+  vuelve a Inter). Subtítulos dinámicos siguen en Inter (más legibles en movimiento). Miniaturas y portadas: igual.
+- **Duración de los largos (5-dic):** 10 min + unos segundos CON el outro (≈ 9,000–9,200 caracteres de voz a ~15.5
+  car/s + pausas entre turnos). Objetivo: anuncios a mitad (≥ 8 min) y más horas de reproducción (llevaban 9 h al 5-dic).
+- **Tsuki** entra como "la experta en música" (voz ElevenLabs `COANbszvV52xy2i5YDYX`, la eligió el usuario). Yami lleva la
+  psicología; se pasan la palabra con humor. Largo 03: `guiones/largos/03-musica-anime/guion.md` (YAMI:/TSUKI:).
+- **Largo 03 (música del anime, 5-dic): ARMADO** (10:37 con outro). Flujo de DOS voces: `produccion/dialogo.py guion.md
+  textos` → partes por voz (< 2,900 car.) → ElevenLabs 1 toma → `assets/voces/<id>-<voz>-parteN.mp3` → `dialogo.py guion.md
+  armar <id>` → `<id>-dialogo.mp3` + `guion-voz.md` + `turnos.json`. En `largo.yaml`, `turnos: turnos.json` pone sola la
+  tarjeta de quien habla (Yami der · Tsuki izq), alternando anime/IRL (`turnos_expr`, `turnos_irl_yami`).
+  Tsuki animada: `produccion/tsuki_expresiones.py` → `personajes/tsuki/anime/listas/` (habla con boca, SIN parpadeo: el
+  fleco cruza los ojos); Tsuki IRL: `personajes/tsuki/irl/{neutral,habla,parpadeo,habla-parpadeo}.jpg` (halo menta).
+  Reels: pre r09–r11 (`remate: false`), post r12–r15 (CTA) en `reels/` con `turnos_de: ../turnos.json`; textos en
+  `reels/publicar.txt`; YouTube en `publicar-youtube.txt` + `miniaturas/miniatura-a.jpg`.
+  `largo.py ... video` rehace solas las partes más viejas que el YAML o la alineación (antes reusaba la imagen vieja).
+  En Reels, el letrero de un concepto NO va en la primera frase (se encima con el gancho de 0–3.2 s).
+  **v2 (5-dic, notas del usuario):** Tsuki IRL "hablando" (boca pegada) se veía rara → ahora es PNGtuber como Yami IRL:
+  caras fijas `ti_*` (de `personajes/tsuki/irl/originales/`) que rebotan con la voz, marco y halo ROJO NEÓN; la cara
+  por turno sale de `turnos_caras: {"inicio del texto": [caras]}` (si no, rota `turnos_irl_tsuki`). La boca 2D de
+  Tsuki ya no deja aro oscuro (`tsuki_expresiones.boca_abierta`). Música: «Nami x Nami» (canción de Tsuki, del
+  usuario, `assets/musica/tsuki-nami-x-nami.mp3`) en bucle TODO el video y TODOS los Reels: `musica_lufs: -31` +
+  `ducking: 1.6` (baja poco al hablar; queda ~21 dB bajo la voz). El usuario: "la canción debe estar en todo el video".
+  Portadas con `lado_portada: der` van arriba a la derecha (no tapan a quien habla a la izquierda).
+- En general el formato del largo 02 v2 gustó: estructura, guion, Yami 2D + IRL estilo PNGtuber, chibi de censura.
+- **Largo 04 (villanos guapos, 14-dic): VOZ LISTA + v1 ARMADO** (`guiones/largos/04-villanos/`). Pedido del usuario:
+  **SOLO habla Yami**; Tsuki sale en fotos/cosplays (su voz solo cuando haga falta como experta en música). Voz Ingrid
+  1 toma, 4 partes (`assets/voces/largo04-yami-parte{1-4}.mp3` → `dialogo.py ... armar largo04` → 639 s, ~10:50 con outro,
+  4,689 créditos). Fondos al óleo `v-*` (`fondos.yaml` con `oleo: true`). **v2 (14-dic)** con los cosplays del
+  usuario (Tsuki-Sukuna, Yami-Hisoka, Yami-Light + Tsuki-L, Tsuki con sudadera; ver `cosplays-y-material.md`) y miniatura
+  `miniaturas/miniatura-a.jpg`. Fotos anchas: `alto_cosplay` 330–500 para que no tapen los subtítulos.
 - Reels de **60 s o menos**, gancho en el segundo 1, idealmente uno al día **sin horario fijo** (no mencionar horarios en los videos).
   **Calendario interno**: Reels lun/mié/vie a la 1 pm y 8 pm; largo **domingo 7 pm (CDMX) en YouTube**, 8–10 min.
   Los Reels son la base del largo. Largo: entregar guion `.txt` (voz en off la hace el usuario en CapCut), Yami realista, poco lipsync.
@@ -43,12 +113,19 @@ Lee `biblia/biblia-yami.md` antes de escribir nada. Skills del proyecto: `yami-g
   Kotonoha (55 s, `assets/voces/r1-ingrid-toma1.mp3`). r2 (Nice boat) y r3 (Kotonoha vs Yuno): guion y fondos listos.
 - Reel 4 (yandere más popular, `guiones/semana-02-yandere-ranking/`): entregado (48 s), retratos detrás de Yami (`tras:`) y
   portadas oficiales al mencionar cada anime (`portada:`; se descargan a la caché, no se suben al repo público).
-- ElevenLabs: 6,346 de 10,000 créditos usados este mes (plan gratis, sin uso comercial).
+- Reel 5 (por qué el mundo se obsesionó con las yandere): entregado (55 s), con cosplays de las gemelas (`cosplay/…`,
+  recortes de cara en `personajes/gemelas/cosplay/`). Siguiente: video largo de las yandere (junta Reels 1–5).
+- ElevenLabs: plan **Creator** desde el 14-dic (121,141 créditos/mes; antes Starter). Por el conector MCP la voz cuesta
+  la mitad (largo de 10 min ≈ 4,700). Lo de abajo es historia del Starter:
+  Usados: 29,149 al 14-dic (largos 01, 02 y 03 —este 9,109—, r5, r7, r8, frases de cierre). Quedan 4,505 → ~5 Reels a 1 toma
+  y NO alcanza para un largo; los Reels que salen de un largo no gastan (se cortan del audio). Otro largo de 10 min ≈ 9,200.
+  Sin cobro excedente en Starter: al acabarse se detiene. Presupuesto: Reel ≈ 800 créditos por toma; largo ≈ 7,900 (1 toma,
+  por partes; repetir solo la parte que falle). Mezcla al mes: 2 largos + Reels. El usuario pidió **1 sola toma** e imágenes sin gastar de más.
 - Mezcla: cada pista se iguala antes de mezclar (voz -16, música -31, efectos -27 LUFS; final -14). `render.py --remezclar`
   rehace solo el audio de un Reel ya armado. (Antes la voz de ElevenLabs quedaba 15 dB bajo los efectos.)
 - Voces de CapCut: opción gratis para Reels; el usuario exporta la voz y se usa con `--audio` (pendiente de probar).
 - Meta de largos: 1 por semana en YouTube (8–10 min). Primer largo: esquema en `guiones/semana-01-kotonoha/largo-domingo-ESQUEMA.md`.
-- Pendiente: plan de pago de ElevenLabs; idea de APK (analizada, no iniciada); Yami realista como prueba; voz de Tsuki.
+- Pendiente: idea de APK (analizada, no iniciada); Yami realista como prueba. Voz y animación de Tsuki: HECHAS (largo 03).
 
 ## Al empezar una sesión
 1. `bash produccion/setup.sh` (los modelos no persisten entre contenedores).
