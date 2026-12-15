@@ -1,0 +1,25 @@
+# Reel 8 (maquiavelismo / Tríada Oscura). Fondos al ÓLEO, sin personajes.
+oleo: true
+estilo: >-
+  oil painting, classical painting, dramatic chiaroscuro lighting, rich deep colors, dark fantasy atmosphere,
+  highly detailed, masterpiece, best quality
+negativo: >-
+  noose, rope, gallows, hanging,
+  blood, gore, corpse, weapon, nsfw, nude, cleavage, text, letters, watermark, signature, logo, lowres, deformed
+fondos:
+  - id: tablero-ajedrez
+    prompt: still life, close-up of chess pieces on a chessboard, a black king standing among fallen white pawns, candlelight, dark background, macro, no humans
+    semilla: 507
+    negativo_extra: 1girl, 1boy, girl, boy, woman, man, person, people, human, silhouette, face, hands, body, character
+  - id: cuaderno-manzana
+    prompt: still life, close-up of a red apple next to a closed black book on a wooden table, warm lamp light, dark background, no humans
+    semilla: 517
+    negativo_extra: 1girl, 1boy, girl, boy, woman, man, person, people, human, silhouette, face, hands, body, character, text, letters
+  - id: hilos-titiritero
+    prompt: an empty small puppet theater stage with red velvet curtains, golden thin threads hanging from above, spotlight, dark background, no humans, no puppet
+    semilla: 529
+    negativo_extra: 1girl, 1boy, girl, boy, woman, man, person, people, human, silhouette, face, hands, body, character
+  - id: ciudad-caos
+    prompt: a chaotic city at night seen from a high window, storm clouds, lightning, traffic lights blurred, lonely chess piece on the windowsill, no people
+    semilla: 531
+    negativo_extra: 1girl, 1boy, girl, boy, woman, man, person, people, human, silhouette, face, hands, body, character

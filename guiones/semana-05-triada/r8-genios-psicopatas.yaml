@@ -1,0 +1,61 @@
+# Reel 8 — Los genios psicópatas (maquiavelismo, 1 de 3 rasgos de la Tríada Oscura). Reel suelto, con outro.
+# Guion base del usuario (15-dic), adaptado a la biblia: "No tengas miedo… yo te explico", sin clips de anime
+# (portadas oficiales + cosplays Yami-Light / gemelas Light-L), "escudo humano" cambiado por "manipula a todos",
+# cierre con pregunta para comentarios. PRUEBA DE LA VOZ NUEVA "Yami" (ElevenLabs 6ERJcnJ8PkTcnAF6w4Rd).
+# Música: «Plan Maestro» (del usuario). Datos: docs/verificacion-genios-psicopatas.md. Fondos al ÓLEO.
+id: s05-r8-genios-psicopatas
+titulo: Los genios psicópatas
+publicar: Siguiente Reel del calendario (prueba de voz nueva)
+pilar: Psicología de anime (40 %)
+outro: true
+musica: assets/musica/plan-maestro.mp3
+musica_lufs: -31
+gancho_pantalla: "NO TE DA MIEDO…\nTE EMOCIONA"
+cierre_pantalla: "¿QUIERES LOS\nOTROS DOS RASGOS?"
+resaltar: [villano, ajedrez, miedo, emociona, Light, Dios, papitas, Aizen, muerte, plan, ex, bloqueas, huevo, aplaudimos, maquiavelismo, herramientas, meta, adelante, cómplices, maestra, control, destruir, Tríada, Oscura, comenta]
+
+escenas:
+  - visual: cosplay/yami-light
+    tras: fondo/tablero-ajedrez
+    texto: "Admítelo: cuando un villano mueve a todos como piezas de ajedrez, no te da miedo… te emociona."
+  - visual: yami/seria
+    tras: fondo/tablero-ajedrez
+    texto: "No tengas miedo… yo te explico."
+  - visual: cosplay/gemelas-light-l
+    tras: fondo/cuaderno-manzana
+    portada: death-note
+    texto: "[Light Yagami|Láit Yagámi] manipula a todos y se cree Dios… mientras come papitas."
+  - visual: yami/sorprendida
+    tras: fondo/trono-villano
+    portada: bleach
+    texto: "[Aizen|Aisén] fingió su propia muerte solo para peinarse hacia atrás y decir: todo era parte de mi plan."
+  - visual: yami/tierna
+    tras: fondo/vela-cristal
+    texto: "Si un ex te hace la mitad de eso, lo bloqueas y le haces una limpia con huevo. Pero en el anime… le aplaudimos."
+  - visual: yami/pensativa
+    tras: fondo/hilos-titiritero
+    etiqueta: "MAQUIAVELISMO · CHRISTIE Y GEIS, 1970"
+    texto: "Ese rasgo se llama maquiavelismo: ver a las personas como herramientas para llegar a una meta."
+  - visual: yami/seria
+    tras: fondo/tablero-ajedrez
+    texto: "Nos engancha porque ver a alguien ir diez pasos adelante nos hace sentir listos… y cómplices de su mente maestra."
+  - visual: fondo/ciudad-caos
+    texto: "En un mundo tan caótico, nos hipnotiza alguien que parece tenerlo todo bajo control… aunque use ese poder para destruir."
+  - visual: yami/seria
+    tras: fondo/hilos-titiritero
+    etiqueta: "TRÍADA OSCURA · PAULHUS Y WILLIAMS, 2002"
+    texto: "Y es solo uno de los tres rasgos de la Tríada Oscura. ¿Quieres conocer los otros dos? Comenta aquí abajo… te estaré leyendo."
+
+descripcion: |
+  Light Yagami, Aizen… ¿por qué nos emociona un villano que mueve a todos como piezas de ajedrez? ♟️🧠
+  Se llama maquiavelismo y es 1 de los 3 rasgos de la Tríada Oscura. Personajes de ficción: lectura con conceptos
+  de psicología, no diagnóstico. Contenido educativo y de divulgación. Portadas © de sus respectivos autores.
+  Avatar virtual con IA.
+hashtags: ["#anime", "#psicologia", "#deathnote"]
+comentario_fijado: "¿Quieres los otros dos rasgos de la Tríada Oscura? Escribe TRÍADA 👇"
+
+fuentes:
+  - "Maquiavelismo: Christie, R. y Geis, F. L. (1970). Studies in Machiavellianism. Academic Press (escala Mach-IV)."
+  - "Tríada Oscura: Paulhus, D. L. y Williams, K. M. (2002). J. of Research in Personality, 36(6), 556-563."
+  - "Light Yagami (Death Note): come papitas mientras escribe nombres a escondidas de las cámaras de L (ep. 7–8)."
+  - "Aizen (Bleach): finge su muerte con Kyōka Suigetsu y, al revelarse, se peina hacia atrás (arco Soul Society)."

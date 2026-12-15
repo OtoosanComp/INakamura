@@ -16,6 +16,10 @@ Lee `biblia/biblia-yami.md` antes de escribir nada. Skills del proyecto: `yami-g
   **Calendario interno**: Reels lun/mié/vie a la 1 pm y 8 pm; largo **domingo 7 pm (CDMX) en YouTube**, 8–10 min.
   Los Reels son la base del largo. Largo: entregar guion `.txt` (voz en off la hace el usuario en CapCut), Yami realista, poco lipsync.
 - **Nada de "uwu" ni expresiones así.** Cierre: "¿Tú qué hubieras hecho?". No abrir susurrando.
+- **VOCES (15-dic):** Yami NUEVA = voz propia "Yami" de ElevenLabs (`6ERJcnJ8PkTcnAF6w4Rd`, diseñada y guardada por el
+  usuario: mexicana joven, cálida, parecida a Ingrid con timbre propio). Tsuki = `COANbszvV52xy2i5YDYX`. Ingrid queda de
+  respaldo. Prueba: Reel 8 «Los genios psicópatas» (1 toma, 429 créditos, 233 Hz, 95.8 % de coincidencia con Whisper).
+  Si el usuario la aprueba, usar "Yami" en todo lo nuevo (Reels y largos).
 - **Voz: ElevenLabs v4, voz "Ingrid - natural & soft" (KVJNlB9xei0FCE8ekWnI), SIN indicaciones de tono y SIN cambio de tono.**
   (Antes "Kevin": con [whispering]/[serious] bajaba a 120–140 Hz y sonaba masculina; Ingrid queda en ~220 Hz, nunca < 195.)
   Revisar cada toma con `scratchpad`/evaluar: mediana ≥ 190 Hz y ninguna ventana de 4 s < 170 Hz. Flujo: `voz.prompt_eleven(escenas)` arma el texto con `[tono]` por escena → generar con el conector

@@ -33,3 +33,11 @@ hunter-x-hunter:
   titulo: "HUNTER x HUNTER"
   anio: 2011
   url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11061-y5gsT1hoHuHw.png
+death-note:
+  titulo: "DEATH NOTE"
+  anio: 2006
+  url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1535-kUgkcrfOrkUM.jpg
+bleach:
+  titulo: "BLEACH"
+  anio: 2004
+  url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx269-d2GmRkJbMopq.png
