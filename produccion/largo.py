@@ -291,7 +291,9 @@ def render_bloque(b, activa, tam):
     k = (id(b), activa, tam)
     if k in _cache:
         return _cache[k]
-    fz = _fd.setdefault(tam, fuente("Black", tam))
+    # Reels (vertical): tipografía de la marca también en los subtítulos (pedido del usuario, 7-dic)
+    fz = _fd.setdefault(tam, ImageFont.truetype(str(FUENTES / DELA), int(tam * 0.9)) if VERTICAL and MARCA
+                        else fuente("Black", tam))
     palabras = [_limpia(p["palabra"]).upper() for p in b["pal"]]
     esp = int(tam * 0.28)
     anchos = [fz.getbbox(w)[2] for w in palabras]
@@ -727,8 +729,46 @@ def credito(f, texto):
     f.alpha_composite(im, (W - im.width - 14, 12 if not VERTICAL else TOP - 40))
 
 
+def _cta_logos(c):
+    """Tarjeta de marca: «VIDEO COMPLETO» + «OTOOSANTALES» (degradado de Yami) + logos de YouTube, TikTok y Facebook."""
+    import marca
+    arriba = marca.texto_marca(c["cta"].split("\n")[0], DELA, 58 if VERTICAL else 44, destello=False,
+                               degradado=[(255, 255, 255), (235, 225, 255)])
+    canal = marca.texto_marca(c.get("canal", "OTOOSANTALES"), DELA, 80 if VERTICAL else 66)
+    lado = 128 if VERTICAL else 92
+    logos = [Image.open(RAIZ / "assets" / "logos" / f"{n}.png").convert("RGBA").resize((lado, lado), Image.LANCZOS)
+             for n in c.get("logos", ["youtube", "tiktok", "facebook"])]
+    sep = lado // 3
+    fila_w = len(logos) * lado + (len(logos) - 1) * sep
+    w = max(arriba.width, canal.width, fila_w + 80) + 40
+    h = int(arriba.height * 0.72) + int(canal.height * 0.78) + lado + 70
+    im = _redondeada(w, h, 44, (18, 8, 30, 225))
+    ImageDraw.Draw(im).rounded_rectangle((2, 2, w - 3, h - 3), 42, outline=(186, 104, 255, 230), width=5)
+    y = -int(arriba.height * 0.14)
+    im.alpha_composite(arriba, ((w - arriba.width) // 2, y)); y += int(arriba.height * 0.72)
+    im.alpha_composite(canal, ((w - canal.width) // 2, y - int(canal.height * 0.12))); y += int(canal.height * 0.78)
+    x = (w - fila_w) // 2
+    for lg in logos:
+        im.alpha_composite(lg, (x, y)); x += lado + sep
+    if im.width > W - 70:   # que no toque los bordes de la pantalla
+        im = im.resize((W - 70, int(im.height * (W - 70) / im.width)), Image.LANCZOS)
+    return im
+
+
 def cta(f, c, t):
-    """Letrero rojo "VIDEO COMPLETO EN YOUTUBE ▶" al final de los Reels que salen de un largo."""
+    """Letrero del final de los Reels que salen de un largo. Con `logos:` es la tarjeta de marca (Otoosantales +
+    YouTube/TikTok/Facebook); sin `logos:`, el letrero rojo "VIDEO COMPLETO EN YOUTUBE ▶"."""
+    if c.get("logos"):
+        k = ("cta_logos", c["cta"], W)
+        if k not in _cache:
+            _cache[k] = _cta_logos(c)
+        im = _cache[k]
+        dt = t - c["t"]
+        s = (0.7 + 0.3 * suave(dt / 0.25)) * (1 + 0.02 * math.sin(dt * 5))
+        im2 = im.resize((int(im.width * s), int(im.height * s)))
+        y = (TOP + 60) if VERTICAL else 40
+        f.alpha_composite(con_alfa(im2, suave(dt / 0.2)), ((W - im2.width) // 2, y))
+        return
     k = ("cta", c["cta"], W)
     if k not in _cache:
         lineas = c["cta"].split("\n")

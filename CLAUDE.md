@@ -86,6 +86,13 @@
   4,689 créditos). Fondos al óleo `v-*` (`fondos.yaml` con `oleo: true`). **v2 (14-dic)** con los cosplays del
   usuario (Tsuki-Sukuna, Yami-Hisoka, Yami-Light + Tsuki-L, Tsuki con sudadera; ver `cosplays-y-material.md`) y miniatura
   `miniaturas/miniatura-a.jpg`. Fotos anchas: `alto_cosplay` 330–500 para que no tapen los subtítulos.
+- **Reels del largo 04 (15-dic, este chat):** 8 Reels r16–r23 en `guiones/largos/04-villanos/reels/` (orden y textos en
+  `publicar.txt`). **Pedido del usuario: al final, Otoosantales + logos de YouTube, TikTok y Facebook** → cue
+  `cta: "VIDEO COMPLETO\n…"` + `logos: [youtube, tiktok, facebook]` (`_cta_logos` en `largo.py`; PNG en `assets/logos/`,
+  íconos de Simple Icons, CC0). Esto reemplaza la regla anterior de "no logo de YouTube en Meta" porque el usuario lo pidió;
+  si rinde poco en FB/IG, sacar versión sin `logos:`. En vertical los subtítulos dinámicos van en **Dela Gothic One**
+  (tipografía de marca en Reels, 7-dic). Los letreros/portadas de la primera frase se quitan (se enciman con el gancho).
+  La rama `ccr-76ee9ad7-vilshw` (otro chat) se fusionó aquí el 15-dic: esta rama ya tiene todo lo de largos 01–04.
 - Reels de **60 s o menos**, gancho en el segundo 1, idealmente uno al día **sin horario fijo** (no mencionar horarios en los videos).
   **Calendario interno**: Reels lun/mié/vie a la 1 pm y 8 pm; largo **domingo 7 pm (CDMX) en YouTube**, 8–10 min.
   Los Reels son la base del largo. Largo: entregar guion `.txt` (voz en off la hace el usuario en CapCut), Yami realista, poco lipsync.
