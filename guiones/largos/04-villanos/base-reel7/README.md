@@ -1,4 +1,4 @@
-# Largo: ¿Por qué justificamos a los villanos guapos? (efecto halo + hibristofilia)
+# (Base del Largo 04) ¿Por qué justificamos a los villanos guapos? (efecto halo + hibristofilia)
 
 Tema que nace del Reel 7 (rama `proyecto-meta`, `guiones/semana-04-villanos/`), que se armó con un guion del usuario
 hecho con Gemini (`guion-original-gemini.txt`). Ese guion ya estaba pensado para llevar gente al video largo.
