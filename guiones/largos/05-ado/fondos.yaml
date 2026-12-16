@@ -1,0 +1,24 @@
+# Fondos de Ado / «La gata bajo la lluvia». Verticales para Reels, acabado al ÓLEO. Sin personas.
+oleo: true
+estilo: >-
+  oil painting, classical painting, dramatic lighting, rich deep colors, moody atmosphere, highly detailed,
+  masterpiece, best quality
+negativo: >-
+  blood, gore, nsfw, nude, text, letters, words, watermark, signature, logo, lowres, deformed, 1girl, 1boy, man,
+  woman, person, human, face, hands, people, figure, character, silhouette, statue, crowd
+fondos:
+  - id: a-gata-lluvia
+    prompt: a lonely black cat sitting under heavy rain on a wet cobblestone street at night, warm street lamp, reflections
+    semilla: 601
+  - id: a-escenario-azul
+    prompt: still life, a vintage microphone on a stand in a deep blue spotlight, blue rose petals floating in haze, dark background, no humans
+    semilla: 613
+  - id: a-sala-domingo
+    prompt: still life, an old wooden radio on a table next to a broom and a bucket, potted plants, warm sunday morning sunlight through a window, empty room, no humans
+    semilla: 627
+  - id: a-tokio-lluvia
+    prompt: a rainy tokyo street at night with neon reflections on wet asphalt, umbrellas lying closed, melancholic, empty street
+    semilla: 631
+  - id: a-corazon-roto
+    prompt: still life, close-up of a cracked glass heart lying on black piano keys, soft blue moonlight, rain drops, no humans
+    semilla: 647
