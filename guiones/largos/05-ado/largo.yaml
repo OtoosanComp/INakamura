@@ -1,0 +1,162 @@
+# Video largo 05 — Ado y «La gata bajo la lluvia» (Yami + Tsuki). Render: produccion/largo.py
+# Voz: dialogo.py guion.md armar largo05 (Yami = 6ERJcnJ8PkTcnAF6w4Rd, Tsuki = COANbszvV52xy2i5YDYX), 1 toma.
+# Sin audio, clips ni fotos de Ado/Rocío Dúrcal: solo portadas oficiales (caché, no repo) con crédito.
+id: largo05-ado
+guion: guion-voz.md
+voz: [assets/voces/largo05-dialogo.mp3]
+musica: assets/musica/tsuki-nami-x-nami.mp3
+musica_lufs: -31
+ducking: 1.6
+subs_dinamicos: true
+colores: true
+turnos: turnos.json
+turnos_expr: {1: orgullosa, 5: tierna, 8: sorprendida, 14: señala, 20: risa, 24: pensativa, 35: tierna, 39: duda, 47: pensativa, 54: nerviosa, 56: risa}   # Yami: seria/pensativa/sorprendida/susurrando/leyendo/tierna
+turnos_irl_yami: [i_neutral, i_risa, i_pensativa, i_burlona, i_sorpresa, i_maliciosa]
+turnos_irl_tsuki: [ta_lila, ta_azul, ta_lila2, ta_azul2]
+turnos_caras:                # Yami IRL: cara según lo que dice
+  "Lo raro es otra cosa": [i_sorpresa, i_pensativa, i_neutral]
+  "Método de actuación": [i_burlona]
+  "Ella lo deja ir": [i_neutral, i_pensativa]
+  "Y aquí viene la pregunta": [i_pensativa, i_burlona]
+  "¿Te acuerdas del estudio": [i_neutral, i_risa, i_sorpresa]
+  "O sea que creemos": [i_neutral, i_burlona, i_pensativa]
+  "Piénsalo": [i_neutral, i_pensativa]
+  "Ve a escuchar": [i_risa, i_neutral]
+portada_t: 2.0
+
+imagenes:
+  callejon:  {archivo: assets/fondos/a-gata-callejon.jpg, y: 1.0}
+  gata:      {archivo: assets/fondos/a-gata-lluvia.jpg, y: 0.24}
+  sala:      {archivo: assets/fondos/a-sala-domingo.jpg}
+  tokio:     {archivo: assets/fondos/a-tokio-lluvia.jpg}
+  corazon:   {archivo: assets/fondos/a-corazon-roto.jpg}
+  luces:     {archivo: assets/fondos/a-escenario-luz.jpg}
+  ventana:   {archivo: assets/fondos/a-ventana-lluvia.jpg}
+  closet:    {archivo: assets/fondos/a-closet.jpg}
+  nyork:     {archivo: assets/fondos/a-nueva-york.jpg}
+  jardin:    {archivo: assets/fondos/a-jardin-noche.jpg}
+  madrid:    {archivo: assets/fondos/a-madrid.jpg}
+  jaula:     {archivo: assets/fondos/a-jaula-luz.jpg}
+  karaoke:   {archivo: assets/fondos/a-karaoke.jpg}
+  camerun:   {archivo: assets/fondos/a-tambores.jpg, y: 0.85}
+  bar:       {archivo: assets/fondos/a-guitarra-tokio.jpg}
+  cama:      {archivo: assets/fondos/a-cama-lluvia.jpg}
+  coche:     {archivo: assets/fondos/a-radio-coche.jpg}
+  concurso:  {archivo: assets/fondos/a-concurso.jpg}
+  mascara:   {archivo: assets/fondos/v-espejo.jpg}
+  escenario: {archivo: assets/fondos/m-escenario.jpg}
+  piano:     {archivo: assets/fondos/m-piano-salon.jpg}
+  vinilo:    {archivo: assets/fondos/m-vinilo.jpg}
+  cerebro:   {archivo: assets/fondos/m-cerebro-neon.jpg}
+  album:     {archivo: assets/fondos/m-album-fotos.jpg}
+  aula:      {archivo: assets/fondos/salon-vacio.jpg}
+  paraguas:  {archivo: assets/fondos/paraguas.jpg}
+  mensajes:  {archivo: assets/fondos/h-mensajes.jpg}
+  monitor:   {archivo: assets/fondos/h-cuarto-gamer.jpg}
+  i_neutral:   {archivo: personajes/yami/irl/stickers/irl-neutral.jpg}
+  i_risa:      {archivo: personajes/yami/irl/stickers/irl-risa.jpg}
+  i_pensativa: {archivo: personajes/yami/irl/stickers/irl-pensativa.jpg}
+  i_burlona:   {archivo: personajes/yami/irl/stickers/irl-burlona.jpg}
+  i_sorpresa:  {archivo: personajes/yami/irl/stickers/irl-sorpresa.jpg}
+  i_maliciosa: {archivo: personajes/yami/irl/stickers/irl-maliciosa.jpg}
+  s_gato:      {archivo: personajes/yami/irl/stickers/gato.jpg}
+  s_llora:     {archivo: personajes/yami/irl/stickers/llora.jpg}
+  s_guino:     {archivo: personajes/yami/irl/stickers/guino.jpg}
+  ta_lila:   {archivo: personajes/gemelas/cosplay/tsuki-ado-lila-estudio.jpg, recorte: [0, 0, 764, 955]}
+  ta_lila2:  {archivo: personajes/gemelas/cosplay/tsuki-ado-lila-bateria.jpg, recorte: [0, 0, 764, 955]}
+  ta_azul:   {archivo: personajes/gemelas/cosplay/tsuki-ado-azul-estudio.jpg, recorte: [0, 0, 764, 955]}
+  ta_azul2:  {archivo: personajes/gemelas/cosplay/tsuki-ado-azul-bateria.jpg, recorte: [0, 0, 764, 955]}
+  c_anime:   {archivo: personajes/gemelas/cosplay/tsuki-ado-anime.jpg}
+  c_cuerpo:  {archivo: personajes/gemelas/cosplay/tsuki-ado-cuerpo.jpg}
+  gemelas:   {archivo: personajes/gemelas/cosplay/gemelas-selfie.png}
+  p_film:   {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx141902-fTyoTk8F8qOl.jpg", nombre: one-piece-film-red.jpg, titulo: "ONE PIECE FILM RED", ancho: 260}
+  p_disco:  {url: "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c1/84/ff/c184ff11-df0f-1b6d-85c2-939443a3ea4b/26UM1IM45525.rgb.jpg/800x800bb.jpg", nombre: ado-utattemita-2.jpg, titulo: "ADO · 2026", ancho: 230}
+  p_conf:   {url: "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/06/da/b8/06dab8ae-4164-9662-e809-75412807d0d8/886444704953.jpg/800x800bb.jpg", nombre: durcal-confidencias.jpg, titulo: "CONFIDENCIAS · 1981", ancho: 280}
+
+cues:
+  # 0. Gancho
+  - {seccion: 0, img: gata, gancho: "ADO LLORÓ CON\nUNA DE TU MAMÁ", dur_gancho: 3.6, portada: p_film, lado_portada: izq, dur_portada: 4}
+  - {en: "Sí: la misma que pone", img: sala, portada: p_conf, lado_portada: izq, dur_portada: 4.5}
+  - {en: "Y no, no es inteligencia", img: luces}
+  - {en: "Lo raro es otra cosa", img: ventana}
+  - {en: "La respuesta pasa por John", img: nyork, tarjeta: "1. JOHN LENNON", dur: 1.6}
+  - {en: "un insulto mexicano", img: callejon, tarjeta: "2. UN INSULTO", dur: 1.6}
+  - {en: "y una niña que cantaba", img: closet, tarjeta: "3. UN CLÓSET", dur: 3}
+  # 1. Presentación
+  - {seccion: 1, img: escenario}
+  - {en: "Explicamos", tarjeta: "TSUKI", fuente: "Experta en música · en cosplay de Ado", dur: 4}
+  - {en: "y yo ya me vestí", cosplay: c_cuerpo, lado_cosplay: der, inclina: 4, dur_cosplay: 3.6}
+  # 2. Cómo llegó la gata a Japón
+  - {seccion: 2, img: tokio, capitulo: "DE TU CASA\nA TOKIO", numero: "CAPÍTULO 1"}
+  - {en: "según Spotify", tarjeta: "LA MÁS ESCUCHADA", fuente: "Artista japonesa fuera de Japón · Spotify 2026", dur: 6}
+  - {en: "En su gira", img: luces, tarjeta: "+20 MIL PERSONAS", fuente: "Arena Ciudad de México, 2025", dur: 5}
+  - {en: "Y para su nuevo disco", img: vinilo, portada: p_disco, lado_portada: der, dur_portada: 5}
+  - {en: "Error táctico", img: karaoke}
+  - {en: "Le pidieron", img: gata}
+  - {en: "Así que en el mismo disco", img: escenario}
+  - {en: "Ella contó que", img: ventana, tarjeta: "«Se me saltaron las lágrimas»", fuente: "Ado, en X · 27-nov-2026", dur: 7}
+  - {en: "Hasta pidió perdón", img: corazon}
+  # 3. Lennon, un jardín y un insulto
+  - {seccion: 3, img: vinilo, capitulo: "LENNON, UN JARDÍN\nY UN INSULTO", numero: "CAPÍTULO 2"}
+  - {en: "La escribió un español", portada: p_conf, lado_portada: izq, dur_portada: 6, tarjeta: "RAFAEL PÉREZ-BOTIJA", fuente: "Compositor · 1981", dur: 6}
+  - {en: "Y lo que contó", img: nyork, tarjeta: "NUEVA YORK, DIC. 1980", fuente: "Entrevista con El País, 2014", dur: 8}
+  - {en: "Regresó con esa tristeza", img: jardin}
+  - {en: "Pero ojo", img: piano, tarjeta: "ÉL NO ERA LA GATA", fuente: "Inventaba personajes", dur: 7}
+  - {en: "Y el título casi", img: madrid, tarjeta: "MADRID: «GATOS»", fuente: "Apodo cariñoso", dur: 7}
+  - {en: "Pero en México", img: callejon, tarjeta: "MÉXICO: «GATA»", fuente: "Insulto clasista", dur: 8}
+  - {en: "Y mira cómo terminó", img: karaoke}
+  # 4. La gata que no ruega
+  - {seccion: 4, img: corazon, capitulo: "LA GATA QUE\nNO RUEGA", numero: "CAPÍTULO 3"}
+  - {en: "Esta no hace ninguna", img: paraguas}
+  - {en: "hasta que se compara", img: gata}
+  - {en: "Es la versión ochentera", img: mensajes}
+  - {en: "En psicología eso se llama", img: cerebro, tarjeta: "SUPRESIÓN EXPRESIVA", fuente: "Gross y Levenson, 1997", dur: 9}
+  - {en: "esconder la tristeza no la apaga", img: ventana, tarjeta: "ESCONDERLA NO LA APAGA", dur: 7}
+  - {en: "Por eso la imagen es perfecta", img: callejon, sticker: s_gato, lado: izq}
+  - {en: "Pero un gato bajo la lluvia", img: gata, tarjeta: "Sin dónde esconderse", dur: 5}
+  # 5. La tristeza no necesita subtítulos
+  - {seccion: 5, img: luces, capitulo: "LA TRISTEZA\nSIN SUBTÍTULOS", numero: "CAPÍTULO 4"}
+  - {en: "Porque una canción te habla", img: escenario, tarjeta: "PALABRAS + VOZ", fuente: "La voz no necesita traductor", dur: 8}
+  - {en: "En dos mil nueve", img: camerun, tarjeta: "PUEBLO MAFA, CAMERÚN", fuente: "Fritz et al., 2009", dur: 9}
+  - {en: "Les puso piezas", img: piano, tarjeta: "ALEGRÍA · TRISTEZA · MIEDO", fuente: "Reconocidas sin conocer esa música", dur: 7}
+  - {en: "Con la voz pasa", img: cerebro, tarjeta: "EMOCIÓN EN LA VOZ", fuente: "Juslin y Laukka, 2003", dur: 7}
+  - {en: "Además, México y Japón", img: bar, tarjeta: "LOS PANCHOS EN JAPÓN", fuente: "Años 60: boleros en español", dur: 8}
+  - {en: "Los japoneses llevan", img: tokio}
+  # 6. ¿Por qué nos gusta sufrir?
+  - {seccion: 6, img: cama, capitulo: "¿POR QUÉ NOS\nGUSTA SUFRIR?", numero: "CAPÍTULO 5"}
+  - {en: "En Japón, el instituto", img: cerebro, tarjeta: "RIKEN, JAPÓN", fuente: "Kawakami et al., 2013", dur: 8}
+  - {en: "Y no coincidía", img: corazon}
+  - {en: "Lo explican como", img: cama, tarjeta: "EMOCIÓN PRESTADA", fuente: "Sientes sin pagar el precio", dur: 8}
+  - {en: "Y otra encuesta", img: album, tarjeta: "ES NOSTALGIA", fuente: "Taruffi y Koelsch, 2014 · 772 personas", dur: 9}
+  - {en: "Eso sí, un aviso", img: ventana}
+  - {en: "eso ya no es desahogo", tarjeta: "DESAHOGO ≠ RUMIAR", fuente: "Si te hundes más, habla con alguien", dur: 7}
+  - {en: "¿Hermana mayor?", cosplay: gemelas, lado_cosplay: der, inclina: 4, dur_cosplay: 4, alto_cosplay: 400}
+  # 7. La canción de tu mamá
+  - {seccion: 7, img: sala, capitulo: "LA CANCIÓN\nDE TU MAMÁ", numero: "CAPÍTULO 6"}
+  - {en: "¿Te acuerdas del estudio", img: album, tarjeta: "LA MÚSICA DE TUS PAPÁS", fuente: "Krumhansl y Zupnick, 2013", dur: 8}
+  - {en: "A unos universitarios", img: aula}
+  - {en: "los primeros años ochenta", img: vinilo, tarjeta: "PRIMEROS 80", dur: 4}
+  - {en: "Se te pegó en el coche", img: coche}
+  - {en: "No solo heredaste", img: sala}
+  - {en: "Por eso el cover pega", img: tokio, portada: p_disco, lado_portada: der, dur_portada: 6}
+  # 8. La niña del clóset
+  - {seccion: 8, img: jaula, capitulo: "LA NIÑA\nDEL CLÓSET", numero: "CAPÍTULO 7"}
+  - {en: "Dato incómodo", img: concurso, tarjeta: "¿QUIÉN GANÓ?", fuente: "Tsay, 2013 · más de mil personas", dur: 9}
+  - {en: "Los que vieron el video", tarjeta: "GANA EL VIDEO SIN SONIDO", dur: 4}
+  - {en: "Con Ado no puedes", img: mascara}
+  - {en: "Y el hueco donde", img: jaula, tarjeta: "EL HUECO LO LLENAS TÚ", dur: 6}
+  - {en: "Antes de ser famosa", img: aula}
+  - {en: "Su refugio era", img: closet}
+  - {en: "En la psicología de internet", img: monitor, tarjeta: "EFECTO DE DESINHIBICIÓN", fuente: "John Suler, 2004", dur: 8}
+  - {en: "Este año salió un libro", img: closet, tarjeta: "VIVARIUM", fuente: "Un lugar chiquito y seguro", dur: 7}
+  - {en: "¿Te acuerdas de la frase", img: gata}
+  # 9. Cierre
+  - {seccion: 9, img: nyork, capitulo: "TRES PAÍSES,\nUNA GATA", numero: "FINAL"}
+  - {en: "Una madrileña la volvió", img: madrid}
+  - {en: "una japonesa que cantaba", img: closet}
+  - {en: "Ninguno vivió esa", img: luces}
+  - {en: "Eso hace la música", img: paraguas, tarjeta: "♪ NAMI × NAMI", fuente: "Canción de fondo: Tsuki", dur: 6}
+  - {en: "Voy a llorar", sticker: s_llora, lado: der}
+  - {en: "Cuéntanos", img: sala, gancho: "¿QUÉ CANCIÓN DE\nTU MAMÁ TE ROMPE?", dur_gancho: 4}
+  - {en: "Ve a escuchar", img: gata, portada: p_disco, lado_portada: izq, dur_portada: 4}
+  - {en: "suscríbete a", cosplay: gemelas, lado_cosplay: izq, inclina: -3, dur_cosplay: 5, alto_cosplay: 330, tarjeta: "Suscríbete", fuente: "Otoosantales", dur: 5}

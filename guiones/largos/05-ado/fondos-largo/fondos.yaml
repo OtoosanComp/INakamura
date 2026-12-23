@@ -1,0 +1,41 @@
+# Fondos del largo 05 (Ado y la gata). 16:9, óleo. Solo lugares y objetos: nada de Ado, Rocío Dúrcal ni Lennon.
+formato: horizontal
+escalar: false
+oleo: true
+estilo: >-
+  oil painting, classical painting, dramatic lighting, rich deep colors, moody atmosphere, highly detailed,
+  masterpiece, best quality
+negativo: >-
+  blood, gore, weapon, nsfw, nude, text, letters, words, watermark, signature, logo, symbol, poster, painting on wall, lowres, deformed, 1girl, 1boy,
+  man, woman, person, human, face, hands, people, figure, character, silhouette, statue, crowd
+fondos:
+  - id: a-closet
+    prompt: close-up still life inside an open wooden wardrobe, many clothes and coats on hangers, a big studio microphone with round pop filter in the center, headphones, warm fairy lights, soft pillows, cozy, object only
+    semilla: 811
+  - id: a-nueva-york
+    prompt: new york city street at night in december 1980, brownstone buildings, light snow, street lamps, steam rising, bare trees of central park, melancholic, empty street, wide shot
+    semilla: 709
+  - id: a-jardin-noche
+    prompt: a garden of a spanish country house on a cold night, full moon, stone path, cypress trees, a lit window far away, mist, empty, wide shot
+    semilla: 719
+  - id: a-madrid
+    prompt: old madrid street at dusk, tiled roofs, balconies with flowers, a black cat sitting on a rooftop, warm lanterns, wide shot
+    semilla: 727
+  - id: a-jaula-luz
+    prompt: a large empty cage made of glowing blue light beams on a dark concert stage, haze, blue roses on the floor, spotlights, wide shot
+    semilla: 733
+  - id: a-karaoke
+    prompt: a karaoke bar room, two microphones on a table, colorful neon lights, disco ball, red sofa, empty, wide shot
+    semilla: 739
+  - id: a-guitarra-tokio
+    prompt: a spanish acoustic guitar leaning on a chair in a small japanese bar, paper lanterns, vinyl records on the wall, 1960s, warm light, empty
+    semilla: 751
+  - id: a-cama-lluvia
+    prompt: a cozy bedroom at night, bed with warm blankets, headphones on the pillow, rain on the window, warm lamp, empty room, wide shot
+    semilla: 757
+  - id: a-radio-coche
+    prompt: dashboard of an old 1980s car, cassette radio glowing, cassette tapes on the seat, sunset road through the windshield, empty car
+    semilla: 761
+  - id: a-concurso
+    prompt: a grand concert hall with a grand piano on stage, a muted television on a table in the foreground, red seats, spotlight, empty, wide shot
+    semilla: 769

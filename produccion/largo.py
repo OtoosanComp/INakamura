@@ -162,7 +162,32 @@ def resolver_cues(conf, datos):
             for a, b in caps:
                 if a <= c["t"] < b:
                     c["t"] = b + 0.1
+    if conf.get("turnos") and not VERTICAL:
+        acomodar_turnos(cues, caps)
     return cues
+
+
+def acomodar_turnos(cues, caps):
+    """16:9 con dos voces: si habla Tsuki (izquierda), el rótulo va a la derecha para no taparle la cara; el rótulo se
+    quita cuando cambia quien habla; y la tarjeta de Tsuki espera a que termine el título del capítulo."""
+    hablan = [c for c in cues if c.get("auto") and c.get("t_fin") and (c.get("yami") or c.get("tsuki") or c.get("irl") or c.get("tsuki_irl"))]
+    for c in cues:
+        if not c.get("tarjeta") or c.get("capitulo"):
+            continue
+        x = next((h for h in hablan if h["t"] <= c["t"] + 0.2 < h["t_fin"]), None)
+        if not x:
+            continue
+        lado = x.get("lado", "der")
+        if lado == "izq":
+            c.setdefault("lado_tarjeta", "der")
+        sig = next((h for h in hablan if h["t"] >= x["t_fin"] - 0.6 and h is not x), None)
+        if sig and sig.get("lado", "der") != lado:
+            c["dur"] = max(min(c.get("dur", 6.0), sig["t"] - c["t"] + 0.1), 1.2)
+    for h in hablan:
+        if h.get("lado") == "izq":
+            for a, b in caps:
+                if a - 0.7 <= h["t"] < b and h["t_fin"] - b > 1.5:
+                    h["t"] = b
 
 
 def _fin_cue(c):
@@ -192,8 +217,9 @@ def turnos_auto(conf, cues):
         irl_yami = conf.get("turnos_irl_yami")
         if v == "yami" and irl_yami and n % 3 == 1 and not expr.get(i):
             k = n // 3
-            c.update(irl=[irl_yami[(k + j) % len(irl_yami)] for j in range(3)], lado="der",
-                     cambio=max((x["fin"] - x["ini"]) / 3, 1.5))
+            caras = next((q for p, q in (conf.get("turnos_caras") or {}).items() if x["texto"].startswith(p)), None)
+            caras = caras or [irl_yami[(k + j) % len(irl_yami)] for j in range(3)]
+            c.update(irl=caras, lado="der", cambio=max((x["fin"] - x["ini"]) / len(caras), 1.5))
         elif v == "yami":
             c.update(yami=expr.get(i, "seria"), lado="der")
         elif n % 2 == 0 or expr.get(i):
@@ -657,7 +683,8 @@ def portada(f, c, t, conf):
     if k not in _cache:
         d = conf["imagenes"][c["portada"]]
         im = tarjeta_imagen(imagen(c["portada"], conf), ancho=d.get("ancho", 170), borde=COBRE, grosor=4, r=12)
-        out = Image.new("RGBA", (max(im.width, 260), im.height + 40), (0, 0, 0, 0))
+        ancho_t = int(f_suave(20).getlength(d.get("titulo", ""))) + 34
+        out = Image.new("RGBA", (max(im.width, 260, ancho_t), im.height + 40), (0, 0, 0, 0))
         out.alpha_composite(im)
         ImageDraw.Draw(out).text((24, im.height - 14), d.get("titulo", ""), font=f_suave(20),
                                  fill=(255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0))
@@ -896,6 +923,8 @@ def cuadro(t, conf, cues, subs, total, d_out=None, palabras=None):
             a = entrada(t, c["t"], c["t"] + c.get("dur", 6.0), 0.35, 0.35)
             im = tarjeta(c["tarjeta"], c.get("fuente"))
             x = int(-im.width + (40 + im.width) * suave(dt / 0.45))
+            if c.get("lado_tarjeta") == "der":
+                x = W - im.width - x
             f.alpha_composite(con_alfa(im, a), (x, TOP))
         if c.get("foto") and c["t"] <= t < c["t"] + c.get("dur_foto", 7.0):
             foto_persona(f, c, t, conf)
@@ -920,6 +949,8 @@ def cuadro(t, conf, cues, subs, total, d_out=None, palabras=None):
             hay_foto = True
             cosplay(f, c, t, conf)
         if c.get("portada") and c["t"] <= t < c["t"] + c.get("dur_portada", 5.0):
+            if not VERTICAL and c.get("lado_portada") != "der" and conf["imagenes"][c["portada"]].get("ancho", 170) > 200:
+                izq = True   # portada grande a la izquierda: el subtítulo se recorre
             portada(f, c, t, conf)
         if c.get("irl") and c["t"] <= t < c.get("t_fin", c["t"] + 4.0):
             izq, der = (True, der) if c.get("lado", "der") == "izq" else (izq, True)
@@ -937,10 +968,10 @@ def cuadro(t, conf, cues, subs, total, d_out=None, palabras=None):
             if sub > 0.02:
                 izq, der = (True, der) if c.get("lado", "der") == "izq" else (izq, True)
                 im = st.resize((int(st.width * s), int(st.height * s))) if s > 1.001 else st
-                izq = c.get("lado", "der") == "izq"
-                x = 30 if izq else W - im.width - 30
+                st_izq = c.get("lado", "der") == "izq"   # no pisar `izq`: lo usan los subtítulos
+                x = 30 if st_izq else W - im.width - 30
                 y = int(BASE - 110 - im.height * sub)
-                f.alpha_composite(im.rotate(-4 if not izq else 4, expand=True, resample=Image.BICUBIC),
+                f.alpha_composite(im.rotate(-4 if not st_izq else 4, expand=True, resample=Image.BICUBIC),
                                   (x, max(y, 10)))
     for c in cues:
         if c.get("cta") and c["t"] <= t:
