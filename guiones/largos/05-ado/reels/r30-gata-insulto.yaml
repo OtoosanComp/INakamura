@@ -1,0 +1,227 @@
+id: r30-gata-insulto
+de: largo05-ado
+guion: x
+formato: vertical
+titulo: «Gata» era un insulto en México
+subs_dinamicos: true
+colores: true
+musica: assets/musica/tsuki-nami-x-nami.mp3
+musica_lufs: -31
+ducking: 1.6
+portada_t: 0.6
+tramos:
+- - 0.0
+  - 6.3
+- - 170.3
+  - 177.7
+- - 162.2
+  - 169.8
+- - 178.5
+  - 188.9
+- - 579.4
+  - 591.5
+remate: neutro
+turnos_de: ../turnos.json
+turnos: auto
+turnos_irl_yami:
+- i_neutral
+- i_risa
+- i_pensativa
+- i_burlona
+- i_sorpresa
+- i_maliciosa
+turnos_irl_tsuki:
+- ta_lila
+- ta_azul
+- ta_lila2
+- ta_azul2
+turnos_caras:
+  Lo raro es otra cosa:
+  - i_sorpresa
+  - i_pensativa
+  - i_neutral
+  Método de actuación:
+  - i_burlona
+  Ella lo deja ir:
+  - i_neutral
+  - i_pensativa
+  Y aquí viene la pregunta:
+  - i_pensativa
+  - i_burlona
+  ¿Te acuerdas del estudio:
+  - i_neutral
+  - i_risa
+  - i_sorpresa
+  O sea que creemos:
+  - i_neutral
+  - i_burlona
+  - i_pensativa
+  Piénsalo:
+  - i_neutral
+  - i_pensativa
+  Ve a escuchar:
+  - i_risa
+  - i_neutral
+imagenes:
+  callejon:
+    archivo: assets/fondos/a-gata-callejon.jpg
+  gata:
+    archivo: assets/fondos/a-gata-lluvia.jpg
+  sala:
+    archivo: assets/fondos/a-sala-domingo.jpg
+  tokio:
+    archivo: assets/fondos/a-tokio-lluvia.jpg
+  corazon:
+    archivo: assets/fondos/a-corazon-roto.jpg
+  luces:
+    archivo: assets/fondos/a-escenario-luz.jpg
+  ventana:
+    archivo: assets/fondos/a-ventana-lluvia.jpg
+  closet:
+    archivo: assets/fondos/a-closet.jpg
+  nyork:
+    archivo: assets/fondos/a-nueva-york.jpg
+  jardin:
+    archivo: assets/fondos/a-jardin-noche.jpg
+  madrid:
+    archivo: assets/fondos/a-madrid.jpg
+  jaula:
+    archivo: assets/fondos/a-jaula-luz.jpg
+  karaoke:
+    archivo: assets/fondos/a-karaoke.jpg
+  camerun:
+    archivo: assets/fondos/a-tambores.jpg
+  bar:
+    archivo: assets/fondos/a-guitarra-tokio.jpg
+  cama:
+    archivo: assets/fondos/a-cama-lluvia.jpg
+  coche:
+    archivo: assets/fondos/a-radio-coche.jpg
+  concurso:
+    archivo: assets/fondos/a-concurso.jpg
+  mascara:
+    archivo: assets/fondos/v-espejo.jpg
+  escenario:
+    archivo: assets/fondos/m-escenario.jpg
+  piano:
+    archivo: assets/fondos/m-piano-salon.jpg
+  vinilo:
+    archivo: assets/fondos/m-vinilo.jpg
+  cerebro:
+    archivo: assets/fondos/m-cerebro-neon.jpg
+  album:
+    archivo: assets/fondos/m-album-fotos.jpg
+  aula:
+    archivo: assets/fondos/salon-vacio.jpg
+  paraguas:
+    archivo: assets/fondos/paraguas.jpg
+  mensajes:
+    archivo: assets/fondos/h-mensajes.jpg
+  monitor:
+    archivo: assets/fondos/h-cuarto-gamer.jpg
+  i_neutral:
+    archivo: personajes/yami/irl/stickers/irl-neutral.jpg
+  i_risa:
+    archivo: personajes/yami/irl/stickers/irl-risa.jpg
+  i_pensativa:
+    archivo: personajes/yami/irl/stickers/irl-pensativa.jpg
+  i_burlona:
+    archivo: personajes/yami/irl/stickers/irl-burlona.jpg
+  i_sorpresa:
+    archivo: personajes/yami/irl/stickers/irl-sorpresa.jpg
+  i_maliciosa:
+    archivo: personajes/yami/irl/stickers/irl-maliciosa.jpg
+  s_gato:
+    archivo: personajes/yami/irl/stickers/gato.jpg
+  s_llora:
+    archivo: personajes/yami/irl/stickers/llora.jpg
+  s_guino:
+    archivo: personajes/yami/irl/stickers/guino.jpg
+  ta_lila:
+    archivo: personajes/gemelas/cosplay/tsuki-ado-lila-estudio.jpg
+    recorte:
+    - 0
+    - 0
+    - 764
+    - 955
+  ta_lila2:
+    archivo: personajes/gemelas/cosplay/tsuki-ado-lila-bateria.jpg
+    recorte:
+    - 0
+    - 0
+    - 764
+    - 955
+  ta_azul:
+    archivo: personajes/gemelas/cosplay/tsuki-ado-azul-estudio.jpg
+    recorte:
+    - 0
+    - 0
+    - 764
+    - 955
+  ta_azul2:
+    archivo: personajes/gemelas/cosplay/tsuki-ado-azul-bateria.jpg
+    recorte:
+    - 0
+    - 0
+    - 764
+    - 955
+  c_anime:
+    archivo: personajes/gemelas/cosplay/tsuki-ado-anime.jpg
+  c_cuerpo:
+    archivo: personajes/gemelas/cosplay/tsuki-ado-cuerpo.jpg
+  gemelas:
+    archivo: personajes/gemelas/cosplay/gemelas-selfie.png
+  p_film:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx141902-fTyoTk8F8qOl.jpg
+    nombre: one-piece-film-red.jpg
+    titulo: ONE PIECE FILM RED
+    ancho: 300
+  p_disco:
+    url: https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c1/84/ff/c184ff11-df0f-1b6d-85c2-939443a3ea4b/26UM1IM45525.rgb.jpg/800x800bb.jpg
+    nombre: ado-utattemita-2.jpg
+    titulo: ADO · 2026
+    ancho: 300
+  p_conf:
+    url: https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/06/da/b8/06dab8ae-4164-9662-e809-75412807d0d8/886444704953.jpg/800x800bb.jpg
+    nombre: durcal-confidencias.jpg
+    titulo: CONFIDENCIAS · 1981
+    ancho: 300
+cues:
+- seccion: 0
+  img: gata
+  gancho: '«GATA» ERA
+
+    UN INSULTO'
+  dur_gancho: 3.2
+- en: Pero en México
+  img: callejon
+- en: era un insulto clasista
+  tarjeta: MÉXICO, AÑOS 80
+  dur: 5
+  fuente: Insulto a trabajadoras del hogar
+- en: En Madrid
+  img: madrid
+  tarjeta: 'MADRID: «GATOS»'
+  dur: 6
+  fuente: Apodo cariñoso
+- en: Y mira cómo terminó
+  img: karaoke
+- en: Una madrileña la volvió
+  portada: p_conf
+  lado_portada: der
+  dur_portada: 3
+  img: vinilo
+- en: una japonesa que cantaba
+  img: closet
+- en: Ninguno vivió esa
+  img: luces
+- en: Si quieres todo el contexto
+  img: gata
+  cta: 'VIDEO COMPLETO
+
+    EN OTOOSANTALES'
+  canal: OTOOSANTALES
+  logos:
+  - youtube
+  - tiktok
+  - facebook

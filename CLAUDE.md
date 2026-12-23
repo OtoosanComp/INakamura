@@ -96,8 +96,14 @@
 - **REGLA DE ORDEN (23-dic, pedido del usuario): el chat/rama `ccr-76ee9ad7-vilshw` es SOLO para videos LARGOS.** Los Reels
   que salgan de un largo se guardan en `proyecto-meta-videos-largos`. Antes de crear cualquier Reel o largo: `git fetch` y
   revisar las otras ramas para no duplicar (el 23-dic se hizo un Reel de Ado que ya existía como r24).
-- **Largo 05 (Ado y «La gata bajo la lluvia», 23-dic): EN CURSO** (`guiones/largos/05-ado/`). Yami (voz nueva) + Tsuki
-  (experta en música, con sus cosplays estilo Ado). Sin audio ni video de Ado/Rocío Dúrcal (Content ID).
+- **Largo 05 (Ado y «La gata bajo la lluvia», 23-dic): ARMADO** (`guiones/largos/05-ado/`, 10:41 con outro). Yami (voz nueva) +
+  Tsuki con sus cosplays estilo Ado. Sin audio, clips ni fotos de Ado/Rocío Dúrcal (Content ID); solo portadas oficiales
+  (caché). En miniatura o portada, la foto de Tsuki lleva la etiqueta «cosplay de Tsuki» (Ado no muestra su cara).
+  Nuevo en `largo.py` (16:9 a dos voces): el rótulo va a la derecha si habla Tsuki (`lado_tarjeta`), su tarjeta espera al
+  título del capítulo, `turnos_caras` también sirve para Yami IRL, `y:` elige el recorte de un fondo vertical.
+  Caras 2D de Yami: seria, pensativa, sorprendida, susurrando, leyendo, tierna (las demás son solo de Tsuki).
+- **Reels del largo 05: r25–r30** en `guiones/largos/05-ado/reels/` de la rama `proyecto-meta-videos-largos` (NO en la de
+  largos). `generar.py` escribe los YAML. El r24 ya lo subió el usuario. Siguiente largo acordado: maquiavelismo vs 腹黒.
 - Reels de **60 s o menos**, gancho en el segundo 1, idealmente uno al día **sin horario fijo** (no mencionar horarios en los videos).
   **Calendario interno**: Reels lun/mié/vie a la 1 pm y 8 pm; largo **domingo 7 pm (CDMX) en YouTube**, 8–10 min.
   Los Reels son la base del largo. Largo: entregar guion `.txt` (voz en off la hace el usuario en CapCut), Yami realista, poco lipsync.
