@@ -1,0 +1,21 @@
+# Fondos del largo 05 (Ado y «La gata bajo la lluvia») y sus Reels. Verticales (se recortan solos a 16:9 en el largo).
+# Solo escenarios: nada de Ado (persona real que oculta su rostro) ni de Rocío Dúrcal.
+formato: vertical
+estilo: >-
+  anime background art, makoto shinkai style, cinematic lighting, highly detailed, beautiful, masterpiece, best quality
+negativo: >-
+  nsfw, nude, text, letters, words, watermark, signature, logo, lowres, deformed, 1girl, 1boy, man, woman, person,
+  human, face, people, crowd, silhouette
+fondos:
+  - id: a-gata-lluvia
+    prompt: a lonely wet cat sitting under the rain on a narrow street at night, puddles reflecting warm street lamps and neon, rain drops, melancholic, no humans
+    semilla: 811
+  - id: a-escenario-luz
+    prompt: an empty concert stage with a giant cage made of glowing light beams in the center, dark arena, blue and red stage lights, haze, no humans
+    semilla: 823
+  - id: a-ventana-lluvia
+    prompt: an old vintage radio and a vinyl record player next to a rainy window at night, warm lamp light, a cup of coffee, cozy nostalgic room, no humans
+    semilla: 835
+  - id: a-tambores
+    prompt: traditional wooden drums resting on the ground in a mountain village at sunset, round huts with straw roofs, golden light, northern cameroon landscape, no humans
+    semilla: 847

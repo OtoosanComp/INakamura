@@ -86,6 +86,11 @@
   4,689 créditos). Fondos al óleo `v-*` (`fondos.yaml` con `oleo: true`). **v2 (14-dic)** con los cosplays del
   usuario (Tsuki-Sukuna, Yami-Hisoka, Yami-Light + Tsuki-L, Tsuki con sudadera; ver `cosplays-y-material.md`) y miniatura
   `miniaturas/miniatura-a.jpg`. Fotos anchas: `alto_cosplay` 330–500 para que no tapen los subtítulos.
+- **Largo 05 (Ado y «La gata bajo la lluvia», 23-dic): EN CURSO** (`guiones/largos/05-ado/`). Base: guion de Gemini
+  revisado (la historia de John Lennon NO tiene fuente → fuera; el compositor dijo que nació de un personaje inventado).
+  Sin audio ni video de Ado/Rocío Dúrcal (Content ID); solo portadas oficiales con crédito. Reel 16 (pre-largo, Yami +
+  Tsuki, voz propia con `dialogo.py`, `reels/r16-gata/`): ENTREGADO. Fondos `a-*` (`fondos.yaml`, verticales).
+  Pendiente: guion del largo (Yami psicología + Tsuki música), cosplay de Uta (One Piece Film Red) para la miniatura.
 - Reels de **60 s o menos**, gancho en el segundo 1, idealmente uno al día **sin horario fijo** (no mencionar horarios en los videos).
   **Calendario interno**: Reels lun/mié/vie a la 1 pm y 8 pm; largo **domingo 7 pm (CDMX) en YouTube**, 8–10 min.
   Los Reels son la base del largo. Largo: entregar guion `.txt` (voz en off la hace el usuario en CapCut), Yami realista, poco lipsync.

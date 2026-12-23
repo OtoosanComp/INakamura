@@ -1,0 +1,166 @@
+# Reel 16 (ANTES del largo 05): Ado y «La gata bajo la lluvia». Voz propia (dialogo.py), sin audio de Ado.
+id: r16-ado-gata
+guion: guion-voz.md
+voz:
+- assets/voces/r16-dialogo.mp3
+formato: vertical
+subs_dinamicos: true
+colores: true
+musica: assets/musica/tsuki-nami-x-nami.mp3
+musica_lufs: -31
+ducking: 1.6
+portada_t: 0.6
+titulo: Ado lloró con «La gata bajo la lluvia»
+turnos: turnos.json
+turnos_irl_yami:
+- i_neutral
+- i_risa
+- i_pensativa
+- i_burlona
+- i_sorpresa
+- i_maliciosa
+turnos_irl_tsuki:
+- ti_neutral
+- ti_sonrisa
+- ti_suave
+- ti_pensativa
+- ti_sorpresa
+- ti_manos
+turnos_caras:
+  '[Ado|Adó] contó que':
+  - ti_suave
+  - ti_manos
+  En 2009:
+  - ti_neutral
+  - ti_sorpresa
+  - ti_sonrisa
+  ¿Ya la escuchaste:
+  - ti_musica
+imagenes:
+  ti_neutral:
+    archivo: personajes/tsuki/irl/originales/01_neutral.png
+    recorte:
+    - 180
+    - 60
+    - 1010
+    - 1100
+  ti_sonrisa:
+    archivo: personajes/tsuki/irl/originales/02_media_sonrisa.png
+    recorte:
+    - 132
+    - 20
+    - 962
+    - 1060
+  ti_sorpresa:
+    archivo: personajes/tsuki/irl/originales/03_sorpresa.png
+    recorte:
+    - 180
+    - 60
+    - 1010
+    - 1100
+  ti_pensativa:
+    archivo: personajes/tsuki/irl/originales/04_pensativa.png
+    recorte:
+    - 215
+    - 20
+    - 1045
+    - 1060
+  ti_suave:
+    archivo: personajes/tsuki/irl/originales/05_hablando_suave.png
+    recorte:
+    - 180
+    - 60
+    - 1010
+    - 1100
+  ti_manos:
+    archivo: personajes/tsuki/irl/originales/06_susurro.png
+    recorte:
+    - 0
+    - 20
+    - 768
+    - 980
+  ti_musica:
+    archivo: personajes/tsuki/irl/originales/07_escuchando_musica.png
+    recorte:
+    - 0
+    - 20
+    - 768
+    - 980
+  i_neutral:
+    archivo: personajes/yami/irl/stickers/irl-neutral.jpg
+  i_risa:
+    archivo: personajes/yami/irl/stickers/irl-risa.jpg
+  i_pensativa:
+    archivo: personajes/yami/irl/stickers/irl-pensativa.jpg
+  i_burlona:
+    archivo: personajes/yami/irl/stickers/irl-burlona.jpg
+  i_sorpresa:
+    archivo: personajes/yami/irl/stickers/irl-sorpresa.jpg
+  i_maliciosa:
+    archivo: personajes/yami/irl/stickers/irl-maliciosa.jpg
+  t_musica:
+    archivo: personajes/tsuki/irl/originales/07_escuchando_musica.png
+  t_cafe:
+    archivo: personajes/tsuki/irl/originales/08_tomando_cafe.png
+  t_sonrisa:
+    archivo: personajes/tsuki/irl/originales/02_media_sonrisa.png
+  t_sorpresa:
+    archivo: personajes/tsuki/irl/originales/03_sorpresa.png
+  s_risa:
+    archivo: personajes/yami/irl/stickers/risa.jpg
+  s_guino:
+    archivo: personajes/yami/irl/stickers/guino.jpg
+  s_shh:
+    archivo: personajes/yami/irl/stickers/shh.jpg
+  s_sorpresa:
+    archivo: personajes/yami/irl/stickers/sorpresa.jpg
+  gata:
+    archivo: assets/fondos/a-gata-lluvia.jpg
+  escenario:
+    archivo: assets/fondos/a-escenario-luz.jpg
+  ventana:
+    archivo: assets/fondos/a-ventana-lluvia.jpg
+  tambores:
+    archivo: assets/fondos/a-tambores.jpg
+  cerebro:
+    archivo: assets/fondos/m-cerebro-neon.jpg
+  p_red:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx141902-fTyoTk8F8qOl.jpg
+    nombre: one-piece-film-red.jpg
+    titulo: ONE PIECE FILM RED
+    ancho: 330
+cues:
+- seccion: 0
+  img: gata
+  gancho: 'ADO LLORÓ CON
+
+    «LA GATA BAJO
+
+    LA LLUVIA»'
+  dur_gancho: 3.2
+- en: grabó
+  portada: p_red
+  dur_portada: 6
+- en: Ven, no tengas miedo
+  img: escenario
+- en: a pesar del idioma
+  tarjeta: «A PESAR DEL IDIOMA…»
+  fuente: Ado, sobre su cover (dic. 2026)
+  dur: 5
+- en: tu cerebro entiende
+  img: cerebro
+- en: En 2009
+  img: tambores
+  tarjeta: FRITZ Y EQUIPO, 2009
+  fuente: Pueblo mafa, Camerún · Current Biology
+  dur: 7
+- en: no necesita subtítulos
+  sticker: s_guino
+  lado: izq
+- en: el compositor dijo
+  img: ventana
+  tarjeta: RAFAEL PÉREZ-BOTIJA
+  fuente: Compositor · 1981
+  dur: 6
+- en: Ya la escuchaste
+  img: gata
