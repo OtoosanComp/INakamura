@@ -2,7 +2,7 @@
 
 Uso:
   python dialogo.py <guion.md> textos              → partes-voz/<voz>-parte{N}.txt (< 2,900 caracteres cada una)
-  python dialogo.py <guion.md> armar <id>          → con assets/voces/<id>-<voz>-parte{N}.mp3 ya descargadas:
+  python dialogo.py <guion.md> armar <id> [--pausas] → con assets/voces/<id>-<voz>-parte{N}.mp3 ya descargadas:
                                                        corta cada línea, las intercala en orden y crea
                                                        assets/voces/<id>-dialogo.mp3, guion-voz.md y turnos.json
 """
@@ -16,7 +16,11 @@ from montaje import MARCA, cortes_parte
 
 VOCES = RAIZ / "assets" / "voces"
 LIMITE = 2900
-PAUSA_MISMA, PAUSA_CAMBIO = 0.28, 0.42   # entre líneas de la misma voz / al cambiar de voz
+PAUSA_MISMA, PAUSA_CAMBIO = 0.28, 0.42
+PAUSAS = "--pausas" in sys.argv
+TEMPO = float(sys.argv[sys.argv.index("--tempo") + 1]) if "--tempo" in sys.argv else 1.0   # p. ej. 1.06 (sin cambiar tono)
+if PAUSAS:
+    PAUSA_MISMA, PAUSA_CAMBIO = 0.22, 0.32   # entre líneas de la misma voz / al cambiar de voz
 
 
 def lineas(md):
@@ -80,12 +84,17 @@ def armar(md, ident):
         src, ini, fin = cortes[id(x)]
         out = tmp / f"{k:03d}.wav"
         ffmpeg("-ss", f"{ini:.3f}", "-to", f"{fin:.3f}", "-i", src, "-af",
-               "loudnorm=I=-18:TP=-2:LRA=11,afade=t=in:d=0.03,areverse,afade=t=in:d=0.05,areverse",
+               ("" if TEMPO == 1.0 else f"atempo={TEMPO},") + "loudnorm=I=-18:TP=-2:LRA=11,afade=t=in:d=0.03,areverse,afade=t=in:d=0.05,areverse",
                "-ar", 48000, "-ac", 1, out)
         if prev is not None:
             p = sil["cambio" if prev != x["voz"] else "misma"]
             piezas.append(p)
             t += duracion(p)
+        if PAUSAS:   # --pausas: silencios > 0.38 s dentro de la línea se acortan (Reels de ≤ 60 s)
+            import pausas
+            corto = tmp / f"{k:03d}-p.wav"
+            pausas.acortar(out, corto)
+            out = corto
         dur = duracion(out)
         turnos.append({"voz": x["voz"], "ini": round(t, 3), "fin": round(t + dur, 3), "texto": x["texto"]})
         piezas.append(out)

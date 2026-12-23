@@ -1,0 +1,195 @@
+# Reel (DESPUÉS del largo 04) — Tu villano favorito dice mucho de ti. Cortado del largo, sin voz nueva; cierra invitando al
+# video completo en Otoosantales con los logos de YouTube, TikTok y Facebook (cta + logos).
+id: r23-la-sombra
+de: largo04-villanos
+guion: x
+formato: vertical
+subs_dinamicos: true
+colores: true
+musica: assets/musica/tsuki-nami-x-nami.mp3
+musica_lufs: -31
+ducking: 1.6
+portada_t: 0.6
+titulo: Tu villano favorito dice mucho de ti
+tramos:
+- - 581.16
+  - 625.2
+remate: neutro
+relleno:
+  orden:
+  - irl
+  - yami
+  - irl
+  - yami
+  espera: 6
+  cada: 9
+  dur: 5
+  yami:
+  - seria
+  - pensativa
+  - seria
+  - sorprendida
+  - tierna
+  irl:
+  - i_neutral
+  - i_risa
+  - i_pensativa
+  - i_burlona
+  - i_sorpresa
+  - i_maliciosa
+  - s_guino
+  - s_risa
+  - s_sorpresa
+  - s_leyendo
+imagenes:
+  trono:
+    archivo: assets/fondos/v-trono.jpg
+  tribunal:
+    archivo: assets/fondos/v-tribunal.jpg
+  ciudad:
+    archivo: assets/fondos/v-ciudad-ruinas.jpg
+  hielo:
+    archivo: assets/fondos/v-palacio-hielo.jpg
+  naipes:
+    archivo: assets/fondos/v-naipes.jpg
+  halo:
+    archivo: assets/fondos/v-halo.jpg
+  oficina:
+    archivo: assets/fondos/v-oficina.jpg
+  cuaderno:
+    archivo: assets/fondos/v-cuaderno.jpg
+  organo:
+    archivo: assets/fondos/v-organo.jpg
+  cartas:
+    archivo: assets/fondos/v-cartas.jpg
+  vela:
+    archivo: assets/fondos/v-vela.jpg
+  cine:
+    archivo: assets/fondos/v-cine.jpg
+  montana:
+    archivo: assets/fondos/v-montana-rusa.jpg
+  casa:
+    archivo: assets/fondos/v-casa-embrujada.jpg
+  espejo:
+    archivo: assets/fondos/v-espejo.jpg
+  t_sonrisa:
+    archivo: personajes/tsuki/irl/originales/02_media_sonrisa.png
+  t_sorpresa:
+    archivo: personajes/tsuki/irl/originales/03_sorpresa.png
+  t_pensativa:
+    archivo: personajes/tsuki/irl/originales/04_pensativa.png
+  t_musica:
+    archivo: personajes/tsuki/irl/originales/07_escuchando_musica.png
+  c_esdeath:
+    archivo: personajes/gemelas/cosplay/tsuki-esdeath-censura.jpg
+  c_toga:
+    archivo: personajes/gemelas/cosplay/yami-toga.png
+  c_selfie:
+    archivo: personajes/gemelas/cosplay/gemelas-selfie.png
+  c_sukuna:
+    archivo: personajes/gemelas/cosplay/tsuki-sukuna-cara.jpg
+  c_sukuna_trono:
+    archivo: personajes/gemelas/cosplay/tsuki-sukuna-trono.jpg
+  c_sukuna_mano:
+    archivo: personajes/gemelas/cosplay/tsuki-sukuna-mano.jpg
+  c_hisoka:
+    archivo: personajes/gemelas/cosplay/yami-hisoka.jpg
+  c_hisoka2:
+    archivo: personajes/gemelas/cosplay/yami-hisoka-2.jpg
+  c_light:
+    archivo: personajes/gemelas/cosplay/yami-light.jpg
+  c_light_l:
+    archivo: personajes/gemelas/cosplay/gemelas-light-l.jpg
+  t_sudadera:
+    archivo: personajes/tsuki/irl/sudadera-otoosan.jpg
+  m_largo03:
+    archivo: guiones/largos/03-musica-anime/miniaturas/miniatura-a.jpg
+  hd_seria:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-seria.jpg
+  hd_seria2:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-seria2.jpg
+  hd_seria3:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-seria3.jpg
+  hd_sonrisa:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-sonrisa.jpg
+  hd_sonrisa2:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-sonrisa2.jpg
+  i_neutral:
+    archivo: personajes/yami/irl/stickers/irl-neutral.jpg
+  i_risa:
+    archivo: personajes/yami/irl/stickers/irl-risa.jpg
+  i_pensativa:
+    archivo: personajes/yami/irl/stickers/irl-pensativa.jpg
+  i_burlona:
+    archivo: personajes/yami/irl/stickers/irl-burlona.jpg
+  i_sorpresa:
+    archivo: personajes/yami/irl/stickers/irl-sorpresa.jpg
+  i_maliciosa:
+    archivo: personajes/yami/irl/stickers/irl-maliciosa.jpg
+  s_guino:
+    archivo: personajes/yami/irl/stickers/guino.jpg
+  s_risa:
+    archivo: personajes/yami/irl/stickers/risa.jpg
+  s_sorpresa:
+    archivo: personajes/yami/irl/stickers/sorpresa.jpg
+  s_leyendo:
+    archivo: personajes/yami/irl/stickers/leyendo.jpg
+  s_shh:
+    archivo: personajes/yami/irl/stickers/shh.jpg
+  p_jjk_g:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg
+    nombre: jjk.jpg
+    titulo: JUJUTSU KAISEN
+    ancho: 200
+  p_jjk:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg
+    nombre: jjk.jpg
+    titulo: JUJUTSU KAISEN
+  p_akame:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20613-HXHpec4bemk5.jpg
+    nombre: akame.jpg
+    titulo: AKAME GA KILL!
+  p_hxh:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11061-y5gsT1hoHuHw.png
+    nombre: hxh.png
+    titulo: HUNTER x HUNTER
+  p_dn:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1535-kUgkcrfOrkUM.jpg
+    nombre: death-note.jpg
+    titulo: DEATH NOTE
+  p_mha:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21459-nYh85uj2Fuwr.jpg
+    nombre: mha.jpg
+    titulo: MY HERO ACADEMIA
+  p_op:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21-ELSYx3yMPcKM.jpg
+    nombre: one-piece.jpg
+    titulo: ONE PIECE
+cues:
+- seccion: 0
+  img: espejo
+  gancho: 'TU VILLANO FAVORITO
+
+    DICE MUCHO DE TI'
+  dur_gancho: 3.2
+- en: le llamaba
+  tarjeta: LA SOMBRA
+  fuente: Carl Jung
+  dur: 7
+- en: Que te guste un villano
+  yami: tierna
+  lado: der
+  hasta: lado de la pantalla
+- en: te ganó el efecto halo
+  sticker: s_guino
+  lado: der
+- en: Si quieres todo el contexto
+  img: trono
+  cta: 'VIDEO COMPLETO
+
+    EN OTOOSANTALES'
+  canal: OTOOSANTALES
+  logos:
+  - youtube
+  - tiktok
+  - facebook

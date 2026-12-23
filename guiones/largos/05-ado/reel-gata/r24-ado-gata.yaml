@@ -1,0 +1,189 @@
+# Reel 24 — Ado canta «La gata bajo la lluvia» (tendencia 16-dic). Yami abre y Tsuki se roba el Reel (fan analítica).
+# Voz: dialogo.py guion.md armar r24-ado-gata --pausas --tempo 1.075 (Yami = voz nueva 6ERJcnJ8PkTcnAF6w4Rd, Tsuki).
+# Sin audio ni clips del cover (derechos). Arte de Ado: caché, no al repo. Tsuki IRL = sus cosplays estilo Ado.
+id: r24-ado-gata
+guion: guion-voz.md
+voz:
+- assets/voces/r24-ado-gata-dialogo.mp3
+formato: vertical
+subs_dinamicos: true
+colores: true
+musica: assets/musica/tsuki-nami-x-nami.mp3
+musica_lufs: -31
+ducking: 1.6
+portada_t: 0.6
+titulo: Ado cantó «La gata bajo la lluvia»
+turnos: turnos.json
+turnos_irl_yami:
+- i_neutral
+- i_risa
+- i_pensativa
+- i_burlona
+- i_sorpresa
+- i_maliciosa
+turnos_irl_tsuki:
+- ta_lila
+- ta_azul
+- ta_lila2
+- ta_azul2
+imagenes:
+  ti_neutral:
+    archivo: personajes/tsuki/irl/originales/01_neutral.png
+    recorte:
+    - 180
+    - 60
+    - 1010
+    - 1100
+  ti_sonrisa:
+    archivo: personajes/tsuki/irl/originales/02_media_sonrisa.png
+    recorte:
+    - 132
+    - 20
+    - 962
+    - 1060
+  ti_sorpresa:
+    archivo: personajes/tsuki/irl/originales/03_sorpresa.png
+    recorte:
+    - 180
+    - 60
+    - 1010
+    - 1100
+  ti_pensativa:
+    archivo: personajes/tsuki/irl/originales/04_pensativa.png
+    recorte:
+    - 215
+    - 20
+    - 1045
+    - 1060
+  ti_suave:
+    archivo: personajes/tsuki/irl/originales/05_hablando_suave.png
+    recorte:
+    - 180
+    - 60
+    - 1010
+    - 1100
+  ti_manos:
+    archivo: personajes/tsuki/irl/originales/06_susurro.png
+    recorte:
+    - 0
+    - 20
+    - 768
+    - 980
+  ti_musica:
+    archivo: personajes/tsuki/irl/originales/07_escuchando_musica.png
+    recorte:
+    - 0
+    - 20
+    - 768
+    - 980
+  i_neutral:
+    archivo: personajes/yami/irl/stickers/irl-neutral.jpg
+  i_risa:
+    archivo: personajes/yami/irl/stickers/irl-risa.jpg
+  i_pensativa:
+    archivo: personajes/yami/irl/stickers/irl-pensativa.jpg
+  i_burlona:
+    archivo: personajes/yami/irl/stickers/irl-burlona.jpg
+  i_sorpresa:
+    archivo: personajes/yami/irl/stickers/irl-sorpresa.jpg
+  i_maliciosa:
+    archivo: personajes/yami/irl/stickers/irl-maliciosa.jpg
+  s_risa:
+    archivo: personajes/yami/irl/stickers/risa.jpg
+  s_guino:
+    archivo: personajes/yami/irl/stickers/guino.jpg
+  s_shh:
+    archivo: personajes/yami/irl/stickers/shh.jpg
+  s_sorpresa:
+    archivo: personajes/yami/irl/stickers/sorpresa.jpg
+  escenario:
+    archivo: assets/fondos/a-escenario-azul.jpg
+  gata:
+    archivo: assets/fondos/a-gata-lluvia.jpg
+  sala:
+    archivo: assets/fondos/a-sala-domingo.jpg
+  tokio:
+    archivo: assets/fondos/a-tokio-lluvia.jpg
+  corazon:
+    archivo: assets/fondos/a-corazon-roto.jpg
+  ta_lila:
+    archivo: personajes/gemelas/cosplay/tsuki-ado-lila-estudio.jpg
+    recorte:
+    - 0
+    - 0
+    - 764
+    - 955
+  ta_lila2:
+    archivo: personajes/gemelas/cosplay/tsuki-ado-lila-bateria.jpg
+    recorte:
+    - 0
+    - 0
+    - 764
+    - 955
+  ta_azul:
+    archivo: personajes/gemelas/cosplay/tsuki-ado-azul-estudio.jpg
+    recorte:
+    - 0
+    - 0
+    - 764
+    - 955
+  ta_azul2:
+    archivo: personajes/gemelas/cosplay/tsuki-ado-azul-bateria.jpg
+    recorte:
+    - 0
+    - 0
+    - 764
+    - 955
+  c_anime:
+    archivo: personajes/gemelas/cosplay/tsuki-ado-anime.jpg
+  c_cuerpo:
+    archivo: personajes/gemelas/cosplay/tsuki-ado-cuerpo.jpg
+    recorte:
+    - 0
+    - 0
+    - 1024
+    - 1100
+  p_ado:
+    archivo: /root/.cache/proyecto-meta/imagenes/ado-arte.jpg
+    titulo: ADO
+    nombre: ado-arte.jpg
+cues:
+- seccion: 0
+  img: escenario
+  gancho: 'ADO CANTÓ
+
+    LA GATA BAJO LA LLUVIA'
+  dur_gancho: 3.2
+- en: acaba de sacar en español
+  img: gata
+  portada: p_ado
+  lado_portada: izq
+  dur_portada: 6
+- en: Ah, no. Esto es música
+  img: escenario
+  cosplay: c_anime
+  lado_cosplay: der
+  inclina: 4
+  dur_cosplay: 4.5
+  alto_cosplay: 520
+- en: Dimensiona el multiverso
+  img: sala
+  tarjeta: METALLICA + ROCÍO DÚRCAL
+  fuente: En el mismo disco
+  dur: 6
+- en: Y lo más loco
+  img: gata
+  cosplay: c_cuerpo
+  lado_cosplay: der
+  inclina: -4
+  dur_cosplay: 5
+  alto_cosplay: 480
+- en: Tu cerebro no necesita
+  img: corazon
+  tarjeta: LA TRISTEZA NO NECESITA IDIOMA
+  fuente: Fritz y cols., 2009
+  dur: 7
+- en: Por eso, aunque hablemos
+  img: tokio
+- en: Qué otra canción
+  img: sala

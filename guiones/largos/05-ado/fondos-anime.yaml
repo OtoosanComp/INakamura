@@ -7,7 +7,7 @@ negativo: >-
   nsfw, nude, text, letters, words, watermark, signature, logo, lowres, deformed, 1girl, 1boy, man, woman, person,
   human, face, people, crowd, silhouette
 fondos:
-  - id: a-gata-lluvia
+  - id: a-gata-callejon
     prompt: a lonely wet cat sitting under the rain on a narrow street at night, puddles reflecting warm street lamps and neon, rain drops, melancholic, no humans
     semilla: 811
   - id: a-escenario-luz

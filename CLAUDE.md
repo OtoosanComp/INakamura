@@ -86,15 +86,26 @@
   4,689 créditos). Fondos al óleo `v-*` (`fondos.yaml` con `oleo: true`). **v2 (14-dic)** con los cosplays del
   usuario (Tsuki-Sukuna, Yami-Hisoka, Yami-Light + Tsuki-L, Tsuki con sudadera; ver `cosplays-y-material.md`) y miniatura
   `miniaturas/miniatura-a.jpg`. Fotos anchas: `alto_cosplay` 330–500 para que no tapen los subtítulos.
-- **Largo 05 (Ado y «La gata bajo la lluvia», 23-dic): EN CURSO** (`guiones/largos/05-ado/`). Base: guion de Gemini
-  revisado (la historia de John Lennon NO tiene fuente → fuera; el compositor dijo que nació de un personaje inventado).
-  Sin audio ni video de Ado/Rocío Dúrcal (Content ID); solo portadas oficiales con crédito. Reel 16 (pre-largo, Yami +
-  Tsuki, voz propia con `dialogo.py`, `reels/r16-gata/`): ENTREGADO. Fondos `a-*` (`fondos.yaml`, verticales).
-  Pendiente: guion del largo (Yami psicología + Tsuki música), cosplay de Uta (One Piece Film Red) para la miniatura.
+- **Reels del largo 04 (15-dic, este chat):** 8 Reels r16–r23 en `guiones/largos/04-villanos/reels/` (orden y textos en
+  `publicar.txt`). **Pedido del usuario: al final, Otoosantales + logos de YouTube, TikTok y Facebook** → cue
+  `cta: "VIDEO COMPLETO\n…"` + `logos: [youtube, tiktok, facebook]` (`_cta_logos` en `largo.py`; PNG en `assets/logos/`,
+  íconos de Simple Icons, CC0). Esto reemplaza la regla anterior de "no logo de YouTube en Meta" porque el usuario lo pidió;
+  si rinde poco en FB/IG, sacar versión sin `logos:`. En vertical los subtítulos dinámicos van en **Dela Gothic One**
+  (tipografía de marca en Reels, 7-dic). Los letreros/portadas de la primera frase se quitan (se enciman con el gancho).
+  La rama `ccr-76ee9ad7-vilshw` (otro chat) se fusionó aquí el 15-dic: esta rama ya tiene todo lo de largos 01–04.
+- **REGLA DE ORDEN (23-dic, pedido del usuario): el chat/rama `ccr-76ee9ad7-vilshw` es SOLO para videos LARGOS.** Los Reels
+  que salgan de un largo se guardan en `proyecto-meta-videos-largos`. Antes de crear cualquier Reel o largo: `git fetch` y
+  revisar las otras ramas para no duplicar (el 23-dic se hizo un Reel de Ado que ya existía como r24).
+- **Largo 05 (Ado y «La gata bajo la lluvia», 23-dic): EN CURSO** (`guiones/largos/05-ado/`). Yami (voz nueva) + Tsuki
+  (experta en música, con sus cosplays estilo Ado). Sin audio ni video de Ado/Rocío Dúrcal (Content ID).
 - Reels de **60 s o menos**, gancho en el segundo 1, idealmente uno al día **sin horario fijo** (no mencionar horarios en los videos).
   **Calendario interno**: Reels lun/mié/vie a la 1 pm y 8 pm; largo **domingo 7 pm (CDMX) en YouTube**, 8–10 min.
   Los Reels son la base del largo. Largo: entregar guion `.txt` (voz en off la hace el usuario en CapCut), Yami realista, poco lipsync.
 - **Nada de "uwu" ni expresiones así.** Cierre: "¿Tú qué hubieras hecho?". No abrir susurrando.
+- **VOCES (15-dic):** Yami NUEVA = voz propia "Yami" de ElevenLabs (`6ERJcnJ8PkTcnAF6w4Rd`, diseñada y guardada por el
+  usuario: mexicana joven, cálida, parecida a Ingrid con timbre propio). Tsuki = `COANbszvV52xy2i5YDYX`. Ingrid queda de
+  respaldo. Prueba: Reel 8 «Los genios psicópatas» (1 toma, 429 créditos, 233 Hz, 95.8 % de coincidencia con Whisper).
+  Si el usuario la aprueba, usar "Yami" en todo lo nuevo (Reels y largos).
 - **Voz: ElevenLabs v4, voz "Ingrid - natural & soft" (KVJNlB9xei0FCE8ekWnI), SIN indicaciones de tono y SIN cambio de tono.**
   (Antes "Kevin": con [whispering]/[serious] bajaba a 120–140 Hz y sonaba masculina; Ingrid queda en ~220 Hz, nunca < 195.)
   Revisar cada toma con `scratchpad`/evaluar: mediana ≥ 190 Hz y ninguna ventana de 4 s < 170 Hz. Flujo: `voz.prompt_eleven(escenas)` arma el texto con `[tono]` por escena → generar con el conector
