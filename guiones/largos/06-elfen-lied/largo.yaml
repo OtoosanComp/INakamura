@@ -93,7 +93,7 @@ cues:
   - {en: "a las dos de la mañana", img: gamer}
   - {en: "pero se quedó muy callado", irl: [i_burlona, i_risa], hasta: "le pregunté"}
   - {en: "Y te acuerdas de dos", img: ventana, portada: f_lucy, lado_portada: der, dur_portada: 7}
-  - {en: "Salió en dos mil cuatro", img: escalera, portada: p_manga1, lado_portada: der, dur_portada: 7, tarjeta: "ELFEN LIED (2004)", fuente: "© Lynn Okamoto / Shueisha · comité de producción", dur: 6}
+  - {en: "Salió en dos mil cuatro", img: escalera, portada: p_manga1, lado_portada: der, dur_portada: 5.7, tarjeta: "ELFEN LIED (2004)", fuente: "© Lynn Okamoto / Shueisha · comité de producción", dur: 6}
   - {en: "Empieza con Lucy escapando", img: lab, portada: p_casco, lado_portada: der, dur_portada: 7}
   - {en: "Pero su director", img: caja, tarjeta: "«UNA HISTORIA DE AMOR»", fuente: "Mamoru Kanbe, director", dur: 8}
   - {en: "Tengo meses de existir", irl: [s_risa, i_risa], hasta: "necesito terapia"}
