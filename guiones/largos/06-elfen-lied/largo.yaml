@@ -7,7 +7,8 @@ voz: [assets/voces/largo06-dialogo.mp3]
 musica: assets/musica/whispers-in-ash.mp3   # canción del usuario (Google Flow, 24-dic)
 # [segundo del video, segundo de la canción]: abre el piano solo → canción en bucle; en «Lilium» vuelve el piano solo (x2)
 musica_tramos: [[0, 0], [444.7, 0], [455.2, 66.1]]
-musica_lufs: -31
+musica_lufs: -28.5
+outro_lufs: -27.5
 ducking: 1.6
 subs_dinamicos: true
 colores: true
