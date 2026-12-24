@@ -6,8 +6,8 @@ formato: vertical
 titulo: Los dos finales de Elfen Lied
 subs_dinamicos: true
 colores: true
-musica: assets/musica/tsuki-nami-x-nami.mp3
-musica_lufs: -31
+musica: assets/musica/whispers-in-ash.mp3
+musica_lufs: -28.5
 ducking: 1.6
 portada_t: 0.6
 turnos: turnos.json
@@ -40,6 +40,12 @@ imagenes:
     archivo: assets/fondos/e-escalera.jpg
   puerta:
     archivo: assets/fondos/e-puerta.jpg
+  opera:
+    archivo: assets/fondos/m-opera.jpg
+  partitura:
+    archivo: assets/fondos/m-partitura.jpg
+  espejo:
+    archivo: assets/fondos/v-espejo.jpg
   ventana:
     archivo: assets/fondos/a-ventana-lluvia.jpg
   c_lucy2:
@@ -56,11 +62,6 @@ imagenes:
     archivo: personajes/yami/irl/stickers/irl-burlona.jpg
   i_sorpresa:
     archivo: personajes/yami/irl/stickers/irl-sorpresa.jpg
-  p_manga1:
-    url: https://uploads.mangadex.org/covers/5f7c27d0-7012-460e-83a0-020297244490/399438cf-9838-47ce-aed7-92518dbbaf0e.jpg.512.jpg
-    nombre: el-manga-1.jpg
-    titulo: TOMO 1 · L. OKAMOTO
-    ancho: 348
   p_manga12:
     url: https://uploads.mangadex.org/covers/5f7c27d0-7012-460e-83a0-020297244490/480181ab-538e-4039-973d-3fdb0e7083eb.jpg.512.jpg
     nombre: el-manga-12.jpg
@@ -76,6 +77,34 @@ imagenes:
     nombre: el-kouta.png
     titulo: KOUTA
     ancho: 310
+  m_promesa:
+    archivo: /root/.cache/proyecto-meta/imagenes/el-m-promesa.png
+    ancho: 700
+    titulo: MANGA · © LYNN OKAMOTO
+  m_soldados:
+    archivo: /root/.cache/proyecto-meta/imagenes/el-m-soldados.png
+    ancho: 760
+    titulo: MANGA · © LYNN OKAMOTO
+  m_perfil:
+    archivo: /root/.cache/proyecto-meta/imagenes/el-m-perfil.png
+    ancho: 760
+    titulo: MANGA · © LYNN OKAMOTO
+  m_canto:
+    archivo: /root/.cache/proyecto-meta/imagenes/el-m-canto.png
+    ancho: 820
+    titulo: MANGA · © LYNN OKAMOTO
+  m_menique:
+    archivo: /root/.cache/proyecto-meta/imagenes/el-m-menique.png
+    ancho: 700
+    titulo: LA PROMESA
+  m_nyu:
+    archivo: /root/.cache/proyecto-meta/imagenes/el-m-nyu.png
+    ancho: 600
+    titulo: MANGA · © LYNN OKAMOTO
+  cartas:
+    archivo: assets/fondos/v-cartas.jpg
+  laboratorio:
+    archivo: assets/fondos/e-laboratorio.jpg
   ti_neutral:
     archivo: personajes/tsuki/irl/originales/01_neutral.png
     recorte:
@@ -120,52 +149,103 @@ cues:
   dur_gancho: 3.2
 - en: El anime acabó en
   img: reloj
-  tarjeta: SPOILERS DEL MANGA
+  tarjeta: SPOILERS DE LOS DOS
   fuente: 'Anime: 2004 · Manga: 2005'
   dur: 6
-- en: Kouta le dice que
-  portada: f_abrazo
-  lado_portada: izq
-  dur_portada: 5.5
+- en: En el anime, Kouta
   img: escalera
+  tarjeta: 'FINAL 1: EL ANIME'
+  dur: 2.8
+- en: pero que la quiere
+  portada: f_abrazo
+  lado_portada: der
+  dur_portada: 4.5
 - en: alguien llega a la puerta
   img: puerta
-- en: El manga sí te
+- en: El manga no te
   portada: p_manga12
   lado_portada: der
-  dur_portada: 6.5
+  dur_portada: 5
   img: ventana
-- en: Y es Kouta quien
+  tarjeta: 'FINAL 2: EL MANGA'
+  dur: 6
+- en: con una condición
+  portada: m_promesa
+  lado_portada: der
+  dur_portada: 5
+  img: playa
+- en: y no los dejan
+  portada: m_soldados
+  lado_portada: der
+  dur_portada: 3.2
+- en: lo recibe él
   portada: k_kouta
   lado_portada: der
-  dur_portada: 5.5
-  img: playa
-- en: Diez años después
-  portada: p_manga1
+  dur_portada: 4
+  img: laboratorio
+- en: también puede curarlo
+  portada: m_perfil
   lado_portada: der
-  dur_portada: 3
-  img: orfanato
-- en: a su hija le pusieron
+  dur_portada: 5
+  img: espejo
+- en: Y lo cura cantando
+  portada: m_canto
+  lado_portada: der
+  dur_portada: 7
+  img: opera
+- en: Perdón, se me metió
+  img: partitura
   cosplay: c_nyu
   lado_cosplay: der
   inclina: 4
-  dur_cosplay: 3
+  dur_cosplay: 4
   alto_cosplay: 440
-- en: Y un día aparecen
+- en: Adentro solo queda
+  img: orfanato
+- en: Lucy le había pedido
+  portada: m_menique
+  lado_portada: der
+  dur_portada: 7
+  img: ventana
+- en: Diez años después
   img: escalera
+  tarjeta: 10 AÑOS DESPUÉS
+  dur: 5
+- en: Y encuentran una botella
+  img: cartas
+  tarjeta: LA CARTA DE LUCY
+  dur: 5
+- en: Decía que lo quería
+  portada: m_nyu
+  lado_portada: der
+  dur_portada: 5
+- en: Y entonces aparecen
+  img: playa
   cosplay: c_lucy2
   lado_cosplay: izq
   inclina: -4
   dur_cosplay: 5
   alto_cosplay: 420
+- en: igualitas a ella
+  cosplay: c_nyu
+  lado_cosplay: der
+  inclina: 4
+  dur_cosplay: 3.6
+  alto_cosplay: 420
 - en: Qué buen gusto
   cosplay: c_selfie
   lado_cosplay: der
   inclina: 4
-  dur_cosplay: 3
+  dur_cosplay: 2.5
   alto_cosplay: 420
 - en: El anime te deja
   img: puerta
+- en: Con cuál final
+  img: escalera
+  gancho: '¿ANIME
+
+    O MANGA?'
+  dur_gancho: 3
 - en: Si quieres todo el contexto
   img: caja
   cta: 'VIDEO COMPLETO
@@ -176,3 +256,9 @@ cues:
   - youtube
   - tiktok
   - facebook
+musica_tramos:
+- - 0
+  - 0
+- - 52.8
+  - 66.1
+outro_lufs: -27.5
