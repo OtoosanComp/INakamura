@@ -1,5 +1,5 @@
 # Reel 32 · Elfen Lied tiene dos finales
-Va DESPUÉS del largo 06 y del r31. Yami y Tsuki. EN REVISIÓN: sin voz ni video todavía.
+Va DESPUÉS del largo 06 y del r31. Yami y Tsuki.
 SPOILERS del manga: rótulo en pantalla. Cierre: voz `cta-canal.mp3` + VIDEO COMPLETO + logos + outro.
 
 ## 1. Reel

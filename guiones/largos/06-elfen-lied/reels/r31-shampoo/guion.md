@@ -1,5 +1,5 @@
 # Reel 31 · El ending de Elfen Lied suena a comercial de shampoo
-Va DESPUÉS del largo 06. SOLO habla Tsuki. EN REVISIÓN: sin voz ni video todavía.
+Va DESPUÉS del largo 06. SOLO habla Tsuki.
 Sin las canciones reales (derechos): Tsuki las describe. Cierre: voz `cta-canal.mp3` + VIDEO COMPLETO + logos + outro.
 
 ## 1. Reel

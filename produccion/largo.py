@@ -314,7 +314,7 @@ _fd = {}
 
 def render_bloque(b, activa, tam):
     color = PALETA_SUBS[b.get("n", 0) % len(PALETA_SUBS)] if COLORES else NEON
-    k = (id(b), activa, tam)
+    k = ("sub", b["ini"], " ".join(p["palabra"] for p in b["pal"]), activa, tam)
     if k in _cache:
         return _cache[k]
     # Reels (vertical): tipografía de la marca también en los subtítulos (pedido del usuario, 7-dic)

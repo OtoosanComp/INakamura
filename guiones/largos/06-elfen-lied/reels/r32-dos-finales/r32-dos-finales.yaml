@@ -1,0 +1,178 @@
+id: r32-dos-finales
+guion: guion-voz.md
+voz:
+- assets/voces/r32-dos-finales-final.mp3
+formato: vertical
+titulo: Los dos finales de Elfen Lied
+subs_dinamicos: true
+colores: true
+musica: assets/musica/tsuki-nami-x-nami.mp3
+musica_lufs: -31
+ducking: 1.6
+portada_t: 0.6
+turnos: turnos.json
+turnos_irl_yami:
+- i_neutral
+- i_pensativa
+- i_sorpresa
+- i_burlona
+turnos_irl_tsuki:
+- ti_neutral
+- ti_sonrisa
+- ti_pensativa
+- ti_sorpresa
+- ti_musica
+imagenes:
+  caja:
+    archivo: assets/fondos/e-caja-musica.jpg
+  orfanato:
+    archivo: assets/fondos/e-orfanato.jpg
+    recorte:
+    - 112
+    - 0
+    - 1600
+    - 837
+  playa:
+    archivo: assets/fondos/e-playa.jpg
+  reloj:
+    archivo: assets/fondos/e-reloj.jpg
+  escalera:
+    archivo: assets/fondos/e-escalera.jpg
+  puerta:
+    archivo: assets/fondos/e-puerta.jpg
+  ventana:
+    archivo: assets/fondos/a-ventana-lluvia.jpg
+  c_lucy2:
+    archivo: personajes/gemelas/cosplay/tsuki-lucy-morada.jpg
+  c_nyu:
+    archivo: personajes/gemelas/cosplay/tsuki-nyu-carita.jpg
+  c_selfie:
+    archivo: personajes/gemelas/cosplay/gemelas-selfie.png
+  i_neutral:
+    archivo: personajes/yami/irl/stickers/irl-neutral.jpg
+  i_pensativa:
+    archivo: personajes/yami/irl/stickers/irl-pensativa.jpg
+  i_burlona:
+    archivo: personajes/yami/irl/stickers/irl-burlona.jpg
+  i_sorpresa:
+    archivo: personajes/yami/irl/stickers/irl-sorpresa.jpg
+  p_manga1:
+    url: https://uploads.mangadex.org/covers/5f7c27d0-7012-460e-83a0-020297244490/399438cf-9838-47ce-aed7-92518dbbaf0e.jpg.512.jpg
+    nombre: el-manga-1.jpg
+    titulo: TOMO 1 · L. OKAMOTO
+    ancho: 348
+  p_manga12:
+    url: https://uploads.mangadex.org/covers/5f7c27d0-7012-460e-83a0-020297244490/480181ab-538e-4039-973d-3fdb0e7083eb.jpg.512.jpg
+    nombre: el-manga-12.jpg
+    titulo: TOMO 12 · FINAL
+    ancho: 348
+  f_abrazo:
+    url: https://static.tvmaze.com/uploads/images/original_untouched/77/194610.jpg
+    nombre: el-ep13.jpg
+    titulo: ELFEN LIED · EP. 13
+    ancho: 572
+  k_kouta:
+    url: https://s4.anilist.co/file/anilistcdn/character/large/b737-QIsH9Bs4RWpz.png
+    nombre: el-kouta.png
+    titulo: KOUTA
+    ancho: 310
+  ti_neutral:
+    archivo: personajes/tsuki/irl/originales/01_neutral.png
+    recorte:
+    - 180
+    - 60
+    - 1010
+    - 1100
+  ti_sonrisa:
+    archivo: personajes/tsuki/irl/originales/02_media_sonrisa.png
+    recorte:
+    - 132
+    - 20
+    - 962
+    - 1060
+  ti_sorpresa:
+    archivo: personajes/tsuki/irl/originales/03_sorpresa.png
+    recorte:
+    - 180
+    - 60
+    - 1010
+    - 1100
+  ti_pensativa:
+    archivo: personajes/tsuki/irl/originales/04_pensativa.png
+    recorte:
+    - 215
+    - 20
+    - 1045
+    - 1060
+  ti_musica:
+    archivo: personajes/tsuki/irl/originales/07_escuchando_musica.png
+    recorte:
+    - 0
+    - 20
+    - 768
+    - 980
+cues:
+- seccion: 0
+  img: escalera
+  gancho: 'ELFEN LIED TIENE
+
+    DOS FINALES'
+  dur_gancho: 3.2
+- en: El anime acabó en
+  img: reloj
+  tarjeta: SPOILERS DEL MANGA
+  fuente: 'Anime: 2004 · Manga: 2005'
+  dur: 6
+- en: Kouta le dice que
+  portada: f_abrazo
+  lado_portada: izq
+  dur_portada: 5.5
+  img: escalera
+- en: alguien llega a la puerta
+  img: puerta
+- en: El manga sí te
+  portada: p_manga12
+  lado_portada: der
+  dur_portada: 6.5
+  img: ventana
+- en: Y es Kouta quien
+  portada: k_kouta
+  lado_portada: der
+  dur_portada: 5.5
+  img: playa
+- en: Diez años después
+  portada: p_manga1
+  lado_portada: der
+  dur_portada: 3
+  img: orfanato
+- en: a su hija le pusieron
+  cosplay: c_nyu
+  lado_cosplay: der
+  inclina: 4
+  dur_cosplay: 3
+  alto_cosplay: 440
+- en: Y un día aparecen
+  img: escalera
+  cosplay: c_lucy2
+  lado_cosplay: izq
+  inclina: -4
+  dur_cosplay: 5
+  alto_cosplay: 420
+- en: Qué buen gusto
+  cosplay: c_selfie
+  lado_cosplay: der
+  inclina: 4
+  dur_cosplay: 3
+  alto_cosplay: 420
+- en: El anime te deja
+  img: puerta
+- en: Si quieres todo el contexto
+  img: caja
+  cta: 'VIDEO COMPLETO
+
+    EN OTOOSANTALES'
+  canal: OTOOSANTALES
+  logos:
+  - youtube
+  - tiktok
+  - facebook

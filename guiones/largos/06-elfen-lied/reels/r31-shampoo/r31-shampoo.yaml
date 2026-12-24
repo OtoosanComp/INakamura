@@ -1,0 +1,160 @@
+id: r31-shampoo
+guion: guion-voz.md
+voz:
+- assets/voces/r31-shampoo-final.mp3
+formato: vertical
+titulo: El ending de Elfen Lied
+subs_dinamicos: true
+colores: true
+musica: assets/musica/tsuki-nami-x-nami.mp3
+musica_lufs: -31
+ducking: 1.6
+portada_t: 0.6
+turnos: turnos.json
+turnos_irl_yami:
+- i_neutral
+- i_pensativa
+- i_sorpresa
+- i_burlona
+turnos_irl_tsuki:
+- ti_neutral
+- ti_sonrisa
+- ti_pensativa
+- ti_sorpresa
+- ti_musica
+imagenes:
+  caja:
+    archivo: assets/fondos/e-caja-musica.jpg
+  orfanato:
+    archivo: assets/fondos/e-orfanato.jpg
+    recorte:
+    - 112
+    - 0
+    - 1600
+    - 837
+  playa:
+    archivo: assets/fondos/e-playa.jpg
+  escalera:
+    archivo: assets/fondos/e-escalera.jpg
+  opera:
+    archivo: assets/fondos/m-opera.jpg
+  partitura:
+    archivo: assets/fondos/m-partitura.jpg
+  espejo:
+    archivo: assets/fondos/v-espejo.jpg
+  ventana:
+    archivo: assets/fondos/a-ventana-lluvia.jpg
+  c_lucy2:
+    archivo: personajes/gemelas/cosplay/tsuki-lucy-morada.jpg
+  c_nyu:
+    archivo: personajes/gemelas/cosplay/tsuki-nyu-carita.jpg
+  i_neutral:
+    archivo: personajes/yami/irl/stickers/irl-neutral.jpg
+  i_pensativa:
+    archivo: personajes/yami/irl/stickers/irl-pensativa.jpg
+  i_burlona:
+    archivo: personajes/yami/irl/stickers/irl-burlona.jpg
+  i_sorpresa:
+    archivo: personajes/yami/irl/stickers/irl-sorpresa.jpg
+  p_casco:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx226-MibyRKhIrnTe.png
+    nombre: elfen-lied.png
+    recorte:
+    - 0
+    - 0
+    - 460
+    - 245
+    titulo: ELFEN LIED (2004)
+    ancho: 494
+  ti_neutral:
+    archivo: personajes/tsuki/irl/originales/01_neutral.png
+    recorte:
+    - 180
+    - 60
+    - 1010
+    - 1100
+  ti_sonrisa:
+    archivo: personajes/tsuki/irl/originales/02_media_sonrisa.png
+    recorte:
+    - 132
+    - 20
+    - 962
+    - 1060
+  ti_sorpresa:
+    archivo: personajes/tsuki/irl/originales/03_sorpresa.png
+    recorte:
+    - 180
+    - 60
+    - 1010
+    - 1100
+  ti_pensativa:
+    archivo: personajes/tsuki/irl/originales/04_pensativa.png
+    recorte:
+    - 215
+    - 20
+    - 1045
+    - 1060
+  ti_musica:
+    archivo: personajes/tsuki/irl/originales/07_escuchando_musica.png
+    recorte:
+    - 0
+    - 20
+    - 768
+    - 980
+cues:
+- seccion: 0
+  img: opera
+  gancho: 'MISA DE FUNERAL…
+
+    ¿Y SHAMPOO?'
+  dur_gancho: 3.2
+- en: de nuestro papá
+  portada: p_casco
+  lado_portada: der
+  dur_portada: 5.5
+  img: opera
+- en: y cierra como comercial
+  img: ventana
+- en: El opening está en latín
+  img: partitura
+  tarjeta: «LILIUM»
+  fuente: Opening · canta Kumiko Noma
+  dur: 6
+- en: Luego ves el capítulo
+  img: orfanato
+- en: Pop feliz
+  img: playa
+  tarjeta: «BE YOUR GIRL»
+  fuente: Ending · Chieko Kawabe
+  dur: 6
+- en: se llama contraste emocional
+  img: espejo
+  tarjeta: CONTRASTE EMOCIONAL
+  fuente: Schellenberg y cols., 2012
+  dur: 7
+- en: el opening es Lucy
+  img: escalera
+  cosplay: c_lucy2
+  lado_cosplay: der
+  inclina: 4
+  dur_cosplay: 4
+  alto_cosplay: 480
+- en: El ending es
+  img: playa
+  cosplay: c_nyu
+  lado_cosplay: der
+  inclina: -4
+  dur_cosplay: 5
+  alto_cosplay: 480
+- en: Dime la verdad
+  img: caja
+- en: Si quieres todo el contexto
+  img: caja
+  cta: 'VIDEO COMPLETO
+
+    EN OTOOSANTALES'
+  canal: OTOOSANTALES
+  logos:
+  - youtube
+  - tiktok
+  - facebook
