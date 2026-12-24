@@ -1,0 +1,35 @@
+# Fondos del largo 06 (Elfen Lied). 16:9, al óleo. Solo escenarios y objetos: ningún personaje de la serie.
+formato: horizontal
+escalar: false
+oleo: true
+estilo: >-
+  oil painting, classical painting, dramatic chiaroscuro lighting, rich deep colors, melancholic atmosphere,
+  highly detailed, masterpiece, best quality
+negativo: >-
+  blood, gore, corpse, weapon, nsfw, nude, cleavage, text, letters, words, watermark, signature, logo, lowres,
+  deformed, 1girl, 1boy, man, woman, person, human, face, hands, people, figure, character, silhouette, statue, crowd
+fondos:
+  - id: e-caja-musica
+    prompt: close-up of an open antique wooden music box on a table, brass cylinder, warm candle light, dust in the air, object only
+    semilla: 611
+  - id: e-orfanato
+    prompt: an empty old dormitory corridor with small wooden beds in a row, tall windows, cold afternoon light, long shadows, abandoned
+    semilla: 612
+  - id: e-playa
+    prompt: an empty beach at dawn, gentle waves, pink and gray clouds, footprints in the sand, calm sea, wide shot
+    semilla: 613
+  - id: e-laboratorio
+    prompt: a cold empty laboratory corridor, steel doors, blue fluorescent lights, wet concrete floor, ominous, wide shot
+    semilla: 614
+  - id: e-reloj
+    prompt: a tall antique grandfather clock in a dark japanese wooden house hallway, soft moonlight, pendulum, object only
+    semilla: 615
+  - id: e-escalera
+    prompt: long stone stairs going up to a japanese shrine, stone lanterns, cherry blossom petals falling, sunset, empty, wide shot
+    semilla: 616
+  - id: e-puerta
+    prompt: a traditional japanese sliding front door glowing with warm light seen from a dark entrance hall, evening, empty
+    semilla: 617
+  - id: e-correa
+    prompt: an empty dog bowl and a small red collar on the grass under a big tree, rain clouds, soft gray light, object only
+    semilla: 618

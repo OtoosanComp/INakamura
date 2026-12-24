@@ -104,11 +104,14 @@
   Caras 2D de Yami: seria, pensativa, sorprendida, susurrando, leyendo, tierna (las demás son solo de Tsuki).
 - **Reels del largo 05: r25–r30** en `guiones/largos/05-ado/reels/` de la rama `proyecto-meta-videos-largos` (NO en la de
   largos). `generar.py` escribe los YAML. El r24 ya lo subió el usuario. Siguiente largo acordado: maquiavelismo vs 腹黒.
-- **Largo 06 (Elfen Lied, 24-dic): GUION EN REVISIÓN** (`guiones/largos/06-elfen-lied/guion.md`), sin voz ni video hasta que el
-  usuario lo apruebe. Va antes que el de maquiavelismo vs 腹黒. SOLO habla Yami y cita a Tsuki
-  ("le pregunté a mi hermana para confirmar"). "Nuestro papá" = el usuario (otoosan); es su anime favorito. Sus Reels r31
-  (ending "comercial de shampoo", SOLO Tsuki) y r32 (dos
-  finales: anime vs manga) están en la rama `proyecto-meta-videos-largos` y sí llevan voz nueva. Pedido: Yami como Nyu.
+- **Largo 06 (Elfen Lied, 24-dic): ARMADO** (`guiones/largos/06-elfen-lied/`, ~10:35 con outro). SOLO habla Yami y cita a
+  Tsuki ("le pregunté a mi hermana para confirmar"). "Nuestro papá" = el usuario (otoosan); es su anime favorito.
+  **Permiso nuevo del usuario: sí usar algunos fotogramas del anime y portadas del manga** en puntos clave: 1 por episodio,
+  chicos (`portada:` ancho 440, arriba a la derecha), ≤ 7 s, con «ELFEN LIED · EP. N» y © en pantalla; sin sangre ni
+  desnudos, nunca clips ni a pantalla completa. Van por `url:` a la caché, NO al repo (TVmaze, AniList; MangaDex se baja a mano).
+  Cosplays Tsuki-Lucy/Nyu recortados sin sangre. Reels r31 (ending "shampoo", SOLO Tsuki) y r32 (dos finales) en la rama
+  `proyecto-meta-videos-largos`. Siguiente: maquiavelismo vs 腹黒.
+  Revisar los fondos generados: una silueta bajo una cadena de columpio parecía un ahorcado; se cambió.
 - Reels de **60 s o menos**, gancho en el segundo 1, idealmente uno al día **sin horario fijo** (no mencionar horarios en los videos).
   **Calendario interno**: Reels lun/mié/vie a la 1 pm y 8 pm; largo **domingo 7 pm (CDMX) en YouTube**, 8–10 min.
   Los Reels son la base del largo. Largo: entregar guion `.txt` (voz en off la hace el usuario en CapCut), Yami realista, poco lipsync.
