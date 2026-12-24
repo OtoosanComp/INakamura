@@ -105,7 +105,9 @@
 - **Reels del largo 05: r25–r30** en `guiones/largos/05-ado/reels/` de la rama `proyecto-meta-videos-largos` (NO en la de
   largos). `generar.py` escribe los YAML. El r24 ya lo subió el usuario. Siguiente largo acordado: maquiavelismo vs 腹黒.
 - **Largo 06 (Elfen Lied, 24-dic): GUION EN REVISIÓN** (`guiones/largos/06-elfen-lied/guion.md`), sin voz ni video hasta que el
-  usuario lo apruebe. Va antes que el de maquiavelismo vs 腹黒. Sus Reels r31 (ending "comercial de shampoo", Tsuki) y r32 (dos
+  usuario lo apruebe. Va antes que el de maquiavelismo vs 腹黒. SOLO habla Yami y cita a Tsuki
+  ("le pregunté a mi hermana para confirmar"). "Nuestro papá" = el usuario (otoosan); es su anime favorito. Sus Reels r31
+  (ending "comercial de shampoo", SOLO Tsuki) y r32 (dos
   finales: anime vs manga) están en la rama `proyecto-meta-videos-largos` y sí llevan voz nueva. Pedido: Yami como Nyu.
 - Reels de **60 s o menos**, gancho en el segundo 1, idealmente uno al día **sin horario fijo** (no mencionar horarios en los videos).
   **Calendario interno**: Reels lun/mié/vie a la 1 pm y 8 pm; largo **domingo 7 pm (CDMX) en YouTube**, 8–10 min.
