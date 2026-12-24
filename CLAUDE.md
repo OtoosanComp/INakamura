@@ -111,6 +111,11 @@
   desnudos, nunca clips ni a pantalla completa. Van por `url:` a la caché, NO al repo (TVmaze, AniList; MangaDex se baja a mano).
   Cosplays Tsuki-Lucy/Nyu recortados sin sangre. Reels r31 (ending "shampoo", SOLO Tsuki) y r32 (dos finales) en la rama
   `proyecto-meta-videos-largos`. Siguiente: maquiavelismo vs 腹黒.
+  **Música del largo 06:** «Whispers in Ash» (`assets/musica/whispers-in-ash.mp3`, canción del usuario hecha en Google Flow con
+  plan de pago; letra japonesa + «Lacrimosa»). `musica_tramos: [[t_video, t_cancion], ...]` en el YAML: abre el piano solo, luego
+  la canción en bucle, y en el capítulo de «Lilium» vuelve el piano. NO usar la melodía real de «Lilium» (Content ID).
+  **Pendiente r32:** el usuario confirmó el final del manga; quiere rehacer el Reel MÁS LARGO (explicar mejor ambos finales),
+  pero hay que ESPERAR los archivos que va a mandar.
   Revisar los fondos generados: una silueta bajo una cadena de columpio parecía un ahorcado; se cambió.
 - Reels de **60 s o menos**, gancho en el segundo 1, idealmente uno al día **sin horario fijo** (no mencionar horarios en los videos).
   **Calendario interno**: Reels lun/mié/vie a la 1 pm y 8 pm; largo **domingo 7 pm (CDMX) en YouTube**, 8–10 min.

@@ -4,7 +4,9 @@
 id: largo06-elfen-lied
 guion: guion-voz.md
 voz: [assets/voces/largo06-dialogo.mp3]
-musica: assets/musica/tsuki-nami-x-nami.mp3
+musica: assets/musica/whispers-in-ash.mp3   # canción del usuario (Google Flow, 24-dic)
+# [segundo del video, segundo de la canción]: abre el piano solo → canción en bucle; en «Lilium» vuelve el piano solo (x2)
+musica_tramos: [[0, 0], [444.7, 0], [455.2, 66.1]]
 musica_lufs: -31
 ducking: 1.6
 subs_dinamicos: true

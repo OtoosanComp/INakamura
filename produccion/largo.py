@@ -1035,6 +1035,29 @@ def musica_en_bucle(origen, total, destino, cruce=2.5):
     sf.write(str(destino), out * fade, sr)
 
 
+def musica_por_tramos(origen, total, destino, tramos, cruce=1.5):
+    """`musica_tramos: [[t_video, t_cancion], ...]`: en cada t_video la canción salta a t_cancion (con cruce) y sigue en bucle."""
+    import soundfile as sf
+    a, sr = sf.read(str(origen), dtype="float32", always_2d=True)
+    n, c = int(total * sr), int(cruce * sr)
+    out = np.zeros((n, a.shape[1]), np.float32)
+    lc = int(2.5 * sr)   # bucle: el final se cruza con el principio
+    r = np.linspace(0, 1, lc)[:, None]
+    ciclo = np.concatenate([a[-lc:] * (1 - r) + a[:lc] * r, a[lc:-lc]])
+    for k, (tv, tc) in enumerate(tramos):
+        i0 = int(tv * sr)
+        i1 = min(int(tramos[k + 1][0] * sr) + c, n) if k + 1 < len(tramos) else n
+        ini = int(tc * sr)
+        larga = np.concatenate([a[ini:-lc]] + [ciclo] * (1 + (i1 - i0) // len(ciclo)))[:i1 - i0].copy()
+        if k:
+            larga[:c] *= np.linspace(0, 1, c)[:, None]
+        if k + 1 < len(tramos):
+            larga[-c:] *= np.linspace(1, 0, c)[:, None]
+        out[i0:i1] += larga
+    fade = np.minimum(1, np.minimum(np.arange(n) / (0.3 * sr), (n - np.arange(n)) / (3.0 * sr)))[:, None]
+    sf.write(str(destino), out * fade, sr)
+
+
 def ruta_outro(conf):
     """Outro de marca (logo OtooTales con el gato, 10 s, sin audio). `outro: false` en el YAML lo quita."""
     if conf.get("outro", True) is False:
@@ -1051,7 +1074,9 @@ def mezclar_audio(conf, d, cues, total):
     mus = d / "musica.wav"
     outro = ruta_outro(conf)
     extra = duracion(outro) if outro else 0.0
-    if conf.get("musica"):
+    if conf.get("musica_tramos"):
+        musica_por_tramos(RAIZ / conf["musica"], total + extra, mus, conf["musica_tramos"])
+    elif conf.get("musica"):
         musica_en_bucle(RAIZ / conf["musica"], total + extra, mus)
     else:
         audio.musica(total + extra, mus)
