@@ -63,7 +63,7 @@ button:disabled { cursor: not-allowed; }
   font-weight: 600;
   padding: 3px 10px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--warn) 18%, transparent);
+  background: rgba(217, 119, 6, 0.18);
   color: var(--fg);
 }
 .content {
@@ -198,6 +198,7 @@ button:disabled { cursor: not-allowed; }
 .toggle-row > span { display: flex; flex-direction: column; gap: 2px; }
 .toggle-label { font-weight: 600; }
 .switch {
+  -webkit-appearance: none;
   appearance: none;
   flex-shrink: 0;
   width: 52px;
@@ -244,8 +245,8 @@ details.more summary { font-weight: 600; color: var(--accent); padding: 8px 0 12
 }
 .chip-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 .chip { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-.status-pendiente { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
-.status-pagado { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+.status-pendiente { background: rgba(217, 119, 6, 0.18); color: var(--warn); }
+.status-pagado { background: rgba(22, 163, 74, 0.16); color: var(--ok); }
 .status-cancelado { background: var(--soft); color: var(--muted); text-decoration: line-through; }
 .mini { font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: var(--soft); color: var(--muted); margin-left: 6px; }
 .mini.danger { background: var(--danger); color: #fff; }
@@ -333,7 +334,7 @@ details.more summary { font-weight: 600; color: var(--accent); padding: 8px 0 12
 .empty-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
 
 /* ---------- hoja inferior ---------- */
-.sheet-backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, 0.45); display: flex; align-items: flex-end; justify-content: center; animation: fade 0.15s; }
+.sheet-backdrop { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 20; background: rgba(0, 0, 0, 0.45); display: flex; align-items: flex-end; justify-content: center; animation: fade 0.15s; }
 .sheet {
   width: 100%;
   max-width: 640px;
@@ -354,7 +355,10 @@ details.more summary { font-weight: 600; color: var(--accent); padding: 8px 0 12
 /* ---------- pantalla QR ---------- */
 .qr-view {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 30;
   background: var(--bg);
   overflow-y: auto;
@@ -371,7 +375,7 @@ details.more summary { font-weight: 600; color: var(--accent); padding: 8px 0 12
 .qr-hint { text-align: center; color: var(--muted); margin: 0; max-width: 420px; }
 .qr-actions { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 8px; }
 .banner { width: 100%; max-width: 460px; padding: 10px 12px; border-radius: 12px; font-size: 0.86rem; font-weight: 600; display: flex; gap: 8px; align-items: flex-start; }
-.banner.warn { background: color-mix(in srgb, var(--warn) 18%, transparent); }
+.banner.warn { background: rgba(217, 119, 6, 0.18); }
 .banner.danger { background: var(--danger); color: #fff; justify-content: center; }
 
 /* ---------- ventas ---------- */
@@ -475,3 +479,9 @@ strong.warn { color: var(--warn); }
 :root[data-mode='adult'] .toast { background: #f4f1f8; color: #17141c; }
 .toast.error { background: var(--danger); color: #fff; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------- rendimiento en teléfonos básicos ---------- */
+.loading { padding: 40px; text-align: center; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

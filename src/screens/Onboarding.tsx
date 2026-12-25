@@ -2,8 +2,7 @@ import { useState } from 'react';
 import { useApp } from '../state';
 import { Field } from '../components/ui';
 import { bankFromClabe, onlyDigits, validateClabe, validatePhone10 } from '../lib/bankdata';
-import { saveAccount, saveProduct, uid } from '../lib/db';
-import { demoAccount, demoProducts } from '../lib/demo';
+import { saveAccount, uid } from '../lib/db';
 import type { Mode } from '../lib/types';
 
 export function Onboarding() {
@@ -50,18 +49,6 @@ export function Onboarding() {
     await reload();
   };
 
-  const demo = async () => {
-    const acc = demoAccount();
-    await saveAccount(acc);
-    for (const p of demoProducts()) await saveProduct(p);
-    await updateSettings((s) => {
-      s.profiles.anime = { ...s.profiles.anime, displayName: 'Demo Cosplay', accountId: acc.id, links: ['ig:otoo.demo'] };
-      s.profiles.adult = { ...s.profiles.adult, displayName: 'Demo After Dark', accountId: acc.id, links: ['tg:otoo_demo'] };
-      return { ...s, onboarded: true, enabledModes: ['anime', 'adult'], currentMode: 'anime', folioPrefix: 'D' };
-    });
-    await reload();
-  };
-
   return (
     <div className="onboarding">
       <div className="ob-hero">
@@ -103,9 +90,6 @@ export function Onboarding() {
 
       <button className="btn primary big" onClick={start}>
         Empezar a vender
-      </button>
-      <button className="btn ghost" onClick={demo}>
-        Solo quiero probar (datos de demostración)
       </button>
       <p className="field-hint center">Tus datos se guardan solo en este teléfono. Puedes cambiar todo después en Ajustes.</p>
     </div>

@@ -3,7 +3,7 @@
 ## Lo que la app NUNCA hace
 - No pide, guarda ni muestra contraseñas, NIP, tokens ni códigos bancarios.
 - No se conecta a ningún banco ni procesa pagos.
-- No tiene credenciales ni datos bancarios reales en el código fuente. La cuenta demo usa la CLABE de ejemplo publicada por Banxico (`002010077777777771`, que no es una cuenta real) y el beneficiario "DEMO NO TRANSFERIR".
+- No tiene credenciales ni datos bancarios reales en el código fuente. Las pruebas automáticas usan la CLABE de ejemplo publicada por Banxico (`002010077777777771`, que no es una cuenta real).
 
 ## Datos bancarios
 - Solo se guardan en el teléfono de la vendedora (IndexedDB).

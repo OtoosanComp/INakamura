@@ -7,6 +7,7 @@ import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import type { BankAccount, CartLine, Mode, PayMethod, Product, Sale, SaleStatus, Settings } from './types';
 import { defaultSettings, defaultProfile } from './defaults';
 import { applyStatus, buildSale, SaleError } from './sale';
+import { blobToDataUrl } from './compat';
 
 interface OtooDB extends DBSchema {
   settings: { key: string; value: Settings };
@@ -38,10 +39,12 @@ export function _resetDbConnection() {
 }
 
 export function uid(): string {
-  const c: Crypto = globalThis.crypto;
-  if (typeof c.randomUUID === 'function') return c.randomUUID();
-  // randomUUID solo existe en HTTPS; en http local usamos getRandomValues
-  const b = c.getRandomValues(new Uint8Array(16));
+  const c: Crypto | undefined = typeof crypto !== 'undefined' ? crypto : undefined;
+  if (c && typeof c.randomUUID === 'function') return c.randomUUID();
+  // randomUUID no existe en http local ni en teléfonos viejos
+  const b = new Uint8Array(16);
+  if (c && typeof c.getRandomValues === 'function') c.getRandomValues(b);
+  else for (let i = 0; i < 16; i++) b[i] = Math.floor(Math.random() * 256);
   return Array.from(b, (x: number) => x.toString(16).padStart(2, '0')).join('');
 }
 
@@ -209,12 +212,6 @@ interface BackupFile {
   sales: Sale[];
 }
 
-async function blobToDataUrl(b: Blob): Promise<string> {
-  const buf = new Uint8Array(await b.arrayBuffer());
-  let bin = '';
-  for (const x of buf) bin += String.fromCharCode(x);
-  return `data:${b.type || 'image/jpeg'};base64,${btoa(bin)}`;
-}
 
 function dataUrlToBlob(url: string): Blob | undefined {
   const m = /^data:([^;]+);base64,(.*)$/.exec(url);

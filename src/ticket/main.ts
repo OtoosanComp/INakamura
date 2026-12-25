@@ -24,6 +24,12 @@ function h(tag: string, attrs: Record<string, string> = {}, ...children: Child[]
 }
 
 const root = document.getElementById('root')!;
+
+/** Reemplaza el contenido (replaceChildren no existe en teléfonos viejos). */
+function setChildren(el: HTMLElement, nodes: Node[]) {
+  el.textContent = '';
+  for (const n of nodes) el.appendChild(n);
+}
 let toastTimer = 0;
 
 function toast(msg: string) {
@@ -73,6 +79,8 @@ function field(label: string, display: string, copyValue: string | null, opts: {
 function render(p: TicketPayload) {
   document.documentElement.dataset.mode = p.mode;
   document.documentElement.style.setProperty('--accent', p.accent);
+  const n = parseInt(p.accent.slice(1), 16);
+  document.documentElement.style.setProperty('--soft-accent', `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, 0.16)`);
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', p.mode === 'adult' ? '#121016' : p.accent);
   document.title = `Ticket ${p.folio} · ${p.seller}`;
 
@@ -108,8 +116,8 @@ function render(p: TicketPayload) {
   parts.push(ticket);
 
   // ---- Pago ----
-  if (p.paidCash) {
-    parts.push(h('section', { class: 'card paid' }, h('strong', {}, '✓ Pagado en efectivo'), h('p', {}, 'Guarda este ticket como comprobante de tu compra.')));
+  if (p.paidWith) {
+    parts.push(h('section', { class: 'card paid' }, h('strong', {}, p.paidWith === 'tarjeta' ? '✓ Pagado con tarjeta' : '✓ Pagado en efectivo'), h('p', {}, 'Guarda este ticket como comprobante de tu compra.')));
   } else if (p.account) {
     const a = p.account;
     const allText = [
@@ -155,7 +163,7 @@ function render(p: TicketPayload) {
 
   // ---- Acciones ----
   const actions = h('section', { class: 'actions' });
-  if (p.whatsapp && !p.paidCash) {
+  if (p.whatsapp && !p.paidWith) {
     const msg = `Hola ${p.seller}, ya pagué mi compra con folio ${p.folio} por ${total}. Te envío mi comprobante.`;
     actions.append(h('a', { class: 'btn whatsapp', href: whatsappUrl(p.whatsapp, msg), target: '_blank', rel: 'noopener noreferrer' }, 'Ya pagué · Enviar comprobante por WhatsApp'));
   }
@@ -189,11 +197,11 @@ function render(p: TicketPayload) {
     )
   );
 
-  root.replaceChildren(...(parts.filter(Boolean) as Node[]));
+  setChildren(root, parts.filter(Boolean) as Node[]);
 }
 
 function renderError(msg: string) {
-  root.replaceChildren(
+  setChildren(root, [
     h(
       'section',
       { class: 'card error' },
@@ -201,7 +209,7 @@ function renderError(msg: string) {
       h('p', {}, msg),
       h('p', { class: 'muted' }, 'Pide a la vendedora que te muestre el QR de nuevo y escanéalo con la cámara de tu celular.')
     )
-  );
+  ]);
 }
 
 function load() {

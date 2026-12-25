@@ -93,7 +93,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const updateSettings = useCallback(
     async (fn: (s: Settings) => Settings) => {
       const current = await store.getSettings();
-      const next = fn(structuredClone(current));
+      const next = fn(JSON.parse(JSON.stringify(current)) as Settings);
       await store.saveSettings(next);
       setSettings(next);
     },
@@ -104,6 +104,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     toastId.current++;
     setToast({ text, kind, id: toastId.current });
   }, []);
+
+  const cartAdd = useCallback((line: Omit<CartLine, 'qty'>) => setCart((c) => addToCart(c, line)), []);
+  const cartSetQty = useCallback((key: string, qty: number) => setCart((c) => setQty(c, key, qty)), []);
+  const cartRemove = useCallback((key: string) => setCart((c) => removeLine(c, key)), []);
+  const cartClear = useCallback(() => setCart([]), []);
 
   const mode: Mode = settings ? (settings.enabledModes.includes(settings.currentMode) ? settings.currentMode : settings.enabledModes[0] ?? 'anime') : 'anime';
 
@@ -131,10 +136,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
             updateSettings,
             setMode,
             cart,
-            cartAdd: (line) => setCart((c) => addToCart(c, line)),
-            cartSetQty: (key, qty) => setCart((c) => setQty(c, key, qty)),
-            cartRemove: (key) => setCart((c) => removeLine(c, key)),
-            cartClear: () => setCart([]),
+            cartAdd,
+            cartSetQty,
+            cartRemove,
+            cartClear,
             toast,
             toastMsg,
             qrSaleId,

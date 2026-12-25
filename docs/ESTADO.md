@@ -1,4 +1,4 @@
-# Estado del proyecto — v0.1
+# Estado del proyecto — v0.2
 
 Leyenda: ✅ terminado y probado · 🟡 terminado con limitación documentada · ⏳ pendiente
 
@@ -18,7 +18,7 @@ Leyenda: ✅ terminado y probado · 🟡 terminado con limitación documentada �
 | Historial persistente | ✅ | IndexedDB; sobrevive a cerrar la app y reiniciar el teléfono |
 | Actualizar estados de pago | ✅ | Pendiente → Pagado (transferencia/efectivo) → Cancelado, con fecha y hora |
 | Funciona en Android | 🟡 | Probado en navegador móvil emulado (412×915). **Falta probar en el Redmi Note real** |
-| Demo no se presenta como real | ✅ | Todo lo demo queda marcado; los tickets demo dicen "NO TRANSFERIR" |
+| Demo no se presenta como real | ✅ | Desde la v0.2 ya no hay modo demostración. Si un teléfono tiene datos demo de la v0.1, Ajustes ofrece borrarlos y sus tickets dicen "NO TRANSFERIR" |
 
 ## Extras pedidos en la conversación
 
@@ -38,6 +38,8 @@ Leyenda: ✅ terminado y probado · 🟡 terminado con limitación documentada �
 | La venta en curso no se pierde si Android cierra la app | ✅ |
 | Actualizaciones sin recarga sorpresa (aviso "Toca para actualizar") | ✅ |
 | APK para Android (Capacitor), descargable desde la página publicada | 🟡 compilado; falta probarlo en el Redmi real |
+| Pago con tarjeta registrado (cobrado en Clip / Mercado Pago con NFC) | ✅ v0.2 |
+| Compatible con teléfonos viejos (navegador / WebView de 2018 en adelante) y arranque más ligero | ✅ v0.2 |
 
 ## Limitaciones conocidas (honestas)
 
@@ -49,7 +51,15 @@ Leyenda: ✅ terminado y probado · 🟡 terminado con limitación documentada �
 
 ## Pendiente (siguientes versiones)
 
-### v0.2: cuentas en la nube (necesario para vender la app a cada cosplayer)
+Ver el plan detallado en [PLAN_V0.2.md](PLAN_V0.2.md).
+
+### En pausa: QR cobrable oficial de SPEI
+- ⏸ Generar en Otoo el QR oficial de Banxico (CLABE + monto + concepto + referencia). El formato (Apéndice AS del Manual del SPEI) no es público. En pausa por decisión del equipo; ver [PLAN_V0.2.md](PLAN_V0.2.md).
+
+### Próximo
+- ⏳ Código de activación para cobrar la función a cada cosplayer.
+
+### v0.3: cuentas en la nube
 - ⏳ Inicio de sesión: misma cuenta en 3-4 teléfonos (staff) con usuario y contraseña.
 - ⏳ Sincronizar catálogo, existencias y ventas entre teléfonos (sigue funcionando sin internet y sincroniza al volver la señal).
 - ⏳ Respaldo automático en la nube.

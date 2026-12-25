@@ -1,4 +1,4 @@
-# Otoo QR POS · v0.1
+# Otoo QR POS · v0.2
 
 Punto de venta para cosplayers y vendedores de convenciones. Armas la venta tocando tus productos, aparece un **QR único** y tu cliente lo escanea con su cámara: ve su **ticket** (qué compró, cuánto costó cada cosa y el total) y **copia tu CLABE y el importe con un toque** para pagar desde la app de su banco.
 
@@ -41,6 +41,13 @@ Cada modo tiene su propio nombre visible (puede ser un alias), color, mensaje, W
 
 ## Usarlo en tu teléfono (Android)
 
+**Requisitos:** funciona en teléfonos básicos y viejos.
+- **APK:** Android 7.0 o superior, con *Android System WebView* (o Chrome) versión 64 o superior (de 2018 en adelante).
+- **Versión web (Chrome):** Chrome 64 o superior.
+- **Comprador:** cualquier celular de 2018 en adelante (Android con Chrome 64+ o iPhone con iOS 12+).
+
+Si el teléfono es más viejo, la app no se queda en blanco: muestra instrucciones para actualizar *Android System WebView* y Chrome desde Play Store, junto con los datos del teléfono para mandar captura.
+
 Hay dos formas. Las dos hacen lo mismo; elige una (sus datos son independientes).
 
 ### Opción A: APK (app instalable)
@@ -57,7 +64,7 @@ Los QR del APK apuntan a la página pública (`VITE_PUBLIC_URL` en `.env`), así
 2. Menú ⋮ → **Instalar app** (o "Agregar a pantalla principal").
 3. Ábrela desde el ícono. A partir de ahí **funciona sin internet**.
 
-La primera vez te pide nombre, modos y CLABE. Para solo probar, toca **"Solo quiero probar (datos de demostración)"**: todo lo demo queda marcado y sus tickets dicen **NO TRANSFERIR**.
+La primera vez te pide nombre, modos y CLABE. Después agregas tus productos en **Productos** y listo.
 
 ---
 

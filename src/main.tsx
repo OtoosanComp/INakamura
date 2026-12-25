@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 import { App } from './App';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { requestPersistence } from './lib/db';
 import { isNative } from './lib/platform';
 import './styles.css';
@@ -24,6 +25,12 @@ requestPersistence();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
   </StrictMode>
 );
+// La app arrancó: cancelar el aviso de "navegador viejo"
+(window as unknown as { __otooReady: boolean }).__otooReady = true;
+const bootError = document.getElementById('boot-error');
+if (bootError) bootError.style.display = 'none';
