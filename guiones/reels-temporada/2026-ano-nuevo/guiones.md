@@ -1,49 +1,48 @@
-# Reels de fin de año 2026 (sin especiales de Navidad) · BORRADOR PARA APROBAR
-Canon: `biblia/biblia-maestra-gemelas.md` + `biblia/fiestas-mexico-japon.md`. Yami = enérgica, interrumpe; Tsuki = kuudere,
-seca. Recuerdos usados: solo lo que el documento de fiestas describe para la etapa en Japón (sección 5).
-Voces: Yami `6ERJcnJ8PkTcnAF6w4Rd`, Tsuki `COANbszvV52xy2i5YDYX`. ≤ 60 s + outro. Sin horarios.
+# Reels de fin de año 2026 · v2 (pedido del usuario: menos análisis, más cercanía; México vs Japón desde ellas)
+Canon: `biblia/biblia-maestra-gemelas.md` + `biblia/fiestas-mexico-japon.md` (§4 escenas cotidianas, §5 recuerdos de Japón).
+Yami = enérgica, interrumpe; Tsuki = kuudere, seca y cálida a su modo. Psicología: UNA línea suave por Reel.
+Voces: Yami `6ERJcnJ8PkTcnAF6w4Rd`, Tsuki `COANbszvV52xy2i5YDYX`. ≤ 60 s + outro. Sin horarios. BORRADOR PARA APROBAR.
 
-## r33 · Fukubukuro y gacha (publicar 30-dic a 2-ene)
-YAMI: ¡En Japón, el primero de enero la gente hace fila por bolsas sorpresa! Se llaman fukubukuro: pagas sin saber qué traen… y las abrazas como si fueran un premio.
-TSUKI: O sea, un gacha. Pero con frío y en fila.
-YAMI: ¡Exacto! Ven, no tengas miedo… yo te explico por qué no puedes dejar de abrirlas.
-YAMI: Se llama recompensa variable. Skinner lo vio en laboratorio: cuando el premio llega a veces y sin aviso, insistes más que cuando llega siempre.
-TSUKI: Por eso sigues tirando aunque te salga el mismo personaje diez veces.
-YAMI: ¡Y es tan enganchador que Japón prohibió en 2012 un tipo de gacha, el «kompu gacha»!
-TSUKI: La diferencia: la bolsa promete traer más de lo que pagas. El gacha… casi nunca.
-YAMI: ¿Fukubukuro o gacha? ¿Cuál te ha vaciado más la cartera? Te leo aquí abajo.
+## r33 · Silencio o casa llena (publicar 29–31 dic)
+YAMI: ¡Tsuki y yo hemos recibido el año en dos países… y no se parecen en nada!
+TSUKI: En Japón, en casa de los abuelos, el treinta y uno era calma. Limpiar toda la casa, cenar soba… y al día siguiente, al templo.
+YAMI: ¡Y en México, la casa llena! La abuela en la cocina, las tías, la música a todo volumen…
+TSUKI: …y tú queriendo probar todo antes de la cena.
+YAMI: ¡Era mi deber! Y lo más bonito: mamá trajo sus costumbres. Aunque no siempre encontraba los ingredientes, nos hacía sus fideos para «cruzar» al año nuevo.
+TSUKI: Y la abuela preguntando por qué había sopa japonesa después de tanta comida mexicana.
+YAMI: Ven, no tengas miedo… yo te explico por qué estas fechas pegan tanto: la comida de familia guarda recuerdos. Un olor y ya estás otra vez de niña en esa cocina.
+TSUKI: Japón me enseñó a cerrar el año en calma. México, a recibirlo acompañada.
+YAMI: ¿Y en tu casa cómo reciben el año? ¿Silencio o casa llena?
 
-## r34 · 108 campanadas vs 12 uvas (publicar 29 a 31-dic)
-YAMI: ¡En México nos comemos doce uvas en doce segundos… y en Japón tocan la campana ciento ocho veces!
-TSUKI: Y nadie se ha atragantado con una campana.
-YAMI: ¡Oye! Se llama joya no kane: cada campanada es por uno de los ciento ocho deseos mundanos del budismo, para empezar el año más ligera.
-TSUKI: En Japón, en casa de los abuelos, antes cenábamos toshikoshi soba: fideos largos para cruzar al año siguiente.
-YAMI: ¿Y las uvas, las maletas, los calzones rojos? ¿Sirven? Ven, no tengas miedo… yo te explico.
-YAMI: En un estudio de Harvard, la gente que hacía un pequeño ritual antes de algo estresante sentía menos ansiedad… y le salía mejor.
-YAMI: Los rituales no mueven la suerte: te calman a ti. Y eso ya es ganar.
-TSUKI: Así que sí, cómete tus uvas. Pero mastica.
-YAMI: ¿Qué ritual haces sí o sí en año nuevo? Cuéntanos.
+## r34 · Doce uvas o ciento ocho campanadas (publicar 30–31 dic)
+YAMI: ¡Doce uvas en doce segundos! ¿Alguien de verdad lo logra?
+TSUKI: En Japón, a medianoche, los templos tocan la campana ciento ocho veces. Una por cada deseo que quieres soltar.
+YAMI: ¡Ciento ocho! Aquí con doce uvas ya no podemos.
+TSUKI: Allá vas al templo con un frío que duele, en silencio, a pedir por el año.
+YAMI: ¡Y aquí salimos con la maleta a darle la vuelta a la cuadra… y con calzones amarillos!
+TSUKI: Distinto ruido. Mismo deseo.
+YAMI: ¡Exacto! Ven, no tengas miedo… yo te explico: los rituales no cambian la suerte, pero nos calman y nos hacen sentir que empezamos de nuevo, juntos.
+TSUKI: Por eso mamá, aunque estuviera lejos de Japón, cuidaba sus costumbres. Y la abuela, las suyas. Crecimos con las dos.
+YAMI: ¿Qué ritual no te saltas por nada? ¿Uvas, maleta o calzones?
 
-## r35 · «Este año sí cambio» (publicar 1 a 4-ene)
-YAMI: ¡Este año sí: gimnasio, dieta y dormir temprano!
-TSUKI: Eso dijiste el año pasado. Y el antepasado.
-YAMI: ¡Bueno, pero tiene explicación! Ven, no tengas miedo… yo te explico.
-YAMI: Se llama efecto de nuevo comienzo. En 2014, investigadores de Wharton vieron que las búsquedas de «dieta» y las idas al gimnasio suben después de fechas que se sienten como inicio: año nuevo, un lunes o tu cumpleaños.
-YAMI: Tu cerebro siente que el «tú del año pasado» se quedó atrás… y el nuevo todavía no tiene fallas.
-TSUKI: El problema es que el nuevo tú sigue siendo tú.
-YAMI: ¡Por eso en el anime nadie cambia por calendario! Deku no esperó al primero de enero: entrenó diez meses limpiando una playa.
-TSUKI: Usa el año nuevo de pretexto. Pero cambia algo chiquito, y diario.
-YAMI: ¿Qué personaje de anime es tu propósito para 2027? Te leo.
+## r35 · Sobre de dinero o rosca (publicar 2–6 ene)
+YAMI: ¡En Japón, en año nuevo, a los niños les dan sobres con dinero! Se llaman otoshidama.
+TSUKI: Los abuelos nos los daban allá. Un sobre chiquito… y te sentías millonaria.
+YAMI: ¡Y en México lo nuestro era el seis de enero! Rosca, chocolate caliente… y rezar para no sacar el muñequito.
+TSUKI: Porque el que lo saca invita los tamales del dos de febrero.
+YAMI: ¡Es una trampa! Y la casa no era grande ni había lujos, pero la rosca se partía para todos.
+TSUKI: En Japón, el regalo venía en un sobre. Aquí venía en una mesa llena de gente.
+YAMI: Ven, no tengas miedo… yo te explico por qué nos acordamos más de eso que de cualquier juguete: lo que se vive juntos se queda grabado más que lo que se compra.
+TSUKI: No me acuerdo de los regalos. Me acuerdo de quién estaba.
+YAMI: ¿Y a ti qué te tocaba: sobre, rosca o las dos? Cuéntanos.
 
-## Verificación
-- Fukubukuro: bolsas sorpresa de Año Nuevo en tiendas japonesas, se venden desde el 1–2 de enero (JNTO, japan-guide).
-- Recompensa variable / razón variable: Ferster y Skinner (1957), *Schedules of Reinforcement*: el refuerzo intermitente
-  produce respuestas más persistentes.
-- «Kompu gacha»: la Agencia de Consumo de Japón lo declaró ilegal en 2012 (Ley de Premios y Representaciones Injustificables).
-- Joya no kane: 108 campanadas en templos budistas la noche del 31 (ōmisoka), una por cada bonnō (deseos mundanos) (japan-guide, nippon.com).
-- Toshikoshi soba el 31: tradición de ōmisoka; recuerdo de las gemelas tomado de `fiestas-mexico-japon.md` §5.
-- Rituales y ansiedad: Brooks, A. W. et al. (2016). Don't stop believing: Rituals improve performance by decreasing anxiety.
-  OBHDP 137, 71–85 (Harvard Business School).
-- Efecto de nuevo comienzo: Dai, H., Milkman, K. L. y Riis, J. (2014). The fresh start effect. Management Science 60(10).
-  Búsquedas de «diet» en Google y asistencia a gimnasio suben tras «hitos temporales».
-- Deku: 10 meses de entrenamiento limpiando la playa Dagobah antes del examen de U.A. (My Hero Academia, ep. 2–3).
+## Verificación y canon
+- Ōsōji, toshikoshi soba (31), hatsumōde, otoshidama, joya no kane (108 campanadas, una por cada bonnō/deseo mundano):
+  japan-guide «New Year in Japan», nippon.com, JNTO (fuentes del documento de fiestas).
+- Uvas, maleta, calzones (rojo/amarillo), Rosca de Reyes y tamales del 2 de febrero: costumbres mexicanas (Sistema de
+  Información Cultural, UNAM Global).
+- Recuerdos de las gemelas: casa de los abuelos en Japón (§5), mamá que adapta la soba sin todos los ingredientes y la abuela
+  que pregunta por la sopa japonesa (§4), casa modesta con la abuela y las tías (§1). Nada de §7 (propuestas).
+- Psicología ligera: los olores/comida evocan recuerdos autobiográficos (efecto Proust; Herz, 2004); los rituales reducen la
+  ansiedad (Brooks et al., 2016); las experiencias compartidas se recuerdan y valoran más que los objetos (Van Boven y
+  Gilovich, 2003).
