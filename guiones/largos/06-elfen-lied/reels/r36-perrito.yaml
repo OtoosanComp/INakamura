@@ -1,0 +1,261 @@
+id: r36-perrito
+de: largo06-elfen-lied
+guion: x
+formato: vertical
+titulo: Lucy no nació monstruo
+subs_dinamicos: true
+colores: true
+musica: assets/musica/tsuki-nami-x-nami.mp3
+musica_lufs: -31
+ducking: 1.6
+portada_t: 0.6
+tramos:
+- - 7.8
+  - 14.4
+- - 96.6
+  - 144.4
+remate: neutro
+turnos_de: ../turnos.json
+turnos: auto
+relleno:
+  orden:
+  - irl
+  - yami
+  - irl
+  - yami
+  espera: 6
+  cada: 9
+  dur: 5
+  serias:
+  - 2
+  - 6
+  - 9
+  yami:
+  - seria
+  - pensativa
+  - seria
+  - sorprendida
+  - tierna
+  irl:
+  - i_neutral
+  - i_risa
+  - i_pensativa
+  - i_burlona
+  - i_sorpresa
+  - s_guino
+  - s_risa
+  - s_leyendo
+imagenes:
+  caja:
+    archivo: assets/fondos/e-caja-musica.jpg
+  orfanato:
+    archivo: assets/fondos/e-orfanato.jpg
+    recorte:
+    - 112
+    - 0
+    - 1600
+    - 837
+  playa:
+    archivo: assets/fondos/e-playa.jpg
+  lab:
+    archivo: assets/fondos/e-laboratorio.jpg
+  reloj:
+    archivo: assets/fondos/e-reloj.jpg
+  escalera:
+    archivo: assets/fondos/e-escalera.jpg
+  puerta:
+    archivo: assets/fondos/e-puerta.jpg
+  correa:
+    archivo: assets/fondos/e-correa.jpg
+    recorte:
+    - 0
+    - 0
+    - 1488
+    - 837
+  patio:
+    archivo: assets/fondos/salon-vacio.jpg
+  cerebro:
+    archivo: assets/fondos/m-cerebro-neon.jpg
+  gamer:
+    archivo: assets/fondos/h-cuarto-gamer.jpg
+  consultorio:
+    archivo: assets/fondos/h-consultorio.jpg
+  album:
+    archivo: assets/fondos/m-album-fotos.jpg
+  opera:
+    archivo: assets/fondos/m-opera.jpg
+  partitura:
+    archivo: assets/fondos/m-partitura.jpg
+  espejo:
+    archivo: assets/fondos/v-espejo.jpg
+  ventana:
+    archivo: assets/fondos/a-ventana-lluvia.jpg
+  c_lucy:
+    archivo: personajes/gemelas/cosplay/tsuki-lucy-mirada.jpg
+  c_lucy2:
+    archivo: personajes/gemelas/cosplay/tsuki-lucy-morada.jpg
+  c_perrito:
+    archivo: personajes/gemelas/cosplay/tsuki-nyu-perrito.jpg
+  c_nyu:
+    archivo: personajes/gemelas/cosplay/tsuki-nyu-carita.jpg
+  c_nyu2:
+    archivo: personajes/gemelas/cosplay/tsuki-nyu-sueter.jpg
+  c_selfie:
+    archivo: personajes/gemelas/cosplay/gemelas-selfie.png
+  t_musica:
+    archivo: personajes/tsuki/irl/originales/07_escuchando_musica.png
+  hd_seria:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-seria.jpg
+  hd_seria2:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-seria2.jpg
+  hd_seria3:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-seria3.jpg
+  hd_sonrisa:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-sonrisa.jpg
+  hd_sonrisa2:
+    archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-sonrisa2.jpg
+  i_neutral:
+    archivo: personajes/yami/irl/stickers/irl-neutral.jpg
+  i_risa:
+    archivo: personajes/yami/irl/stickers/irl-risa.jpg
+  i_pensativa:
+    archivo: personajes/yami/irl/stickers/irl-pensativa.jpg
+  i_burlona:
+    archivo: personajes/yami/irl/stickers/irl-burlona.jpg
+  i_sorpresa:
+    archivo: personajes/yami/irl/stickers/irl-sorpresa.jpg
+  s_guino:
+    archivo: personajes/yami/irl/stickers/guino.jpg
+  s_risa:
+    archivo: personajes/yami/irl/stickers/risa.jpg
+  s_leyendo:
+    archivo: personajes/yami/irl/stickers/leyendo.jpg
+  p_casco:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx226-MibyRKhIrnTe.png
+    nombre: elfen-lied.png
+    recorte:
+    - 0
+    - 0
+    - 460
+    - 245
+    titulo: ELFEN LIED (2004)
+    ancho: 494
+  p_manga1:
+    url: https://uploads.mangadex.org/covers/5f7c27d0-7012-460e-83a0-020297244490/399438cf-9838-47ce-aed7-92518dbbaf0e.jpg.512.jpg
+    nombre: el-manga-1.jpg
+    titulo: TOMO 1 · L. OKAMOTO
+    ancho: 348
+  p_manga12:
+    url: https://uploads.mangadex.org/covers/5f7c27d0-7012-460e-83a0-020297244490/480181ab-538e-4039-973d-3fdb0e7083eb.jpg.512.jpg
+    nombre: el-manga-12.jpg
+    titulo: TOMO 12 · FINAL
+    ancho: 348
+  f_trio:
+    url: https://static.tvmaze.com/uploads/images/original_untouched/570/1425543.jpg
+    nombre: el-ep01.jpg
+    titulo: ELFEN LIED · EP. 1
+    ancho: 572
+  f_lucy:
+    url: https://static.tvmaze.com/uploads/images/original_untouched/77/194598.jpg
+    nombre: el-ep02.jpg
+    titulo: ELFEN LIED · EP. 2
+    ancho: 572
+  f_lucy5:
+    url: https://static.tvmaze.com/uploads/images/original_untouched/77/194602.jpg
+    nombre: el-ep05.jpg
+    titulo: ELFEN LIED · EP. 5
+    ancho: 572
+  f_nyu:
+    url: https://static.tvmaze.com/uploads/images/original_untouched/570/1425547.jpg
+    nombre: el-ep03.jpg
+    titulo: ELFEN LIED · EP. 3
+    ancho: 572
+  f_ocaso:
+    url: https://static.tvmaze.com/uploads/images/original_untouched/570/1425557.jpg
+    nombre: el-ep07.jpg
+    titulo: ELFEN LIED · EP. 7
+    ancho: 572
+  f_perrito:
+    url: https://static.tvmaze.com/uploads/images/original_untouched/77/194605.jpg
+    nombre: el-ep08.jpg
+    titulo: ELFEN LIED · EP. 8
+    ancho: 572
+  f_nina:
+    url: https://static.tvmaze.com/uploads/images/original_untouched/570/1425560.jpg
+    nombre: el-ep09.jpg
+    titulo: ELFEN LIED · EP. 9
+    ancho: 572
+  f_lab:
+    url: https://static.tvmaze.com/uploads/images/original_untouched/77/194608.jpg
+    nombre: el-ep11.jpg
+    titulo: ELFEN LIED · EP. 11
+    ancho: 572
+  f_tren:
+    url: https://static.tvmaze.com/uploads/images/original_untouched/77/194609.jpg
+    nombre: el-ep12.jpg
+    titulo: ELFEN LIED · EP. 12
+    ancho: 572
+  f_abrazo:
+    url: https://static.tvmaze.com/uploads/images/original_untouched/77/194610.jpg
+    nombre: el-ep13.jpg
+    titulo: ELFEN LIED · EP. 13
+    ancho: 572
+  k_kouta:
+    url: https://s4.anilist.co/file/anilistcdn/character/large/b737-QIsH9Bs4RWpz.png
+    nombre: el-kouta.png
+    titulo: KOUTA
+    ancho: 310
+  k_caja:
+    url: https://s4.anilist.co/file/anilistcdn/character/large/b738-z0w63Laqb6hW.png
+    nombre: el-lucy-caja.png
+    titulo: LUCY
+    ancho: 317
+  k_kakuzawa:
+    url: https://s4.anilist.co/file/anilistcdn/character/large/b2329-gOMTLLp6daJL.png
+    nombre: el-kakuzawa.png
+    titulo: DIRECTOR KAKUZAWA
+    ancho: 310
+cues:
+- seccion: 0
+  img: orfanato
+  gancho: 'LUCY NO NACIÓ
+
+    MONSTRUO'
+  dur_gancho: 3.2
+- en: Por eso, en el orfanato
+  portada: f_nina
+  lado_portada: der
+  dur_portada: 6.5
+- en: Hasta que encontró
+  img: correa
+  cosplay: c_perrito
+  lado_cosplay: der
+  inclina: 3
+  dur_cosplay: 4.5
+  alto_cosplay: 420
+- en: y le confió el secreto
+  portada: f_perrito
+  lado_portada: der
+  dur_portada: 6
+- en: Los niños que la
+  img: correa
+- en: No te voy a contar
+  yami: seria
+  lado: der
+  hasta: contar más
+- en: Fíjate en el detalle
+  img: ventana
+- en: aprendes una regla
+  tarjeta: «TÚ PRIMERO»
+  fuente: Lo que aprende un niño sin protección
+  dur: 8
+- en: Si quieres todo el contexto
+  img: caja
+  cta: 'VIDEO COMPLETO
+
+    EN OTOOSANTALES'
+  canal: OTOOSANTALES
+  logos:
+  - youtube
+  - tiktok
+  - facebook
