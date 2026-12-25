@@ -4,7 +4,7 @@
 - [ ] La app está publicada (GitHub Pages) y abre en `https://otoosancomp.github.io/INakamura/`.
 - [ ] En el Redmi Note: Chrome → abrir la dirección → ⋮ → **Instalar app**.
 - [ ] Configurar: nombre visible, modos, CLABE real (debe decir "✓ CLABE válida"), titular y WhatsApp.
-- [ ] Ajustes → Demostración → **Borrar datos de demostración** (si los cargaste).
+- [ ] Si tenías la v0.1 con datos de demostración: Ajustes → **Borrar datos de demostración**.
 - [ ] Registrar 3 productos (o más) con precio y existencias.
 - [ ] **Modo avión** en el teléfono → abrir la app → crear una venta → debe generar el QR igual.
 

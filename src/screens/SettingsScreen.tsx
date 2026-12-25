@@ -3,13 +3,11 @@ import { ChevronRight, Download, Landmark, Plus, Smartphone, Upload } from 'luci
 import { useApp } from '../state';
 import { Field, Toggle } from '../components/ui';
 import { AccountForm } from './AccountForm';
-import { QrLab } from './QrLab';
 import { ACCENTS } from '../lib/defaults';
 import { CONCEPT_TEXT_MAX, NAME_MAX, THANKS_MAX, buildConcept, buildFolio, sanitizeFolioPrefix } from '../lib/concept';
 import { LINK_TYPES, MAX_LINKS, sanitizeHandle } from '../lib/links';
 import { validatePhone10, formatClabe } from '../lib/bankdata';
-import { exportBackup, importBackup, removeDemoData, saveAccount, saveProduct, wipeAll } from '../lib/db';
-import { demoAccount, demoProducts } from '../lib/demo';
+import { exportBackup, importBackup, removeDemoData, wipeAll } from '../lib/db';
 import { appSaveFile } from '../lib/appShare';
 import { isNative, ticketBaseHref } from '../lib/platform';
 import { isPublicOrigin } from '../lib/payload';
@@ -23,7 +21,6 @@ export function SettingsScreen() {
   const { settings, accounts, updateSettings, reload, toast, products, sales } = useApp();
   const [editAccount, setEditAccount] = useState<BankAccount | 'new' | null>(null);
   const [install, setInstall] = useState<InstallEvent | null>(null);
-  const [showLab, setShowLab] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const hasDemo = products.some((p) => p.demo) || accounts.some((a) => a.demo) || sales.some((s) => s.demo);
 
@@ -59,14 +56,6 @@ export function SettingsScreen() {
     } catch (e) {
       toast((e as Error).message, 'error');
     }
-  };
-
-  const loadDemo = async () => {
-    const acc = demoAccount();
-    await saveAccount(acc);
-    for (const p of demoProducts()) await saveProduct(p);
-    await reload();
-    toast('Datos de demostración cargados (marcados como DEMO)');
   };
 
   return (
@@ -151,10 +140,10 @@ export function SettingsScreen() {
         <p className="field-hint">⚠ El respaldo contiene tus datos bancarios y ventas: guárdalo en un lugar privado.</p>
       </section>
 
-      <section className="card">
-        <h3>Demostración</h3>
-        <p className="field-hint">Productos de cosplay ficticios y una cuenta falsa. Todo queda marcado como DEMO y los tickets dicen “NO TRANSFERIR”.</p>
-        {hasDemo ? (
+      {hasDemo && (
+        <section className="card">
+          <h3>Datos de demostración</h3>
+          <p className="field-hint">Este teléfono tiene productos, cuentas o ventas de prueba de una versión anterior.</p>
           <button
             className="btn secondary"
             onClick={async () => {
@@ -166,25 +155,13 @@ export function SettingsScreen() {
           >
             Borrar datos de demostración
           </button>
-        ) : (
-          <button className="btn secondary" onClick={loadDemo}>
-            Cargar datos de demostración
-          </button>
-        )}
-      </section>
-
-      <section className="card">
-        <h3>Laboratorio QR bancario (prueba)</h3>
-        <p className="field-hint">Lee el QR “para recibir” de tu app del banco para preparar el cobro con QR oficial de SPEI en la siguiente versión.</p>
-        <button className="btn secondary" onClick={() => setShowLab(true)}>
-          Abrir laboratorio
-        </button>
-      </section>
+        </section>
+      )}
 
       <section className="card">
         <h3>Acerca de</h3>
         <p className="field-hint">
-          Otoo QR POS 0.1{isNative() ? ' (app Android)' : ''} · Los QR apuntan a: <strong>{new URL(ticketBaseHref()).host || 'archivo local'}</strong>{' '}
+          Otoo QR POS 0.2{isNative() ? ' (app Android)' : ''} · Los QR apuntan a: <strong>{new URL(ticketBaseHref()).host || 'archivo local'}</strong>{' '}
           {isPublicOrigin(ticketBaseHref()) ? '✓ público' : '⚠ no público (solo para pruebas)'}
         </p>
         <p className="field-hint">Otoo QR POS no procesa pagos ni cobra comisiones. El ticket no es un comprobante fiscal (CFDI).</p>
@@ -206,7 +183,6 @@ export function SettingsScreen() {
         </button>
       </section>
 
-      {showLab && <QrLab onClose={() => setShowLab(false)} />}
       {editAccount && <AccountForm account={editAccount === 'new' ? null : editAccount} onClose={() => setEditAccount(null)} />}
     </div>
   );

@@ -7,6 +7,7 @@ import { Share } from '@capacitor/share';
 import { Directory, Filesystem } from '@capacitor/filesystem';
 import { isNative } from './platform';
 import { copyText, downloadBlob, shareFile, shareOrCopy } from './share';
+import { blobToDataUrl } from './compat';
 
 type Result = 'shared' | 'copied' | 'failed';
 
@@ -21,16 +22,9 @@ export async function appShareText(data: { title?: string; text?: string; url?: 
   }
 }
 
-async function blobToBase64(blob: Blob): Promise<string> {
-  const buf = new Uint8Array(await blob.arrayBuffer());
-  let bin = '';
-  const chunk = 0x8000;
-  for (let i = 0; i < buf.length; i += chunk) bin += String.fromCharCode(...buf.subarray(i, i + chunk));
-  return btoa(bin);
-}
 
 async function nativeShareFile(blob: Blob, filename: string, title: string): Promise<boolean> {
-  const { uri } = await Filesystem.writeFile({ path: filename, data: await blobToBase64(blob), directory: Directory.Cache });
+  const { uri } = await Filesystem.writeFile({ path: filename, data: (await blobToDataUrl(blob)).split(',')[1], directory: Directory.Cache });
   try {
     await Share.share({ title, files: [uri], dialogTitle: title });
   } catch (e) {

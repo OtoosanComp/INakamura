@@ -38,6 +38,9 @@ export default defineConfig({
     })
   ],
   build: {
+    // Compatible con teléfonos de 2018 en adelante (Android System WebView / Chrome 64+, iPhone con iOS 12+)
+    target: ['es2018', 'chrome64', 'safari12', 'firefox68', 'edge79'],
+    cssTarget: ['chrome64', 'safari12'],
     rollupOptions: {
       input: {
         app: resolve(import.meta.dirname, 'index.html'),

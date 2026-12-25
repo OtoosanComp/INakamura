@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { Banknote, CreditCard, Minus, PackagePlus, Plus, QrCode, Search, ShoppingCart, Trash2 } from 'lucide-react';
 import { useApp } from '../state';
 import { Empty, Field, ProductThumb, Sheet } from '../components/ui';
@@ -21,13 +21,20 @@ export function SellScreen() {
   const visible = available.filter(
     (p) => (!cat || p.category === cat) && (!q || p.name.toLowerCase().includes(q.toLowerCase()) || p.category.toLowerCase().includes(q.toLowerCase()))
   );
-  const inCart = (id: string) => cart.find((l) => l.key === id)?.qty ?? 0;
+  const qtyById = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const l of cart) m.set(l.key, l.qty);
+    return m;
+  }, [cart]);
 
-  const add = (p: Product) => {
-    if (p.stock !== null && inCart(p.id) >= p.stock) return;
-    vibrate();
-    cartAdd({ key: p.id, productId: p.id, name: p.name, unitCents: p.priceCents, maxQty: p.stock, demo: p.demo });
-  };
+  // Estable entre renders: al tocar un producto solo se vuelve a dibujar esa tarjeta
+  const add = useCallback(
+    (p: Product) => {
+      vibrate();
+      cartAdd({ key: p.id, productId: p.id, name: p.name, unitCents: p.priceCents, maxQty: p.stock, demo: p.demo });
+    },
+    [cartAdd]
+  );
 
   const count = cartCount(cart);
   const total = cartTotal(cart);
@@ -73,20 +80,9 @@ export function SellScreen() {
         />
       ) : (
         <div className="grid">
-          {visible.map((p) => {
-            const qty = inCart(p.id);
-            const soldOut = p.stock !== null && p.stock <= 0;
-            const maxed = p.stock !== null && qty >= p.stock;
-            return (
-              <button key={p.id} className={`tile ${qty ? 'selected' : ''} ${soldOut ? 'soldout' : ''}`} onClick={() => add(p)} disabled={soldOut}>
-                <ProductThumb product={p} size={64} />
-                <span className="tile-name">{p.name}</span>
-                <span className="tile-price">{formatMXN(p.priceCents)}</span>
-                {p.stock !== null && <span className={`tile-stock ${p.stock <= 2 ? 'low' : ''}`}>{soldOut ? 'Agotado' : maxed ? 'Sin más' : `Quedan ${p.stock - qty}`}</span>}
-                {qty > 0 && <span className="tile-qty">{qty}</span>}
-              </button>
-            );
-          })}
+          {visible.map((p) => (
+            <ProductTile key={p.id} product={p} qty={qtyById.get(p.id) ?? 0} onAdd={add} />
+          ))}
           <button className="tile free" onClick={() => setShowFree(true)}>
             <div className="thumb initials free-icon">
               <Plus size={28} />
@@ -115,6 +111,20 @@ export function SellScreen() {
     </div>
   );
 }
+
+const ProductTile = memo(function ProductTile({ product: p, qty, onAdd }: { product: Product; qty: number; onAdd: (p: Product) => void }) {
+  const soldOut = p.stock !== null && p.stock <= 0;
+  const maxed = p.stock !== null && qty >= p.stock;
+  return (
+    <button className={`tile ${qty ? 'selected' : ''} ${soldOut ? 'soldout' : ''}`} onClick={() => !maxed && onAdd(p)} disabled={soldOut}>
+      <ProductThumb product={p} size={64} />
+      <span className="tile-name">{p.name}</span>
+      <span className="tile-price">{formatMXN(p.priceCents)}</span>
+      {p.stock !== null && <span className={`tile-stock ${p.stock <= 2 ? 'low' : ''}`}>{soldOut ? 'Agotado' : maxed ? 'Sin más' : `Quedan ${p.stock - qty}`}</span>}
+      {qty > 0 && <span className="tile-qty">{qty}</span>}
+    </button>
+  );
+});
 
 function FreeItem({ onClose }: { onClose: () => void }) {
   const { cartAdd } = useApp();

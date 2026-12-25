@@ -1,4 +1,6 @@
-# Plan v0.2: QR cobrable, tarjeta y cobro de la función
+# Plan: QR cobrable, tarjeta y cobro de la función
+
+> **Estado (diciembre 2026):** el QR cobrable oficial (sección 1) está **en pausa** por decisión del equipo: la prioridad es que la app sea simple para quien no tiene terminal. El laboratorio QR se retiró de la app. El pago con tarjeta (sección 2) sí salió en la v0.2.
 
 **Modelo de negocio:** el dinero va **directo a la cuenta de la cosplayer**. Otoo le cobra por usar la app (pago por adelantado), **nunca comisión por venta** y nunca toca el dinero. Así Otoo no tiene que operar como agregador de pagos.
 
@@ -16,7 +18,7 @@
 **Para Otoo:** si genera un QR con ese formato (CLABE de la cosplayer + total + concepto + referencia), el comprador lo escanea **con la app de su banco** y la transferencia sale ya llena. Sin comisión y sin copiar nada.
 
 ### Cómo conseguir el formato
-1. **Laboratorio QR** (ya hecho en esta rama, en Ajustes): se carga la imagen del QR "para recibir" que genera una app bancaria y Otoo muestra su contenido y estructura (EMVCo/TLV, JSON, URL, CRC, CLABE).
+1. **Laboratorio QR** (se hizo y se retiró de la app; se puede recuperar del historial de git, commit `6409cf0`): se carga la imagen del QR "para recibir" que genera una app bancaria y Otoo muestra su contenido y estructura (EMVCo/TLV, JSON, URL, CRC, CLABE).
    - Pedir a 3 o 4 personas con bancos distintos (BBVA, Nu, Banorte, Santander, Mercado Pago, Spin) que generen un QR **con monto y concepto** y manden el contenido copiado.
    - Algunas apps podrían tenerlo antes del 14 de diciembre; todas deberían tenerlo después.
 2. En paralelo: pedir el Apéndice AS a Banxico o a un participante del SPEI.

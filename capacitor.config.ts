@@ -6,7 +6,12 @@ const config: CapacitorConfig = {
   webDir: 'dist',
   android: {
     // Los enlaces externos (ticket público, WhatsApp, redes) se abren en el navegador/app correspondiente
-    allowMixedContent: false
+    allowMixedContent: false,
+    // La app se compila para Chrome 64+; con un WebView más viejo se muestra una página con instrucciones
+    minWebViewVersion: 64
+  },
+  server: {
+    errorPath: 'webview-viejo.html'
   },
   plugins: {
     SystemBars: {
