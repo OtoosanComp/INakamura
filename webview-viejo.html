@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Otoo QR POS · Actualiza tu teléfono</title>
+    <style>
+      body { margin: 0; font-family: sans-serif; background: #f5f3f8; color: #17141c; }
+      .box { max-width: 460px; margin: 0 auto; padding: 28px 20px; }
+      h1 { font-size: 22px; color: #7c3aed; }
+      ol { padding-left: 20px; line-height: 1.6; }
+      a.btn { display: block; text-align: center; background: #7c3aed; color: #fff; padding: 14px; border-radius: 12px; text-decoration: none; font-weight: bold; margin: 12px 0; }
+      .ua { font-size: 12px; color: #6b6475; word-break: break-all; margin-top: 18px; }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <h1>Tu teléfono necesita una actualización</h1>
+      <p>Otoo QR POS usa el componente <strong>“Android System WebView”</strong> (o Google Chrome) para funcionar, y en este teléfono está desactualizado.</p>
+      <ol>
+        <li>Abre <strong>Play Store</strong>.</li>
+        <li>Busca <strong>Android System WebView</strong> y toca <strong>Actualizar</strong>.</li>
+        <li>Haz lo mismo con <strong>Google Chrome</strong>.</li>
+        <li>Vuelve a abrir Otoo QR POS.</li>
+      </ol>
+      <a class="btn" href="market://details?id=com.google.android.webview">Abrir Android System WebView en Play Store</a>
+      <a class="btn" href="market://details?id=com.android.chrome">Abrir Google Chrome en Play Store</a>
+      <p>Si no aparece la opción de actualizar, el teléfono ya no recibe actualizaciones. Manda una captura de esta pantalla a quien te compartió la app.</p>
+      <p class="ua" id="ua"></p>
+    </div>
+    <script>
+      document.getElementById('ua').innerText = 'Datos del teléfono: ' + navigator.userAgent;
+    </script>
+  </body>
+</html>
