@@ -1,0 +1,189 @@
+# Video largo 06 — Elfen Lied: ¿Lucy nació monstruo o la hicieron? (SOLO voz de Yami; Tsuki sale en cosplays de Lucy/Nyu)
+# Voz: produccion/dialogo.py (Yami nueva, 1 toma, 4 partes) → assets/voces/largo06-dialogo.mp3
+# Fotogramas (1 por episodio) y portadas del manga: comentario/crítica, chicos, con crédito; van a la caché, NO al repo.
+id: largo06-elfen-lied
+guion: guion-voz.md
+voz: [assets/voces/largo06-dialogo.mp3]
+musica: assets/musica/whispers-in-ash.mp3   # canción del usuario (Google Flow, 24-dic)
+# [segundo del video, segundo de la canción]: abre el piano solo → canción en bucle; en «Lilium» vuelve el piano solo (x2)
+musica_tramos: [[0, 0], [444.7, 0], [455.2, 66.1]]
+musica_lufs: -28.5
+outro_lufs: -27.5
+ducking: 1.6
+subs_dinamicos: true
+colores: true
+portada_t: 1.5
+relleno:
+  orden: [irl, yami, irl, yami]
+  espera: 6
+  cada: 9
+  dur: 5
+  serias: [2, 6, 9]
+  yami: [seria, pensativa, seria, sorprendida, tierna]
+  irl: [i_neutral, i_risa, i_pensativa, i_burlona, i_sorpresa, s_guino, s_risa, s_leyendo]
+
+imagenes:
+  caja:      {archivo: assets/fondos/e-caja-musica.jpg}
+  orfanato:  {archivo: assets/fondos/e-orfanato.jpg, recorte: [112, 0, 1600, 837]}
+  playa:     {archivo: assets/fondos/e-playa.jpg}
+  lab:       {archivo: assets/fondos/e-laboratorio.jpg}
+  reloj:     {archivo: assets/fondos/e-reloj.jpg}
+  escalera:  {archivo: assets/fondos/e-escalera.jpg}
+  puerta:    {archivo: assets/fondos/e-puerta.jpg}
+  correa:    {archivo: assets/fondos/e-correa.jpg, recorte: [0, 0, 1488, 837]}
+  patio:     {archivo: assets/fondos/salon-vacio.jpg}
+  cerebro:   {archivo: assets/fondos/m-cerebro-neon.jpg}
+  gamer:     {archivo: assets/fondos/h-cuarto-gamer.jpg}
+  consultorio: {archivo: assets/fondos/h-consultorio.jpg}
+  album:     {archivo: assets/fondos/m-album-fotos.jpg}
+  opera:     {archivo: assets/fondos/m-opera.jpg}
+  partitura: {archivo: assets/fondos/m-partitura.jpg}
+  espejo:    {archivo: assets/fondos/v-espejo.jpg}
+  ventana:   {archivo: assets/fondos/a-ventana-lluvia.jpg}
+  # cosplays de Tsuki (24-dic), recortados sin sangre
+  c_lucy:    {archivo: personajes/gemelas/cosplay/tsuki-lucy-mirada.jpg}
+  c_lucy2:   {archivo: personajes/gemelas/cosplay/tsuki-lucy-morada.jpg}
+  c_perrito: {archivo: personajes/gemelas/cosplay/tsuki-nyu-perrito.jpg}
+  c_nyu:     {archivo: personajes/gemelas/cosplay/tsuki-nyu-carita.jpg}
+  c_nyu2:    {archivo: personajes/gemelas/cosplay/tsuki-nyu-sueter.jpg}
+  c_selfie:  {archivo: personajes/gemelas/cosplay/gemelas-selfie.png}
+  t_musica:  {archivo: personajes/tsuki/irl/originales/07_escuchando_musica.png}
+  # Yami HD (capítulos) e IRL
+  hd_seria:    {archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-seria.jpg}
+  hd_seria2:   {archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-seria2.jpg}
+  hd_seria3:   {archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-seria3.jpg}
+  hd_sonrisa:  {archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-sonrisa.jpg}
+  hd_sonrisa2: {archivo: guiones/largos/01-gta6-jason-lucia/entrada/fotos/yami-hd-sonrisa2.jpg}
+  i_neutral:   {archivo: personajes/yami/irl/stickers/irl-neutral.jpg}
+  i_risa:      {archivo: personajes/yami/irl/stickers/irl-risa.jpg}
+  i_pensativa: {archivo: personajes/yami/irl/stickers/irl-pensativa.jpg}
+  i_burlona:   {archivo: personajes/yami/irl/stickers/irl-burlona.jpg}
+  i_sorpresa:  {archivo: personajes/yami/irl/stickers/irl-sorpresa.jpg}
+  s_guino:     {archivo: personajes/yami/irl/stickers/guino.jpg}
+  s_risa:      {archivo: personajes/yami/irl/stickers/risa.jpg}
+  s_leyendo:   {archivo: personajes/yami/irl/stickers/leyendo.jpg}
+  # OJO: MangaDex bloquea la descarga del programa; bajar esas dos a mano (curl sin -A) a la caché.
+  # manga y anime (caché, crédito en pantalla). La portada del anime se recorta a la cara (sin desnudo)
+  p_casco:   {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx226-MibyRKhIrnTe.png", nombre: elfen-lied.png, recorte: [0, 0, 460, 245], titulo: "ELFEN LIED (2004)", ancho: 380}
+  p_manga1:  {url: "https://uploads.mangadex.org/covers/5f7c27d0-7012-460e-83a0-020297244490/399438cf-9838-47ce-aed7-92518dbbaf0e.jpg.512.jpg", nombre: el-manga-1.jpg, titulo: "TOMO 1 · L. OKAMOTO", ancho: 225}
+  p_manga12: {url: "https://uploads.mangadex.org/covers/5f7c27d0-7012-460e-83a0-020297244490/480181ab-538e-4039-973d-3fdb0e7083eb.jpg.512.jpg", nombre: el-manga-12.jpg, titulo: "TOMO 12 · FINAL", ancho: 225}
+  f_trio:    {url: "https://static.tvmaze.com/uploads/images/original_untouched/570/1425543.jpg", nombre: el-ep01.jpg, titulo: "ELFEN LIED · EP. 1", ancho: 440}
+  f_lucy:    {url: "https://static.tvmaze.com/uploads/images/original_untouched/77/194598.jpg", nombre: el-ep02.jpg, titulo: "ELFEN LIED · EP. 2", ancho: 440}
+  f_lucy5:   {url: "https://static.tvmaze.com/uploads/images/original_untouched/77/194602.jpg", nombre: el-ep05.jpg, titulo: "ELFEN LIED · EP. 5", ancho: 440}
+  f_nyu:     {url: "https://static.tvmaze.com/uploads/images/original_untouched/570/1425547.jpg", nombre: el-ep03.jpg, titulo: "ELFEN LIED · EP. 3", ancho: 440}
+  f_ocaso:   {url: "https://static.tvmaze.com/uploads/images/original_untouched/570/1425557.jpg", nombre: el-ep07.jpg, titulo: "ELFEN LIED · EP. 7", ancho: 440}
+  f_perrito: {url: "https://static.tvmaze.com/uploads/images/original_untouched/77/194605.jpg", nombre: el-ep08.jpg, titulo: "ELFEN LIED · EP. 8", ancho: 440}
+  f_nina:    {url: "https://static.tvmaze.com/uploads/images/original_untouched/570/1425560.jpg", nombre: el-ep09.jpg, titulo: "ELFEN LIED · EP. 9", ancho: 440}
+  f_lab:     {url: "https://static.tvmaze.com/uploads/images/original_untouched/77/194608.jpg", nombre: el-ep11.jpg, titulo: "ELFEN LIED · EP. 11", ancho: 440}
+  f_tren:    {url: "https://static.tvmaze.com/uploads/images/original_untouched/77/194609.jpg", nombre: el-ep12.jpg, titulo: "ELFEN LIED · EP. 12", ancho: 440}
+  f_abrazo:  {url: "https://static.tvmaze.com/uploads/images/original_untouched/77/194610.jpg", nombre: el-ep13.jpg, titulo: "ELFEN LIED · EP. 13", ancho: 440}
+  k_kouta:   {url: "https://s4.anilist.co/file/anilistcdn/character/large/b737-QIsH9Bs4RWpz.png", nombre: el-kouta.png, titulo: "KOUTA", ancho: 200}
+  k_caja:    {url: "https://s4.anilist.co/file/anilistcdn/character/large/b738-z0w63Laqb6hW.png", nombre: el-lucy-caja.png, titulo: "LUCY", ancho: 205}
+  k_kakuzawa: {url: "https://s4.anilist.co/file/anilistcdn/character/large/b2329-gOMTLLp6daJL.png", nombre: el-kakuzawa.png, titulo: "DIRECTOR KAKUZAWA", ancho: 200}
+
+cues:
+  # 0. Gancho
+  - {seccion: 0, img: escalera, gancho: "¿NACIÓ MONSTRUO\nO LA HICIERON?", dur_gancho: 4.5, portada: p_casco, dur_portada: 6}
+  - {en: "tengo preguntas para", irl: [i_burlona, i_sorpresa], hasta: "para él"}
+  - {en: "Porque Lucy no", img: orfanato, cosplay: c_lucy, lado_cosplay: der, inclina: 4, dur_cosplay: 4.5, alto_cosplay: 340}
+  - {en: "Y todo empezó con", cosplay: c_perrito, lado_cosplay: der, inclina: -3, dur_cosplay: 3.5, alto_cosplay: 400}
+  - {en: "Vamos a responder", img: caja}
+  - {en: "si de verdad puedes borrar", img: album}
+  - {en: "cómo alguien con bata", img: lab}
+  - {en: "Hay spoilers", tarjeta: "SPOILERS · SERIE PARA ADULTOS", fuente: "Psicología, no diagnóstico", dur: 5}
+  # 1. Presentación
+  - {seccion: 1, img: puerta, yami: seria, lado: der, hasta: "yo te explico"}
+  - {en: "a las dos de la mañana", img: gamer}
+  - {en: "pero se quedó muy callado", irl: [i_burlona, i_risa], hasta: "le pregunté"}
+  - {en: "Y te acuerdas de dos", img: ventana, portada: f_lucy, lado_portada: der, dur_portada: 7}
+  - {en: "Salió en dos mil cuatro", img: escalera, portada: p_manga1, lado_portada: der, dur_portada: 5.7, tarjeta: "ELFEN LIED (2004)", fuente: "© Lynn Okamoto / Shueisha · comité de producción", dur: 6}
+  - {en: "Empieza con Lucy escapando", img: lab, portada: p_casco, lado_portada: der, dur_portada: 7}
+  - {en: "Pero su director", img: caja, tarjeta: "«UNA HISTORIA DE AMOR»", fuente: "Mamoru Kanbe, director", dur: 8}
+  - {en: "Tengo meses de existir", irl: [s_risa, i_risa], hasta: "necesito terapia"}
+  - {en: "Así que rasca tantito", img: orfanato, portada: f_ocaso, lado_portada: der, dur_portada: 7}
+  # 2. El perrito (serio: sin chistes ni imágenes del hecho)
+  - {seccion: 2, img: orfanato, capitulo: "EL PERRITO", numero: "CAPÍTULO 1", retrato: hd_seria}
+  - {en: "Por eso, en el orfanato", portada: f_nina, lado_portada: der, dur_portada: 6.5}
+  - {en: "Hasta que encontró", img: correa, cosplay: c_perrito, lado_cosplay: der, inclina: 3, dur_cosplay: 4.5, alto_cosplay: 420}
+  - {en: "y le confió el secreto", portada: f_perrito, lado_portada: der, dur_portada: 6}
+  - {en: "Los niños que la", img: correa}
+  - {en: "No te voy a contar", yami: seria, lado: der, hasta: "contar más"}
+  - {en: "Fíjate en el detalle", img: ventana}
+  - {en: "aprendes una regla", tarjeta: "«TÚ PRIMERO»", fuente: "Lo que aprende un niño sin protección", dur: 8}
+  - {en: "Me dijo que se le", img: correa, irl: [i_risa, i_burlona], hasta: "En los dos"}
+  # 3. Rechazo
+  - {seccion: 3, img: cerebro, capitulo: "¿EL RECHAZO\nDUELE?", numero: "CAPÍTULO 2", retrato: hd_seria2}
+  - {en: "En dos mil tres", tarjeta: "CYBERBALL", fuente: "Eisenberger, Lieberman y Williams, 2003", dur: 8}
+  - {en: "De pronto, los otros", img: patio}
+  - {en: "O sea, el recreo", irl: [i_burlona, i_risa], hasta: "equipo carísimo"}
+  - {en: "se activaban zonas", img: cerebro, tarjeta: "ZONAS EN COMÚN CON EL DOLOR", dur: 7}
+  - {en: "igualito a romperte", yami: sorprendida, lado: der, hasta: "romperte un hueso"}
+  - {en: "Otro equipo lo revisó", tarjeta: "PARECIDO… NO IDÉNTICO", fuente: "Woo y equipo, 2014 · Nature Communications", dur: 9}
+  - {en: "Y si te duele que", img: patio, portada: f_nina, lado_portada: der, dur_portada: 6}
+  # 4. Cualquiera
+  - {seccion: 4, img: espejo, capitulo: "¿CUALQUIERA\nSE VUELVE LUCY?", numero: "CAPÍTULO 3", retrato: hd_seria3}
+  - {en: "Suena profundo", yami: seria, lado: der, hasta: "es injusto"}
+  - {en: "siguió durante años", img: consultorio, tarjeta: "MALTRATO Y VIOLENCIA", fuente: "Cathy Widom, 1989", dur: 7}
+  - {en: "Pero la gran mayoría", tarjeta: "LA MAYORÍA NO SE VUELVE VIOLENTA", dur: 6}
+  - {en: "escúchame bien", img: playa, yami: tierna, lado: der, hasta: "convertir en nada"}
+  - {en: "Harvard juntó", tarjeta: "UN ADULTO QUE ESTUVO AHÍ", fuente: "Center on the Developing Child, Harvard", dur: 9}
+  - {en: "Lucy no tuvo ni", img: correa, cosplay: c_perrito, lado_cosplay: der, inclina: -3, dur_cosplay: 4.5, alto_cosplay: 400}
+  - {en: "Eso explica lo que", tarjeta: "EXPLICAR NO ES JUSTIFICAR", dur: 6}
+  # 5. Nyu
+  - {seccion: 5, img: playa, capitulo: "NYU: LA QUE\nPUDO SER", numero: "CAPÍTULO 4", retrato: hd_sonrisa}
+  - {en: "despierta otra persona", portada: f_trio, lado_portada: der, dur_portada: 6}
+  - {en: "Misma cara", cosplay: c_nyu, lado_cosplay: der, inclina: 4, dur_cosplay: 5, alto_cosplay: 440}
+  - {en: "En la historia, es", img: cerebro}
+  - {en: "la disociación", tarjeta: "DISOCIACIÓN", fuente: "Tu mente baja el volumen", dur: 8}
+  - {en: "En la vida real", yami: seria, lado: der, hasta: "cosa del anime"}
+  - {en: "Lucy es la armadura", img: espejo, cosplay: c_lucy2, lado_cosplay: der, inclina: 3, dur_cosplay: 3, alto_cosplay: 380}
+  - {en: "es lo que había debajo", cosplay: c_nyu2, lado_cosplay: der, inclina: -3, dur_cosplay: 6, alto_cosplay: 440}
+  - {en: "La sacamos con tres", irl: [i_risa, s_guino], hasta: "ni con el gato"}
+  # 6. Bata blanca
+  - {seccion: 6, img: lab, capitulo: "LOS DE LA\nBATA BLANCA", numero: "CAPÍTULO 5", retrato: hd_seria}
+  - {en: "Los del laboratorio", portada: f_lab, lado_portada: der, dur_portada: 7}
+  - {en: "Con un truco viejísimo", portada: k_kakuzawa, lado_portada: der, dur_portada: 6}
+  - {en: "En psicología se llama", tarjeta: "DESHUMANIZACIÓN", dur: 5}
+  - {en: "En dos mil seis", img: cerebro, tarjeta: "¿VES A UNA PERSONA?", fuente: "Harris y Fiske, 2006 · Princeton", dur: 9}
+  - {en: "O sea que ni", img: lab, yami: seria, lado: der, hasta: "siente el otro"}
+  - {en: "Pasa en un semáforo", img: ventana}
+  # 7. Kouta
+  - {seccion: 7, img: playa, capitulo: "¿SE PUEDE BORRAR\nUN TRAUMA?", numero: "CAPÍTULO 6", retrato: hd_seria2}
+  - {en: "Lo que él no recuerda", portada: k_kouta, lado_portada: der, dur_portada: 6}
+  - {en: "De niños fueron amigos", img: escalera, portada: f_ocaso, lado_portada: der, dur_portada: 6}
+  - {en: "Ella descubrió la verdad", portada: f_tren, lado_portada: der, dur_portada: 7}
+  - {en: "Y su mente borró", img: album}
+  - {en: "Mucha gente llama", tarjeta: "¿MEMORIA REPRIMIDA?", fuente: "Los expertos siguen en desacuerdo", dur: 8}
+  - {en: "Unos dicen que sí", img: consultorio, tarjeta: "A FAVOR", fuente: "Dalenberg y equipo, 2012", dur: 4.5}
+  - {en: "responden que las pruebas", tarjeta: "EN DUDA", fuente: "Otgaar, Loftus y equipo, 2019", dur: 7}
+  - {en: "Así que si alguien en", yami: seria, lado: der, hasta: "a un profesional"}
+  # 8. Le pregunté a mi hermana
+  - {seccion: 8, img: opera, capitulo: "LE PREGUNTÉ\nA MI HERMANA", numero: "CAPÍTULO 7", retrato: hd_sonrisa2}
+  - {en: "le pregunté a mi hermana", cosplay: t_musica, lado_cosplay: der, inclina: 4, dur_cosplay: 5}
+  - {en: "me dio una conferencia", irl: [i_burlona, i_risa], hasta: "una conferencia"}
+  - {en: "está en latín", img: partitura, tarjeta: "«LILIUM»", fuente: "Konishi y Kondo · canta Kumiko Noma", dur: 8}
+  - {en: "Una parte dice", tarjeta: "BIBLIA + HIMNO MEDIEVAL", fuente: "Salmos · Santiago 1:12 · «Ave mundi spes Maria»", dur: 7}
+  - {en: "Señor, ten piedad", img: opera, tarjeta: "KYRIE ELEISON", fuente: "«Señor, ten piedad»", dur: 5}
+  - {en: "El anime sobre una niña", yami: sorprendida, lado: der, hasta: "pidiendo piedad"}
+  - {en: "Es la misma melodía", img: caja, portada: k_caja, lado_portada: der, dur_portada: 8}
+  - {en: "Hasta el nombre", img: partitura, tarjeta: "«ELFENLIED»", fuente: "Poema de Mörike · música de Hugo Wolf", dur: 8}
+  - {en: "Del ending no me", cosplay: c_selfie, lado_cosplay: der, inclina: 3, dur_cosplay: 5, alto_cosplay: 270}
+  # 9. El perdón
+  - {seccion: 9, img: escalera, capitulo: "EL PERDÓN\nQUE NO LLEGA", numero: "CAPÍTULO 8", retrato: hd_seria3}
+  - {en: "Tiene enfrente a la", img: orfanato, portada: f_abrazo, lado_portada: der, dur_portada: 7}
+  - {en: "Le dice que nunca", tarjeta: "NO TE PERDONO… Y TE QUIERO", dur: 7}
+  - {en: "Pero sí cabe en", yami: tierna, lado: der, hasta: "o lo perdonas"}
+  - {en: "Después ella sale", img: puerta, portada: f_lucy5, lado_portada: der, dur_portada: 6}
+  - {en: "Al final hay alguien", img: reloj}
+  - {en: "La caja de música se", img: caja}
+  - {en: "Y un reloj viejo", img: puerta}
+  - {en: "el manga termina de", portada: p_manga12, lado_portada: der, dur_portada: 7}
+  # 10. Cierre
+  - {seccion: 10, img: orfanato, capitulo: "¿NACIÓ O\nLA HICIERON?", numero: "FINAL", retrato: hd_seria}
+  - {en: "Lo que hizo después", portada: f_nina, lado_portada: der, dur_portada: 7}
+  - {en: "Así que si hoy", img: patio}
+  - {en: "Y si ese alguien", img: playa, yami: tierna, lado: der, hasta: "cargues solo"}
+  - {en: "Y papá", img: caja, cosplay: c_nyu, lado_cosplay: der, inclina: 3, dur_cosplay: 5, alto_cosplay: 420}
+  - {en: "Cuéntame", img: escalera, gancho: "¿LA PERDONAS\nO NO?", dur_gancho: 4.5}
+  - {en: "Suscríbete a", img: puerta, tarjeta: "Suscríbete", fuente: "Otoosantales", dur: 6}
+  - {en: "Abraza a tu perro", cosplay: c_perrito, lado_cosplay: der, inclina: -3, dur_cosplay: 4, alto_cosplay: 420}

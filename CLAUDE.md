@@ -104,6 +104,20 @@
   Caras 2D de Yami: seria, pensativa, sorprendida, susurrando, leyendo, tierna (las demás son solo de Tsuki).
 - **Reels del largo 05: r25–r30** en `guiones/largos/05-ado/reels/` de la rama `proyecto-meta-videos-largos` (NO en la de
   largos). `generar.py` escribe los YAML. El r24 ya lo subió el usuario. Siguiente largo acordado: maquiavelismo vs 腹黒.
+- **Largo 06 (Elfen Lied, 24-dic): ARMADO** (`guiones/largos/06-elfen-lied/`, ~10:35 con outro). SOLO habla Yami y cita a
+  Tsuki ("le pregunté a mi hermana para confirmar"). "Nuestro papá" = el usuario (otoosan); es su anime favorito.
+  **Permiso nuevo del usuario: sí usar algunos fotogramas del anime y portadas del manga** en puntos clave: 1 por episodio,
+  chicos (`portada:` ancho 440, arriba a la derecha), ≤ 7 s, con «ELFEN LIED · EP. N» y © en pantalla; sin sangre ni
+  desnudos, nunca clips ni a pantalla completa. Van por `url:` a la caché, NO al repo (TVmaze, AniList; MangaDex se baja a mano).
+  Cosplays Tsuki-Lucy/Nyu recortados sin sangre. Reels r31 (ending "shampoo", SOLO Tsuki) y r32 (dos finales) en la rama
+  `proyecto-meta-videos-largos`. Siguiente: maquiavelismo vs 腹黒.
+  **Música del largo 06:** «Whispers in Ash» (`assets/musica/whispers-in-ash.mp3`, canción del usuario hecha en Google Flow con
+  plan de pago; letra japonesa + «Lacrimosa»). `musica_tramos: [[t_video, t_cancion], ...]` en el YAML: abre el piano solo, luego
+  la canción en bucle, y en el capítulo de «Lilium» vuelve el piano. NO usar la melodía real de «Lilium» (Content ID).
+  **r32 v2 (24-dic): HECHO**, 2:02 con outro (el usuario pidió que durara más), en `proyecto-meta-videos-largos`. Viñetas sacadas del
+  video que mandó (solo caché `el-m-*.png`, NO al repo). **Letrero de censura en viñetas: «H. CENSURA»** (no "¡Tsuki, tápate!"):
+  franja maciza pegada a un recorte que ya excluye el desnudo; nunca se usan viñetas con desnudos ni sangre.
+  Revisar los fondos generados: una silueta bajo una cadena de columpio parecía un ahorcado; se cambió.
 - Reels de **60 s o menos**, gancho en el segundo 1, idealmente uno al día **sin horario fijo** (no mencionar horarios en los videos).
   **Calendario interno**: Reels lun/mié/vie a la 1 pm y 8 pm; largo **domingo 7 pm (CDMX) en YouTube**, 8–10 min.
   Los Reels son la base del largo. Largo: entregar guion `.txt` (voz en off la hace el usuario en CapCut), Yami realista, poco lipsync.
