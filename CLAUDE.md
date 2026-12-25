@@ -121,6 +121,9 @@
 - Reels de **60 s o menos**, gancho en el segundo 1, idealmente uno al día **sin horario fijo** (no mencionar horarios en los videos).
   **Calendario interno**: Reels lun/mié/vie a la 1 pm y 8 pm; largo **domingo 7 pm (CDMX) en YouTube**, 8–10 min.
   Los Reels son la base del largo. Largo: entregar guion `.txt` (voz en off la hace el usuario en CapCut), Yami realista, poco lipsync.
+- **BIBLIA MAESTRA DE LAS GEMELAS (25-dic): `biblia/biblia-maestra-gemelas.md` manda sobre todo.** Yami = enérgica, bromista,
+  cosplayer que confecciona; Tsuki = kuudere sarcástica, artista y música. Dinámica: Yami interrumpe, Tsuki suspira y responde
+  seca. No inventar anécdotas no establecidas (tratarlas como pendientes y preguntar a Otoosan). Leerla antes de cada guion.
 - **Nada de "uwu" ni expresiones así.** Cierre: "¿Tú qué hubieras hecho?". No abrir susurrando.
 - **VOCES (15-dic):** Yami NUEVA = voz propia "Yami" de ElevenLabs (`6ERJcnJ8PkTcnAF6w4Rd`, diseñada y guardada por el
   usuario: mexicana joven, cálida, parecida a Ingrid con timbre propio). Tsuki = `COANbszvV52xy2i5YDYX`. Ingrid queda de

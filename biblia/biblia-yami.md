@@ -13,10 +13,10 @@ Meta: 30 días de constancia para buscar la invitación a Content Monetization.
 - **Aspecto:** estilo anime "Mystery & Mind": cabello largo rojo cobrizo en coleta con moño negro, ojos verdes, pecas,
   piercings con cruz, choker con aro, chamarra negra con detalles morados. Paleta: cobrizo, verde, negro, morado.
   *(La biblia original decía "pelo negro con mecha morada"; mandan las imágenes. La versión realista queda para pruebas.)*
-- Gemela de **Tsuki** (cabello corto lila, ojos verdes; más alta y atlética).
+- Gemela de **Tsuki** (1.65 m, bob lavanda, ojos verdes, atlética, kuudere). Canon completo de ambas: `biblia/biblia-maestra-gemelas.md`.
 - **Voz:** suave, cercana y claramente femenina; no grita y NO abre susurrando. ElevenLabs v4, voz "Ingrid – natural & soft"
   (~220 Hz), sin indicaciones de tono. Respaldo gratis: Kokoro en Sol3.
-- **Personalidad:** tranquila, fría, explica lo oscuro sin morbo.
+- **Personalidad:** ver `biblia-maestra-gemelas.md` (manda): enérgica, espontánea, bromista y expresiva; explica lo oscuro sin morbo.
 - **Frase:** "No tengas miedo... yo te explico por qué pasó."
 - **Cierre:** "¿Tú qué hubieras hecho?" — **sin "uwu" ni muletillas de ese estilo.**
 
