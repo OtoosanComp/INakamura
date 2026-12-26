@@ -1,18 +1,18 @@
-# Reels de fin de año 2026 · v2 (pedido del usuario: menos análisis, más cercanía; México vs Japón desde ellas)
+# Reels de fin de año 2026 · v3 (r33 corregido por el usuario 26-dic: choque cultural de mamá) (pedido del usuario: menos análisis, más cercanía; México vs Japón desde ellas)
 Canon: `biblia/biblia-maestra-gemelas.md` + `biblia/fiestas-mexico-japon.md` (§4 escenas cotidianas, §5 recuerdos de Japón).
 Yami = enérgica, interrumpe; Tsuki = kuudere, seca y cálida a su modo. Psicología: UNA línea suave por Reel.
 Voces: Yami `6ERJcnJ8PkTcnAF6w4Rd`, Tsuki `COANbszvV52xy2i5YDYX`. ≤ 60 s + outro. Sin horarios. BORRADOR PARA APROBAR.
 
-## r33 · Silencio o casa llena (publicar 29–31 dic)
-YAMI: ¡Tsuki y yo hemos recibido el año en dos países… y no se parecen en nada!
-TSUKI: En Japón, en casa de los abuelos, el treinta y uno era calma. Limpiar toda la casa, cenar soba… y al día siguiente, al templo.
-YAMI: ¡Y en México, la casa llena! La abuela en la cocina, las tías, la música a todo volumen…
-TSUKI: …y tú queriendo probar todo antes de la cena.
-YAMI: ¡Era mi deber! Y lo más bonito: mamá trajo sus costumbres. Aunque no siempre encontraba los ingredientes, nos hacía sus fideos para «cruzar» al año nuevo.
-TSUKI: Y la abuela preguntando por qué había sopa japonesa después de tanta comida mexicana.
-YAMI: Ven, no tengas miedo… yo te explico por qué estas fechas pegan tanto: la comida de familia guarda recuerdos. Un olor y ya estás otra vez de niña en esa cocina.
-TSUKI: Japón me enseñó a cerrar el año en calma. México, a recibirlo acompañada.
-YAMI: ¿Y en tu casa cómo reciben el año? ¿Silencio o casa llena?
+## r33 · El choque cultural de mamá (publicar 27–30 dic)
+YAMI: ¡La que más sufrió las fiestas en México no fuimos nosotras… fue mamá!
+TSUKI: Ella venía de Japón. Allá estas fechas son tranquilas, en silencio, con la familia.
+YAMI: ¡Y aquí llegó a una casa llena! La abuela, las tías, música a todo volumen… y un plato morado en la mesa.
+TSUKI: La ensalada de manzana con betabel. La favorita de la abuela.
+YAMI: ¡Mamá la miraba como si fuera un experimento! Y luego el ponche, calientito, con fruta flotando.
+TSUKI: Y no todos los años había para la cena grande. A veces era espagueti… o sándwiches.
+YAMI: ¡Y sabían igual de bonito, porque estábamos todos! Ven, no tengas miedo… yo te explico: cuando cambias de país, lo más difícil no es el idioma. Es sentirte en casa en una fiesta que no conoces.
+TSUKI: Mamá no lo entendió todo el primer año. Pero se sentó a la mesa. Y se quedó.
+YAMI: ¿Cuál es el platillo de tu casa que nadie de fuera entiende?
 
 ## r34 · Doce uvas o ciento ocho campanadas (publicar 30–31 dic)
 YAMI: ¡Doce uvas en doce segundos! ¿Alguien de verdad lo logra?
@@ -41,6 +41,8 @@ YAMI: ¿Y a ti qué te tocaba: sobre, rosca o las dos? Cuéntanos.
   japan-guide «New Year in Japan», nippon.com, JNTO (fuentes del documento de fiestas).
 - Uvas, maleta, calzones (rojo/amarillo), Rosca de Reyes y tamales del 2 de febrero: costumbres mexicanas (Sistema de
   Información Cultural, UNAM Global).
+- Confirmado por el usuario (26-dic): la mamá japonesa tuvo el choque cultural más fuerte al pasar las fiestas en México;
+  ensalada de manzana y betabel = la favorita de la abuela mexicana; ponche; cuando no había dinero, solo espagueti o sándwich.
 - Recuerdos de las gemelas: casa de los abuelos en Japón (§5), mamá que adapta la soba sin todos los ingredientes y la abuela
   que pregunta por la sopa japonesa (§4), casa modesta con la abuela y las tías (§1). Nada de §7 (propuestas).
 - Psicología ligera: los olores/comida evocan recuerdos autobiográficos (efecto Proust; Herz, 2004); los rituales reducen la

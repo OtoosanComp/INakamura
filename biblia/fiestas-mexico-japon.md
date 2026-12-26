@@ -320,3 +320,8 @@ to New Year in Japan”. https://www.nippon.com/en/articles/-/59039
 
 FIN DEL DOCUMENTO
 ```
+
+## CONFIRMADO POR OTOOSAN (26-dic-2026)
+- La mamá japonesa fue quien tuvo el choque cultural más fuerte: venía de Japón y pasó las fiestas en México.
+- En la cena: ensalada de manzana y betabel, la preferida de la abuela mexicana; ponche.
+- Los años con poco dinero, la cena era solo espagueti o sándwiches.
