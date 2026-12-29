@@ -118,6 +118,10 @@
   video que mandó (solo caché `el-m-*.png`, NO al repo). **Letrero de censura en viñetas: «H. CENSURA»** (no "¡Tsuki, tápate!"):
   franja maciza pegada a un recorte que ya excluye el desnudo; nunca se usan viñetas con desnudos ni sangre.
   Revisar los fondos generados: una silueta bajo una cadena de columpio parecía un ahorcado; se cambió.
+- **Largo 07 (Navidad en el anime, 29-dic): GUION EN BORRADOR, esperando aprobación** (`guiones/largos/07-navidad-anime/`). Yami +
+  Tsuki. **El canon está en la rama `proyecto-meta-videos-largos`: `biblia/biblia-maestra-gemelas.md` (manda sobre todo) y
+  `biblia/fiestas-mexico-japon.md`** → leerlas antes de cada guion (`git show origin/proyecto-meta-videos-largos:biblia/...`). Yami
+  interrumpe y Tsuki responde seca; no inventar anécdotas (la §7 de fiestas son propuestas).
 - Reels de **60 s o menos**, gancho en el segundo 1, idealmente uno al día **sin horario fijo** (no mencionar horarios en los videos).
   **Calendario interno**: Reels lun/mié/vie a la 1 pm y 8 pm; largo **domingo 7 pm (CDMX) en YouTube**, 8–10 min.
   Los Reels son la base del largo. Largo: entregar guion `.txt` (voz en off la hace el usuario en CapCut), Yami realista, poco lipsync.
