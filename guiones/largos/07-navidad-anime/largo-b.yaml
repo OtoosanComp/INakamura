@@ -1,4 +1,4 @@
-# Video largo 07 — Navidad en el anime (Yami + Tsuki). Render: produccion/largo.py · VERSIÓN B: el tarareo es «Noche de paz» (dominio público)
+# Video largo 07 — Navidad en el anime (Yami + Tsuki). Render: produccion/largo.py
 # Voz: dialogo.py guion.md armar largo07 --nota 11 (Yami 6ERJcnJ8PkTcnAF6w4Rd, Tsuki COANbszvV52xy2i5YDYX), 1 toma.
 # Portadas y fotogramas: a la caché, NO al repo. Fotos navideñas recortadas por encima del escote + chibis de censura.
 id: largo07-navidad-b
@@ -10,7 +10,7 @@ ducking: 1.6
 subs_dinamicos: true
 colores: true
 nota_voz:
-  audio: guiones/largos/07-navidad-anime/tarareo/tsuki-tararea-noche-de-paz-corta.mp3   # plan B: largo-b.yaml
+  audio: guiones/largos/07-navidad-anime/tarareo/tsuki-tararea-noche-de-paz-corta.mp3   # versión B (dominio público)
   img: f_cristal
   texto: "NOTA DE VOZ · TSUKI"
   credito: "Imagen: Sword Art Online, ep. 3 · © Reki Kawahara / SAO Project"
@@ -18,12 +18,16 @@ turnos: turnos.json
 turnos_expr: {4: suspiro, 7: susurrando, 13: carcajada, 23: seria, 25: enojada, 31: sorprendida, 33: tierna, 34: nerviosa, 36: pensativa, 39: sorprendida, 42: suspiro, 47: pensativa, 51: duda, 57: suspiro, 60: tierna, 62: sorprendida, 63: orgullosa, 72: seria, 73: tierna, 74: nerviosa, 76: enojada, 78: risa}
 turnos_irl_yami: [yn_1, i_risa, i_neutral, yn_2, i_burlona, i_sorpresa]
 turnos_irl_tsuki: [tn_1, tn_2, tn_3, ti_neutral]
+turnos_caras:
+  "Aquí entro yo": [tn_1, tn_2, tn_3]
+  "En Japón, no": [tn_2, ti_neutral, tn_1]
 portada_t: 2.0
 
 imagenes:
-  tokio:     {archivo: assets/fondos/n-tokio-luces.jpg}
+  tokio:     {archivo: assets/fondos/n-tokio-luces2.jpg}
+  calle:     {archivo: assets/fondos/n-tokio-luces.jpg}
   pollo:     {archivo: assets/fondos/n-pollo.jpg}
-  pastel:    {archivo: assets/fondos/n-pastel.jpg}
+  pastel:    {archivo: assets/fondos/n-pastel2.jpg}
   bosque:    {archivo: assets/fondos/n-bosque.jpg}
   depa:      {archivo: assets/fondos/n-depa.jpg}
   oso:       {archivo: assets/fondos/n-oso.jpg}
@@ -36,7 +40,7 @@ imagenes:
   nabe:      {archivo: assets/fondos/n-nabe.jpg}
   rosca:     {archivo: assets/fondos/n-rosca.jpg}
   cerebro:   {archivo: assets/fondos/m-cerebro-neon.jpg}
-  tele:      {archivo: assets/fondos/tele-antigua.jpg}
+  tele:      {archivo: assets/fondos/m-tele-opening.jpg}
   naipes:    {archivo: assets/fondos/v-naipes.jpg}
   mensajes:  {archivo: assets/fondos/h-mensajes.jpg}
   aula:      {archivo: assets/fondos/salon-vacio.jpg}
@@ -69,7 +73,7 @@ imagenes:
   p_jjk0:   {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx131573-rpl82vDEDRm6.jpg", nombre: jjk0.jpg, titulo: "JUJUTSU KAISEN 0", ancho: 250}
   p_sao:    {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11757-SxYDUzdr9rh2.jpg", nombre: sao.jpg, titulo: "SWORD ART ONLINE", ancho: 250}
   p_tora:   {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx4224-PXVMBLNwy2aF.jpg", nombre: toradora.jpg, titulo: "TORADORA!", ancho: 250}
-  p_haruhi: {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx7311-9Mfc1YRHwCCW.jpg", nombre: haruhi.jpg, titulo: "HARUHI (2010)", ancho: 250}
+  p_haruhi: {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx7311-9Mfc1YRHwCCW.jpg", nombre: haruhi.jpg, titulo: "HARUHI (2010)", ancho: 170}
   p_tokyo:  {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx759-XSKBju6xutdR.jpg", nombre: tokyo-godfathers.jpg, titulo: "TOKYO GODFATHERS (2003)", ancho: 250}
   # Fotogramas (swordartonline.fandom.com / TVmaze): se bajan a mano a la caché con estos nombres
   f_cristal: {url: "https://swordartonline.fandom.com/wiki/File:SAO_E03f.png", nombre: w-SAO_E03f.png, titulo: "SWORD ART ONLINE · EP. 3 ©", ancho: 440}
@@ -91,7 +95,7 @@ cues:
   - {en: "Hay spoilers de todo", img: depa, tarjeta: "SPOILERS", fuente: "SAO · Toradora! · JJK 0 y manga · Haruhi", dur: 5}
   - {en: "en México la Navidad", img: rosca}
   # 2. Cita / multitud
-  - {seccion: 2, img: mesa, capitulo: "ALLÁ ES CITA,\nAQUÍ ES MULTITUD", numero: "CAPÍTULO 1"}
+  - {seccion: 2, img: mesa, capitulo: "ALLÁ ES CITA,\nAQUÍ ES\nMULTITUD", numero: "CAPÍTULO 1"}
   - {en: "En Japón no", img: tokio, tarjeta: "NAVIDAD EN JAPÓN", fuente: "Noche de pareja · la familia es en Año Nuevo", dur: 8}
   - {en: "Por eso en el anime nadie", img: depa}
   - {en: "Nosotras tenemos las dos", img: tokio, cosplay: c_abrazo, lado_cosplay: izq, inclina: -4, dur_cosplay: 5, alto_cosplay: 300}
@@ -101,7 +105,7 @@ cues:
   - {seccion: 3, img: pollo, capitulo: "EL POLLO Y EL\nPASTEL CRUEL", numero: "CAPÍTULO 2"}
   - {en: "Es publicidad", img: tele, tarjeta: "JAPÓN, 1974", fuente: "«Kentucky para Navidad» · CNN", dur: 8}
   - {en: "Al que se confía", img: pollo}
-  - {en: "La marca cuenta", img: tokio, tarjeta: "VERSIÓN 1", fuente: "Un extranjero sin pavo (la empresa)", dur: 6}
+  - {en: "La marca cuenta", img: calle, tarjeta: "VERSIÓN 1", fuente: "Un extranjero sin pavo (la empresa)", dur: 6}
   - {en: "Pero el gerente", img: tele, tarjeta: "VERSIÓN 2", fuente: "El gerente que mintió en la tele (sin comprobar)", dur: 9}
   - {en: "El postre es menos", img: pastel}
   - {en: "Pues en los años ochenta", tarjeta: "«PASTEL DE NAVIDAD»", fuente: "Apodo cruel de los 80 · hoy en desuso", dur: 8}
@@ -127,20 +131,20 @@ cues:
   - {en: "Y esa noche se queda", img: depa}
   - {en: "Es Ryuuji", img: oso, portada: p_tora, lado_portada: izq, dur_portada: 7, tarjeta: "RYUUJI, VESTIDO DE OSO", fuente: "Toradora!, ep. 19", dur: 6}
   - {en: "lo manda de regreso", img: depa}
-  - {en: "Y sale corriendo", img: tokio, sticker: s_llora, lado: izq}
+  - {en: "Y sale corriendo", img: calle, sticker: s_llora, lado: izq}
   # 6. Gojo
   - {seccion: 6, img: shinjuku, capitulo: "GOJO Y LA\nFECHA MALDITA", numero: "CASO 3"}
   - {en: "para soltar mil maldiciones", portada: p_jjk0, lado_portada: izq, dur_portada: 7, tarjeta: "24 DE DICIEMBRE", fuente: "Shinjuku y Kioto · mil maldiciones cada uno", dur: 7}
   - {en: "Pero lo que a mí", img: callejon, cosplay: c_sukuna, lado_cosplay: izq, inclina: -4, dur_cosplay: 6, alto_cosplay: 420}
   - {en: "Y da su razón", img: silla, tarjeta: "UNA SOLA FECHA", fuente: "Jujutsu Kaisen, manga, cap. 221", dur: 7}
   # 7. Expectativa
-  - {seccion: 7, img: cerebro, capitulo: "POR QUÉ DUELE MÁS\nCON LUCECITAS", numero: "CAPÍTULO 3"}
+  - {seccion: 7, img: cerebro, capitulo: "¿POR QUÉ\nDUELE MÁS CON\nLUCECITAS?", numero: "CAPÍTULO 3"}
   - {en: "La psicóloga Barbara", img: naipes, tarjeta: "BARBARA MELLERS", fuente: "Psychological Science, 1997", dur: 7}
   - {en: "Es la misma pérdida", tarjeta: "GOLPE − EXPECTATIVA", fuente: "La sorpresa lo hace más fuerte", dur: 6}
   - {en: "Las luces la nieve", img: tokio}
   - {en: "Uno que llora junto", img: depa}
   # 8. Bastian
-  - {seccion: 8, img: mensajes, capitulo: "SENTIRTE MAL POR\nSENTIRTE MAL", numero: "CAPÍTULO 4"}
+  - {seccion: 8, img: mensajes, capitulo: "SENTIRTE MAL\nPOR SENTIRTE\nMAL", numero: "CAPÍTULO 4"}
   - {en: "Todo diciembre repite", img: tokio, tarjeta: "«SÉ FELIZ»", dur: 4}
   - {en: "Un equipo dirigido", img: cerebro, tarjeta: "BROCK BASTIAN", fuente: "Emotion, 2012 · Australia y Japón", dur: 9}
   - {en: "Ya no cargas solo", img: silla, tarjeta: "TRISTEZA + CULPA", dur: 6}
@@ -153,7 +157,7 @@ cues:
   - {en: "En La desaparición", portada: p_haruhi, lado_portada: der, dur_portada: 8}
   - {en: "Una fiesta de Navidad", img: nabe}
   - {en: "Y una joya", img: callejon, portada: p_tokyo, lado_portada: izq, dur_portada: 8}
-  - {en: "Y son la familia", img: tokio}
+  - {en: "Y son la familia", img: calle}
   # 10. Espagueti
   - {seccion: 10, img: espagueti, capitulo: "EL ESPAGUETI", numero: "CAPÍTULO 6"}
   - {en: "O sándwiches", tarjeta: "ESPAGUETI O SÁNDWICHES", fuente: "Los años en que no alcanzaba", dur: 5}
