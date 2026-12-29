@@ -75,6 +75,12 @@ imagenes:
   c_kiritof: {archivo: personajes/gemelas/cosplay/navidad-cuerpo-kirito.jpg}
   c_espadaf: {archivo: personajes/gemelas/cosplay/navidad-cuerpo-espada.jpg}
   c_parejaf: {archivo: personajes/gemelas/cosplay/navidad-cuerpo-pareja.jpg}
+  c_haruhi: {archivo: personajes/gemelas/cosplay/navidad-yami-haruhi.jpg}
+  c_nagato: {archivo: personajes/gemelas/cosplay/navidad-tsuki-nagato.jpg}
+  c_jjk1: {archivo: personajes/gemelas/cosplay/navidad-gojo-yuji.jpg}
+  c_jjk2: {archivo: personajes/gemelas/cosplay/navidad-gojo-yuji-2.jpg}
+  c_gojo1: {archivo: personajes/gemelas/cosplay/navidad-tsuki-gojo-lentes.jpg}
+  c_gojo2: {archivo: personajes/gemelas/cosplay/navidad-tsuki-gojo-silla.jpg}
   c_sukuna:   {archivo: personajes/gemelas/cosplay/tsuki-sukuna-cara.jpg}
   p_jjk0:   {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx131573-rpl82vDEDRm6.jpg", nombre: jjk0.jpg, titulo: "JUJUTSU KAISEN 0", ancho: 290}
   p_jjk0h:  {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx131573-rpl82vDEDRm6.jpg", nombre: jjk0.jpg, titulo: "JUJUTSU KAISEN 0", ancho: 250}
@@ -145,8 +151,12 @@ cues:
   # 6. Gojo
   - {seccion: 6, img: shinjuku, capitulo: "GOJO Y LA\nFECHA MALDITA", numero: "CASO 3"}
   - {en: "para soltar mil maldiciones", portada: p_jjk0, lado_portada: izq, dur_portada: 7, tarjeta: "24 DE DICIEMBRE", fuente: "Shinjuku y Kioto · mil maldiciones cada uno", dur: 7}
+  - {en: "Satoru Gojo Su mejor", cosplay: c_gojo1, lado_cosplay: izq, inclina: -2, dur_cosplay: 3.2, alto_cosplay: 600}
+  - {en: "La película se estrenó", cosplay: c_jjk1, lado_cosplay: der, inclina: 2, dur_cosplay: 5, alto_cosplay: 390}
   - {en: "Pero lo que a mí", img: callejon, cosplay: c_sukuna, lado_cosplay: izq, inclina: -4, dur_cosplay: 6, alto_cosplay: 420}
+  - {en: "a Gojo le toca", cosplay: c_gojo2, lado_cosplay: izq, inclina: 2, dur_cosplay: 5, alto_cosplay: 600}
   - {en: "Y da su razón", img: silla, tarjeta: "UNA SOLA FECHA", fuente: "Jujutsu Kaisen, manga, cap. 221", dur: 7}
+  - {en: "Así como quien no", cosplay: c_jjk2, lado_cosplay: der, inclina: -2, dur_cosplay: 2.8, alto_cosplay: 390}
   # 7. Expectativa
   - {seccion: 7, img: cerebro, capitulo: "¿POR QUÉ\nDUELE MÁS CON\nLUCECITAS?", numero: "CAPÍTULO 3"}
   - {en: "La psicóloga Barbara", img: naipes, tarjeta: "BARBARA MELLERS", fuente: "Psychological Science, 1997", dur: 7}
@@ -165,7 +175,8 @@ cues:
   - {seccion: 9, img: nabe, capitulo: "LAS QUE SÍ\nSALEN BIEN", numero: "CAPÍTULO 5"}
   - {en: "Iba a decirlo yo", cosplay: c_gemelas3, lado_cosplay: izq, inclina: -3, dur_cosplay: 3, alto_cosplay: 330}
   - {en: "En La desaparición", portada: p_haruhi, lado_portada: der, dur_portada: 8}
-  - {en: "Una fiesta de Navidad", img: nabe}
+  - {en: "Kyon despierta", cosplay: c_nagato, lado_cosplay: der, inclina: 2, dur_cosplay: 7, alto_cosplay: 540}
+  - {en: "Una fiesta de Navidad", img: nabe, cosplay: c_haruhi, lado_cosplay: der, inclina: -3, dur_cosplay: 5.3, alto_cosplay: 480}
   - {en: "Y una joya", img: callejon, portada: p_tokyo, lado_portada: izq, dur_portada: 8}
   - {en: "Y son la familia", img: calle}
   # 10. Espagueti
