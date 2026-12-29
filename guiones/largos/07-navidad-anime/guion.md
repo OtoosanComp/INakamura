@@ -48,18 +48,19 @@ YAMI: Pero fíjate en lo que eso le hace a la fecha. Si la Navidad es la noche p
 
 ## 4. El regalo de Sachi
 
-YAMI: Caso número uno: [Sword Art Online|sord art onláin], episodio tres. Kirito se une a un grupo de jugadores y les oculta algo: que su nivel es mucho más alto. Ahí conoce a Sachi, una chica que tiene muchísimo miedo de morir. Él le promete que no va a pasar.
+YAMI: Caso número uno:
+
+NOTA: tarareo
+
+TSUKI: ¿Dolió, cierto? Eso fue de Sachi… para Kirito.
+YAMI: [Sword Art Online|sord art onláin], episodio tres. Kirito se une a un grupo de jugadores y les oculta algo: que su nivel es mucho más alto. Ahí conoce a Sachi, una chica que tiene muchísimo miedo de morir. Él le promete que no va a pasar.
 TSUKI: Y pasa.
 YAMI: Meses después se corre el rumor de que un jefe navideño suelta un objeto que revive a los muertos. Kirito va por él solo, en Nochebuena. Lo derrota. Lo consigue. Y lee la letra chiquita: solo funciona en los diez segundos después de la muerte.
 TSUKI: Aquí entro yo, porque lo que sigue es sonido. En Navidad se abre un mensaje que Sachi dejó grabado antes de morir. Le dice que no fue su culpa. Y como le sobra tiempo de grabación… tararea "Rodolfo el reno".
 YAMI: ¡Rodolfo! ¡La canción más inofensiva del mundo!
 TSUKI: Por eso duele. Si le pones un violín triste, tú ya sabes que toca llorar y te preparas. Con una canción de niños no traes defensas. Es alegre, está viva… y la que canta ya no está.
 YAMI: Hermana, ¿estás bien?
-TSUKI: Es la alergia. Y todavía me sobra tiempo de grabación.
-
-NOTA: tarareo
-
-TSUKI: ¿Dolió, cierto? Eso fue de Sachi… para Kirito.
+TSUKI: Es la alergia.
 
 ## 5. El oso de Taiga
 
@@ -130,8 +131,7 @@ TSUKI: Yo, con quien no me esconda el muñequito.
 - **«Le sobra tiempo de grabación»:** lo dice Sachi en el doblaje latino (audio que mandó Otoosan, 29-dic; no se sube ni se usa).
 - **Tarareo de Tsuki (decisión de Otoosan, 29-dic):** `tarareo/tsuki-tararea-como-sachi.mp3` (17.7 s), mismas notas y pulso que Sachi.
   La melodía de «Rodolfo» tiene dueño (St. Nicholas Music): puede haber reclamo de ingresos; él lo acepta y, si pasa, se modifica.
-  **Plan B listo:** versión corta (8.6 s) o `tsuki-tararea-noche-de-paz.mp3`. Al armar: insertar tras «me sobra tiempo de
-  grabación», música de fondo en cero, y exportar también la versión con el plan B. Subir primero en PRIVADO y ver «Comprobaciones».
+  **Plan B listo:** versión corta (8.6 s) o `tsuki-tararea-noche-de-paz.mp3`. Va justo después de «Caso número uno» (corte total, 0.7 s de silencio), música de fondo en cero, y exportar también la versión con el plan B. Subir primero en PRIVADO y ver «Comprobaciones».
 - **Toradora!:** ep. 19, «Christmas Eve Festival» (12-feb-2009): Taiga espera a Santa; Ryuuji llega disfrazado de oso con traje de
   Santa; ella lo manda de vuelta con Minori y luego llora y grita su nombre (Wikipedia, lista de episodios).
   Fuera: «descalza a la nieve» (guion original): ninguna fuente lo confirma.

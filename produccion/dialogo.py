@@ -68,6 +68,36 @@ def textos(md):
         print(f"{v}-parte{p}: {len(t)} caracteres")
 
 
+def segmentos(txt, grupo):
+    """[(línea del guion o None, texto)] en el orden en que se GRABÓ. Así, con la voz ya generada, el guion puede cambiar
+    de orden una línea, partirla en dos o quitarle un pedazo sin volver a gastar créditos."""
+    if not txt.exists():
+        return [(x, x["texto"]) for x in grupo]
+    quedan = [(x, MARCA.sub(lambda m: m.group(2), x["texto"])) for x in grupo]
+    out = []
+    for linea in txt.read_text(encoding="utf-8").splitlines():
+        exacta = next((q for q in quedan if q[1] == linea), None)
+        if exacta:
+            out.append(exacta)
+            quedan.remove(exacta)
+            continue
+        dentro = sorted((linea.find(q[1]), k) for k, q in enumerate(quedan) if len(q[1]) > 8 and q[1] in linea)
+        usados, pos = [], 0
+        for i, k in dentro:
+            if linea[pos:i].strip():
+                out.append((None, linea[pos:i].strip()))
+            out.append(quedan[k])
+            usados.append(quedan[k])
+            pos = i + len(quedan[k][1])
+        if linea[pos:].strip():
+            out.append((None, linea[pos:].strip()))
+        for q in usados:
+            quedan.remove(q)
+    if quedan:
+        raise SystemExit("Sin grabar: " + " | ".join(q[1] for q in quedan))
+    return out
+
+
 def armar(md, ident):
     todas = lineas(md)
     ls = partes(md)
@@ -77,8 +107,10 @@ def armar(md, ident):
     for clave in sorted({(x["voz"], x["parte"]) for x in ls}):
         grupo = [x for x in ls if (x["voz"], x["parte"]) == clave]
         ruta = VOCES / f"{ident}-{clave[0]}-parte{clave[1]}.mp3"
-        for x, c in zip(grupo, cortes_parte(ruta, [x["texto"] for x in grupo])):
-            cortes[id(x)] = (ruta, *c)
+        segs = segmentos(Path(md).parent / "partes-voz" / f"{clave[0]}-parte{clave[1]}.txt", grupo)
+        for (x, _), c in zip(segs, cortes_parte(ruta, [t for _, t in segs])):
+            if x is not None:
+                cortes[id(x)] = (ruta, *c)
     sil = {}
     for nombre, dur in (("misma", PAUSA_MISMA), ("cambio", PAUSA_CAMBIO)):
         sil[nombre] = tmp / f"pausa-{nombre}.wav"

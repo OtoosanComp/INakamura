@@ -1,4 +1,4 @@
-VIDEO LARGO 07 — YouTube · 10:57 con el outro (pasa de 8 min → anuncios a mitad)
+VIDEO LARGO 07 — YouTube · 10:54 con el outro (pasa de 8 min → anuncios a mitad)
 Cuándo: 30 o 31 de diciembre; a más tardar antes del 6 de enero (rosca).
 
 TÍTULO (elige uno, < 70 caracteres)
@@ -29,15 +29,15 @@ CAPÍTULOS
 0:00 El día más peligroso del anime
 0:33 Yami y Tsuki
 1:00 Allá es cita, aquí es multitud
-1:59 El pollo y el pastel cruel
-3:30 El regalo de Sachi (SAO)
-4:59 El oso de Taiga (Toradora!)
-5:51 Gojo y la fecha maldita
-6:37 Por qué duele más con lucecitas
-7:27 Sentirte mal por sentirte mal
-8:34 Las que sí salen bien
-9:26 El espagueti
-10:17 ¿Y tú?
+2:00 El pollo y el pastel cruel
+3:31 El regalo de Sachi (SAO)
+4:56 El oso de Taiga (Toradora!)
+5:48 Gojo y la fecha maldita
+6:34 Por qué duele más con lucecitas
+7:24 Sentirte mal por sentirte mal
+8:31 Las que sí salen bien
+9:23 El espagueti
+10:13 ¿Y tú?
 
 FUENTES
 - Sword Art Online, ep. 3: https://swordartonline.fandom.com/wiki/Sword_Art_Online_Episode_03
@@ -54,7 +54,7 @@ Contenido informativo, no es consejo médico. Si la tristeza no se va, habla con
 (en México, Línea de la Vida: 800 911 2000, gratis, 24 horas).
 
 🎵 Música de fondo: «Yule of Shadows», canción original de Otoosantales.
-La nota de voz del minuto 4:44 es un tarareo de Tsuki en homenaje a Sachi; no es audio del anime.
+La nota de voz del minuto 3:33 es un tarareo de Tsuki en homenaje a Sachi; no es audio del anime.
 Yami I. Nakamura y Tsuki son creadoras virtuales: imagen y voz generadas con IA. Guion e investigación propios.
 Portadas y fotogramas © de sus respectivos autores; se muestran solo como referencia (uso de comentario).
 
@@ -70,7 +70,7 @@ COMENTARIO FIJADO
 
 AL SUBIRLO
 - Archivos: largo07-navidad_subtitulado.mp4 (principal) y largo07-navidad_VERSION-B-noche-de-paz.mp4 (repuesto).
-- Primero en PRIVADO: espera las «Comprobaciones». Si reclaman el tarareo (4:44–4:53), sube la versión B (con «Noche de paz»)
+- Primero en PRIVADO: espera las «Comprobaciones». Si reclaman el tarareo (3:33–3:42), sube la versión B (con «Noche de paz»)
   o recorta ese pedazo en el editor de YouTube: no afecta al resto del video.
 - Marca «contenido alterado o sintético» (imagen y voz con IA). No es para niños.
 - Sube el archivo de subtítulos .es-419.srt.

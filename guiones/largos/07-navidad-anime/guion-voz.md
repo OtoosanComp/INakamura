@@ -40,15 +40,16 @@ Pero fíjate en lo que eso le hace a la fecha. Si la Navidad es la noche para es
 
 ## 4. El regalo de Sachi
 
-Caso número uno: [Sword Art Online|sord art onláin], episodio tres. Kirito se une a un grupo de jugadores y les oculta algo: que su nivel es mucho más alto. Ahí conoce a Sachi, una chica que tiene muchísimo miedo de morir. Él le promete que no va a pasar.
+Caso número uno:
+¿Dolió, cierto? Eso fue de Sachi… para Kirito.
+[Sword Art Online|sord art onláin], episodio tres. Kirito se une a un grupo de jugadores y les oculta algo: que su nivel es mucho más alto. Ahí conoce a Sachi, una chica que tiene muchísimo miedo de morir. Él le promete que no va a pasar.
 Y pasa.
 Meses después se corre el rumor de que un jefe navideño suelta un objeto que revive a los muertos. Kirito va por él solo, en Nochebuena. Lo derrota. Lo consigue. Y lee la letra chiquita: solo funciona en los diez segundos después de la muerte.
 Aquí entro yo, porque lo que sigue es sonido. En Navidad se abre un mensaje que Sachi dejó grabado antes de morir. Le dice que no fue su culpa. Y como le sobra tiempo de grabación… tararea "Rodolfo el reno".
 ¡Rodolfo! ¡La canción más inofensiva del mundo!
 Por eso duele. Si le pones un violín triste, tú ya sabes que toca llorar y te preparas. Con una canción de niños no traes defensas. Es alegre, está viva… y la que canta ya no está.
 Hermana, ¿estás bien?
-Es la alergia. Y todavía me sobra tiempo de grabación.
-¿Dolió, cierto? Eso fue de Sachi… para Kirito.
+Es la alergia.
 
 ## 5. El oso de Taiga
 

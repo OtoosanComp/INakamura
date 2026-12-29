@@ -82,6 +82,32 @@ def palabras(ruta):
     return [(w.word.strip(), w.start, w.end) for s in segs for w in (s.words or [])]
 
 
+_onda = {}
+
+
+def _silencio(ruta, a, b):
+    """Centro del silencio REAL entre dos frases. Whisper marca el final de la palabra hasta 0.3 s antes: cortar a la mitad
+    de sus tiempos se comía el final de la frase (largo 07: «eran dos minutos», «Y pasa»)."""
+    if ruta not in _onda:
+        x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(ruta), "-ac", "1", "-ar", "16000", "-f",
+                                          "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
+        x = x[:len(x) // 160 * 160].reshape(-1, 160)
+        _onda[ruta] = 20 * np.log10(np.sqrt((x ** 2).mean(1)) + 1e-6)   # dB cada 10 ms
+    e = _onda[ruta]
+    i0, i1 = max(int((min(a, b) - 0.1) * 100), 0), min(int((max(a, b) + 0.6) * 100), len(e))
+    mejor, ini = (0, None), None
+    for i in range(i0, i1 + 1):
+        if i < i1 and e[i] < -48:
+            ini = i if ini is None else ini
+        elif ini is not None:
+            mejor = max(mejor, (i - ini, ini), key=lambda r: r[0])
+            ini = None
+    if mejor[0] < 8:
+        print(f"OJO: sin silencio claro en {Path(ruta).name} cerca de {a:.2f} s")
+        return (a + b) / 2
+    return (mejor[1] + mejor[0] / 2) / 100
+
+
 def cortes_parte(ruta, parrafos):
     """Tiempos (ini, fin) de cada párrafo dentro de una parte de voz nueva, cortando a la mitad de los silencios."""
     oidas = palabras(ruta)
@@ -102,7 +128,7 @@ def cortes_parte(ruta, parrafos):
         a, b = t.get(i, [None, None])[1], t.get(i + 1, [None, None])[0]
         if a is None or b is None:
             raise SystemExit(f"No pude ubicar el párrafo {i} o {i + 1} de {ruta.name}")
-        lim.append((a + b) / 2)
+        lim.append(_silencio(ruta, a, b))
     lim.append(total)
     return list(zip(lim, lim[1:]))
 

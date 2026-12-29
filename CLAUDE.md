@@ -118,14 +118,17 @@
   video que mandó (solo caché `el-m-*.png`, NO al repo). **Letrero de censura en viñetas: «H. CENSURA»** (no "¡Tsuki, tápate!"):
   franja maciza pegada a un recorte que ya excluye el desnudo; nunca se usan viñetas con desnudos ni sangre.
   Revisar los fondos generados: una silueta bajo una cadena de columpio parecía un ahorcado; se cambió.
-- **Largo 07 (Navidad en el anime, 29-dic): ARMADO** (`guiones/largos/07-navidad-anime/`, 10:57 con outro). Yami + Tsuki. **El canon está en la
+- **Largo 07 (Navidad en el anime, 29-dic): ARMADO** (`guiones/largos/07-navidad-anime/`, 10:54 con outro). Yami + Tsuki. **El canon está en la
   rama `proyecto-meta-videos-largos`: `biblia/biblia-maestra-gemelas.md` (manda sobre todo) y `biblia/fiestas-mexico-japon.md`** → leerlas antes
   de cada guion (`git show origin/proyecto-meta-videos-largos:biblia/...`). Yami interrumpe y Tsuki responde seca; no inventar anécdotas (§7 = propuestas).
-  **Nota de voz** (nuevo en `largo.py`): línea `NOTA: tarareo` en el guion + `dialogo.py ... armar <id> --nota 11` deja el hueco, y `nota_voz: {audio, img,
+  **Nota de voz** (nuevo en `largo.py`): línea `NOTA: tarareo` en el guion + `dialogo.py ... armar <id> --nota 10` deja el hueco, y `nota_voz: {audio, img,
   texto, credito}` pone la escena difuminada a pantalla completa, la línea que sigue la voz, sonido de radio y la música en cero.
   El tarareo es la melodía de «Rodolfo» (decisión del usuario; puede haber reclamo) → `largo-b.yaml` = versión con «Noche de paz». `tarareo/tararear_sachi.py`
   afina el «mmm» de Tsuki. Chibi nuevo: `personajes/tsuki/chibi/no-ensenes-de-mas.png` («Yami, ¡no enseñes de más!»); el de Yami sigue siendo «Tsuki, tápate».
   Las fotos navideñas se recortan por encima del escote ANTES de poner el chibi. Música: «Yule of Shadows» (del usuario) a -33.
+  **v2 (notas del usuario):** el tarareo va AL ABRIR el caso 1: «Caso número uno» → corte total a negro y silencio (0.7 s, `NOTA_ESPERA`) → tarareo →
+  «¿Dolió, cierto?…» → la historia. Los cortes de voz ahora caen en el silencio REAL (`montaje._silencio`; antes se comían finales de frase) y
+  `dialogo.py armar` acepta reordenar, partir o recortar líneas ya grabadas (sigue el orden de `partes-voz/`) sin gastar créditos.
   El choque cultural de mamá se cuenta aquí; el r33 NO se subió: el Reel debe salir cortado de este largo.
 - Reels de **60 s o menos**, gancho en el segundo 1, idealmente uno al día **sin horario fijo** (no mencionar horarios en los videos).
   **Calendario interno**: Reels lun/mié/vie a la 1 pm y 8 pm; largo **domingo 7 pm (CDMX) en YouTube**, 8–10 min.

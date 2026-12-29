@@ -1,5 +1,5 @@
 # Video largo 07 — Navidad en el anime (Yami + Tsuki). Render: produccion/largo.py
-# Voz: dialogo.py guion.md armar largo07 --nota 11 (Yami 6ERJcnJ8PkTcnAF6w4Rd, Tsuki COANbszvV52xy2i5YDYX), 1 toma.
+# Voz: dialogo.py guion.md armar largo07 --nota 10 (Yami 6ERJcnJ8PkTcnAF6w4Rd, Tsuki COANbszvV52xy2i5YDYX), 1 toma.
 # Portadas y fotogramas: a la caché, NO al repo. Fotos navideñas recortadas por encima del escote + chibis de censura.
 id: largo07-navidad-b
 guion: guion-voz.md
@@ -15,7 +15,7 @@ nota_voz:
   texto: "NOTA DE VOZ · TSUKI"
   credito: "Imagen: Sword Art Online, ep. 3 · © Reki Kawahara / SAO Project"
 turnos: turnos.json
-turnos_expr: {4: suspiro, 7: susurrando, 13: carcajada, 23: seria, 25: enojada, 31: sorprendida, 33: tierna, 34: nerviosa, 36: pensativa, 39: sorprendida, 42: suspiro, 47: pensativa, 51: duda, 57: suspiro, 60: tierna, 62: sorprendida, 63: orgullosa, 72: seria, 73: tierna, 74: nerviosa, 76: enojada, 78: risa}
+turnos_expr: {4: suspiro, 7: susurrando, 13: carcajada, 23: seria, 25: enojada, 29: pensativa, 34: sorprendida, 36: tierna, 37: nerviosa, 40: sorprendida, 43: suspiro, 48: pensativa, 52: duda, 58: suspiro, 61: tierna, 63: sorprendida, 64: orgullosa, 73: seria, 74: tierna, 75: nerviosa, 77: enojada, 79: risa}
 turnos_irl_yami: [yn_1, i_risa, i_neutral, yn_2, i_burlona, i_sorpresa]
 turnos_irl_tsuki: [tn_1, tn_2, tn_3, ti_neutral]
 turnos_caras:
@@ -115,6 +115,8 @@ cues:
   - {en: "Se siente como un examen", img: aula, tarjeta: "LA NOCHE COMO EXAMEN", dur: 6}
   # 4. Sachi
   - {seccion: 4, img: bosque, capitulo: "EL REGALO\nDE SACHI", numero: "CASO 1"}
+  - {en: "Eso fue de Sachi", img: regalo, tarjeta: "DE SACHI, PARA KIRITO", dur: 2.8}
+  - {en: "episodio tres", img: bosque, tarjeta: "SWORD ART ONLINE", fuente: "Episodio 3", dur: 4}
   - {en: "Kirito se une", portada: f_gremio, lado_portada: izq, dur_portada: 6.5}
   - {en: "Él le promete", img: regalo}
   - {en: "Meses después se corre", img: bosque, portada: f_jefe, lado_portada: izq, dur_portada: 7}
@@ -123,7 +125,6 @@ cues:
   - {en: "Por eso duele", img: depa}
   - {en: "Con una canción de niños", tarjeta: "ALEGRE ≠ INOFENSIVA", fuente: "No traes las defensas puestas", dur: 7}
   - {en: "Hermana estás bien", img: silla}
-  - {en: "Eso fue de Sachi", img: regalo, tarjeta: "DE SACHI, PARA KIRITO", fuente: "Sword Art Online, ep. 3", dur: 4}
   # 5. Taiga
   - {seccion: 5, img: oso, capitulo: "EL OSO\nDE TAIGA", numero: "CASO 2"}
   - {en: "Taiga la chica más brava", portada: f_taiga, lado_portada: izq, dur_portada: 6}
