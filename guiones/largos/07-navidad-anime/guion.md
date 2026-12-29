@@ -51,7 +51,7 @@ YAMI: Pero fíjate en lo que eso le hace a la fecha. Si la Navidad es la noche p
 YAMI: Caso número uno: [Sword Art Online|sord art onláin], episodio tres. Kirito se une a un grupo de jugadores y les oculta algo: que su nivel es mucho más alto. Ahí conoce a Sachi, una chica que tiene muchísimo miedo de morir. Él le promete que no va a pasar.
 TSUKI: Y pasa.
 YAMI: Meses después se corre el rumor de que un jefe navideño suelta un objeto que revive a los muertos. Kirito va por él solo, en Nochebuena. Lo derrota. Lo consigue. Y lee la letra chiquita: solo funciona en los diez segundos después de la muerte.
-TSUKI: Aquí entro yo, porque lo que sigue es sonido. En Navidad se abre un mensaje que Sachi dejó grabado antes de morir. Le dice que no fue su culpa. Y para despedirse… tararea "Rodolfo el reno".
+TSUKI: Aquí entro yo, porque lo que sigue es sonido. En Navidad se abre un mensaje que Sachi dejó grabado antes de morir. Le dice que no fue su culpa. Y como le sobra tiempo de grabación… tararea "Rodolfo el reno".
 YAMI: ¡Rodolfo! ¡La canción más inofensiva del mundo!
 TSUKI: Por eso duele. Si le pones un violín triste, tú ya sabes que toca llorar y te preparas. Con una canción de niños no traes defensas. Es alegre, está viva… y la que canta ya no está.
 YAMI: Hermana, ¿estás bien?
@@ -123,6 +123,9 @@ TSUKI: Yo, con quien no me esconda el muñequito.
 ## Verificación
 - **SAO:** ep. 3; jefe «Nicholas the Renegade», 24-dic; la piedra solo sirve en los 10 s tras la muerte; mensaje grabado de Sachi
   que llega en Navidad y termina con «Rudolph the Red-Nosed Reindeer» (Sword Art Online Wiki, «Episode 03» y «Sachi»).
+- **«Le sobra tiempo de grabación»:** lo dice Sachi en el doblaje latino (audio que mandó Otoosan, 29-dic; no se sube ni se usa).
+- **Tarareo de Tsuki:** prueba en `tarareo/` con «Noche de paz» (Gruber, 1818, dominio público). NO «Rodolfo» (St. Nicholas Music):
+  aunque la tararee Tsuki, la melodía tiene dueño. Otoosan tiene una idea para meterlo: esperar a que la cuente.
 - **Toradora!:** ep. 19, «Christmas Eve Festival» (12-feb-2009): Taiga espera a Santa; Ryuuji llega disfrazado de oso con traje de
   Santa; ella lo manda de vuelta con Minori y luego llora y grita su nombre (Wikipedia, lista de episodios).
   Fuera: «descalza a la nieve» (guion original): ninguna fuente lo confirma.
