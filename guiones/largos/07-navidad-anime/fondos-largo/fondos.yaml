@@ -1,0 +1,25 @@
+# Fondos del largo 07 (Navidad en el anime). 16:9, solo escenarios y objetos, sin personajes ni marcas.
+formato: horizontal
+escalar: false
+estilo: >-
+  anime background art, scenery, cinematic lighting, warm christmas lights, highly detailed, masterpiece, best quality, no humans
+negativo: >-
+  nsfw, text, letters, words, watermark, signature, logo, lowres, deformed, 1girl, 1boy, man, woman, person, human,
+  face, hands, people, figure, character, silhouette, crowd, blood
+fondos:
+  - {id: n-tokio-luces, semilla: 701, prompt: "tokyo shopping street at night with blue and gold christmas illumination on bare trees, falling snow, wet reflections on the pavement, empty street, wide shot"}
+  - {id: n-pollo, semilla: 702, prompt: "still life of a plain red and white striped paper bucket full of crispy fried chicken on a wooden table, small christmas tree and candles, cozy room"}
+  - {id: n-pastel, semilla: 703, prompt: "still life of a japanese strawberry shortcake with white whipped cream and strawberries on a plate, christmas decorations, bokeh lights, dark background"}
+  - {id: n-bosque, semilla: 704, prompt: "a huge lonely fir tree in a snowy forest at night, fantasy game world, blue moonlight, falling snow, glowing particles, wide shot"}
+  - {id: n-depa, semilla: 705, prompt: "small dark japanese apartment living room at night, small decorated christmas tree glowing, window with snow outside, empty, lonely, warm light"}
+  - {id: n-oso, semilla: 706, prompt: "a brown teddy bear plush toy wearing a red santa hat sitting next to gift boxes under a christmas tree, warm light"}
+  - {id: n-shinjuku, semilla: 707, prompt: "shinjuku skyscrapers street at night, ominous dark purple sky, heavy snow, neon signs, empty road, wide shot"}
+  - {id: n-mesa, semilla: 708, prompt: "mexican christmas dinner table in a cozy house, clay mugs of hot fruit punch, bowl of purple beet salad, tamales, poinsettia flowers, papel picado, string lights"}
+  - {id: n-espagueti, semilla: 709, prompt: "still life of a big plate of spaghetti with tomato sauce on a humble wooden kitchen table, clay mugs with steam, christmas string lights, cozy"}
+  - {id: n-silla, semilla: 710, prompt: "a christmas dinner table with one empty wooden chair, candles, window with snow, melancholic warm light"}
+  - {id: n-regalo, semilla: 711, prompt: "a single small gift box with a red ribbon on snow at night, glowing christmas lights bokeh"}
+  - {id: n-callejon, semilla: 712, prompt: "tokyo back alley at night in snow, cardboard boxes, vending machine glow, distant christmas lights, empty"}
+  - {id: n-nabe, semilla: 713, prompt: "japanese hot pot nabe steaming on a table in a school club room decorated with paper chains and a small christmas tree, afternoon, cozy"}
+  - {id: n-rosca, semilla: 714, prompt: "still life of a mexican rosca de reyes, oval ring sweet bread with colorful candied fruit strips and sugar, on a wooden table, cup of hot chocolate, warm light"}
+  - {id: n-tokio-luces2, semilla: 731, prompt: "tokyo night avenue lined with trees fully wrapped in thousands of tiny golden christmas lights, omotesando illumination, modern glass buildings, falling snow, wet pavement reflections, empty road, wide shot"}
+  - {id: n-pastel2, semilla: 733, prompt: "a round layered sponge cake covered with whipped cream, topped with many red strawberries, on a cake stand, small christmas tree and candles behind, warm bokeh lights, food illustration"}

@@ -208,6 +208,9 @@ def turnos_auto(conf, cues):
     expr = {int(k): v for k, v in (conf.get("turnos_expr") or {}).items()}
     cuenta = {"yami": 0, "tsuki": 0}
     for i, x in enumerate(ts):
+        if x["voz"] == "nota":   # nota de voz a pantalla completa (ver `nota_voz`)
+            cues.append({"t": x["ini"], "t_fin": x["fin"], "nota": True})
+            continue
         if x["fin"] - x["ini"] < 1.2:
             continue
         v = x["voz"]
@@ -896,6 +899,89 @@ def barra_progreso(f, t, total, marcas):
         d.rectangle((x - 1, H - 9, x + 1, H), fill=(255, 255, 255, 200))
 
 
+# ---------------- nota de voz a pantalla completa ----------------
+
+NOTA_ESPERA = 1.2   # silencio antes de que empiece el tarareo
+
+
+def audio_nota(conf, d):
+    """`nota_voz: {audio, img, texto}` → el audio con sonido de grabación de radio (banda angosta, siseo y crujidos)."""
+    import soundfile as sf
+    origen = RAIZ / conf["nota_voz"]["audio"]
+    destino = d / f"nota-{origen.stem}.wav"
+    if not destino.exists() or destino.stat().st_mtime < origen.stat().st_mtime:
+        crudo = d / f"nota-crudo-{origen.stem}.wav"
+        ffmpeg("-i", origen, "-af", "highpass=f=380:p=2,highpass=f=300,lowpass=f=3100:p=2,lowpass=f=3400,"
+               "acompressor=threshold=-24dB:ratio=5:attack=8:release=120,vibrato=f=0.9:d=0.035,volume=6dB,"
+               "loudnorm=I=-19:TP=-4", "-ar", 48000, "-ac", 1, crudo)
+        x, sr = sf.read(str(crudo), dtype="float32")
+        x = np.tanh(x * 1.8) / 1.8
+        n = len(x) + int(1.4 * sr)          # el siseo empieza antes y termina después de la voz
+        r = np.random.default_rng(3)
+        ruido = np.fft.irfft(np.fft.rfft(r.normal(size=n)) * np.interp(
+            np.fft.rfftfreq(n, 1 / sr), [0, 250, 500, 2800, 3600, 24000], [0, 0, 1, 1, 0, 0]), n)
+        y = ruido / ruido.std() * 0.0055
+        for k in r.integers(0, n - 400, int(n / sr * 7)):
+            y[k:k + 200] += r.uniform(0.01, 0.045) * np.exp(-np.arange(200) / 18) * r.choice([-1, 1])
+        m = int(0.12 * sr)
+        y[:m] *= np.linspace(0, 1, m); y[-m:] *= np.linspace(1, 0, m)
+        i = int(0.7 * sr)
+        y[i:i + len(x)] += x
+        sf.write(str(destino), y.astype(np.float32), sr)
+    return destino
+
+
+def _envolvente_nota(conf, d):
+    k = ("env_nota", conf["nota_voz"]["audio"])
+    if k not in _cache:
+        import soundfile as sf
+        x, sr = sf.read(str(audio_nota(conf, d)), dtype="float32")
+        paso = sr // 100
+        e = np.sqrt(np.array([np.mean(x[i:i + paso * 3] ** 2) for i in range(0, len(x) - paso, paso)]))
+        e = np.convolve(np.clip(e - 0.012, 0, None), np.ones(5) / 5, "same")
+        _cache[k] = (e / max(np.percentile(e, 97), 1e-6), len(x) / sr)
+    return _cache[k]
+
+
+def nota_voz(f, c, t, conf, d):
+    """Pantalla completa: la escena difuminada y una línea de lado a lado que se mueve con la voz (nota de voz)."""
+    nv = conf["nota_voz"]
+    a = entrada(t, c["t"], c["t_fin"], 0.7, 0.5)
+    k = ("nota_fondo", nv["img"])
+    if k not in _cache:
+        im = imagen(nv["img"], conf)
+        s = max(W * 1.12 / im.width, H * 1.12 / im.height)
+        im = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS).filter(ImageFilter.GaussianBlur(7))
+        _cache[k] = Image.blend(im, Image.new("RGB", im.size, (6, 6, 18)), 0.4)   # se ve al 60 %
+    p = (t - c["t"]) / (c["t_fin"] - c["t"])
+    im = _cache[k]
+    x0 = int((im.width - W) * (0.2 + 0.6 * p)); y0 = (im.height - H) // 2
+    capa = im.crop((x0, y0, x0 + W, y0 + H)).convert("RGBA")
+    e, dur = _envolvente_nota(conf, d)
+    ta = t - c["t"] - (NOTA_ESPERA - 0.7)
+    xs = np.arange(0, W + 1, 4)
+    ret = np.abs(xs - W / 2) / W * 0.9      # la onda nace en el centro y viaja hacia los lados
+    amp = np.interp(ta - ret, np.arange(len(e)) / 100, e, left=0, right=0)
+    borde = np.clip(1.15 - (np.abs(xs - W / 2) / (W / 2)) ** 2, 0.1, 1)
+    onda = np.sin(xs * 0.045 - t * 9) * 0.6 + np.sin(xs * 0.083 + t * 13) * 0.4
+    ys = H * 0.52 + onda * (3 + 120 * amp * borde)
+    pts = list(zip(xs.tolist(), ys.tolist()))
+    neon = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(neon).line(pts, fill=ROJO_NEON + (255,), width=12, joint="curve")
+    chica = neon.resize((W // 4, H // 4)).filter(ImageFilter.GaussianBlur(4)).resize((W, H))
+    capa.alpha_composite(chica); capa.alpha_composite(chica)
+    dc = ImageDraw.Draw(capa)
+    dc.line(pts, fill=(255, 225, 232, 255), width=4, joint="curve")
+    seg = min(max(ta - 0.7, 0), max(dur - 1.4, 0))
+    if int(t * 2) % 2 == 0:
+        dc.ellipse((60, 58, 80, 78), fill=ROJO_NEON + (255,))
+    dc.text((94, 48), nv.get("texto", "NOTA DE VOZ"), font=f_suave(28), fill=(255, 255, 255, 235))
+    dc.text((W - 170, 48), f"{int(seg // 60)}:{int(seg % 60):02d}", font=f_suave(28), fill=(255, 255, 255, 235))
+    if nv.get("credito"):
+        dc.text((60, H - 52), nv["credito"], font=fuente("SemiBold", 17), fill=(235, 235, 235, 190))
+    f.alpha_composite(con_alfa(capa, a))
+
+
 # ---------------- cuadro ----------------
 
 def cuadro(t, conf, cues, subs, total, d_out=None, palabras=None):
@@ -980,6 +1066,10 @@ def cuadro(t, conf, cues, subs, total, d_out=None, palabras=None):
             gancho(f, c, t)
             if c["t"] > 1.0:          # la pregunta final ya está en grande: sin subtítulo repetido
                 hay_capitulo = True
+    for c in cues:
+        if c.get("nota") and c["t"] <= t < c["t_fin"]:
+            nota_voz(f, c, t, conf, d_out)
+            hay_capitulo = True
     if cred and not hay_capitulo:
         credito(f, cred)
     if not hay_capitulo:
@@ -1088,6 +1178,12 @@ def mezclar_audio(conf, d, cues, total):
         ffmpeg("-i", mn, "-af", f"volume='if(lt(t,{total:.3f}),1,1+({sube:.3f}-1)*min((t-{total:.3f})/0.8,1))':eval=frame",
                tmp)
         tmp.replace(mn)
+    nota = next((c for c in cues if c.get("nota")), None)
+    if nota:   # nota de voz: la música se calla del todo y regresa después de la frase que sigue
+        a, b = nota["t"], nota["t_fin"] + conf["nota_voz"].get("regresa", 2.5)
+        tmp = d / "musica_nota.wav"
+        ffmpeg("-i", mn, "-af", f"volume='1-min(1,max(0,min((t-{a - 1.2:.3f})/1.2,({b + 2.5:.3f}-t)/2.5)))':eval=frame", tmp)
+        tmp.replace(mn)
     fx = d / "efectos.wav"
     capitulos = [0.0] + [c["t"] for c in cues if c.get("capitulo")]
     entradas = [c["t"] for c in cues if c.get("sticker") or c.get("yami") or c.get("irl") or c.get("rebote")]
@@ -1100,6 +1196,13 @@ def mezclar_audio(conf, d, cues, total):
            "[0]asplit=2[v][sc];[1]aformat=channel_layouts=stereo[m];[sc]aformat=channel_layouts=stereo,apad[sc2];"
            f"[m][sc2]sidechaincompress=threshold=0.02:ratio={conf.get('ducking', 4)}:attack=80:release=700:makeup=1[md];"
            "[v][md][2]amix=inputs=3:duration=longest:normalize=0", mezcla)
+    if nota:
+        ms = int((nota["t"] + NOTA_ESPERA - 0.7) * 1000)
+        tmp = d / "mezcla_nota.wav"
+        ffmpeg("-i", mezcla, "-i", audio_nota(conf, d), "-filter_complex",
+               f"[1]adelay={ms}:all=1,aformat=channel_layouts=stereo[n];[0]aformat=channel_layouts=stereo[m];"
+               "[m][n]amix=inputs=2:duration=first:normalize=0", tmp)
+        tmp.replace(mezcla)
     final_a = d / "audio_final.wav"
     normalizar(mezcla, final_a, -14)
     return final_a

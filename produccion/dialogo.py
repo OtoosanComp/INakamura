@@ -17,6 +17,7 @@ from montaje import MARCA, cortes_parte
 VOCES = RAIZ / "assets" / "voces"
 LIMITE = 2900
 PAUSA_MISMA, PAUSA_CAMBIO = 0.28, 0.42
+NOTA_SEG = float(sys.argv[sys.argv.index("--nota") + 1]) if "--nota" in sys.argv else 11.0
 PAUSAS = "--pausas" in sys.argv
 TEMPO = float(sys.argv[sys.argv.index("--tempo") + 1]) if "--tempo" in sys.argv else 1.0   # p. ej. 1.06 (sin cambiar tono)
 if PAUSAS:
@@ -34,6 +35,9 @@ def lineas(md):
         m = re.match(r"^(YAMI|TSUKI): (.*)", l.strip())
         if m and sec:
             out.append({"tipo": "linea", "voz": m.group(1).lower(), "texto": m.group(2).strip()})
+        m = re.match(r"^NOTA: ", l.strip())   # nota de voz (tarareo): aquí solo va el hueco; el audio lo pone largo.py
+        if m and sec:
+            out.append({"tipo": "nota"})
     return out
 
 
@@ -80,6 +84,12 @@ def armar(md, ident):
         sil[nombre] = tmp / f"pausa-{nombre}.wav"
         ffmpeg("-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", dur, sil[nombre])
     piezas, turnos, t, prev = [], [], 0.0, None
+    huecos = {}   # NOTA: → silencio de NOTA_SEG después de la línea anterior
+    k = -1
+    for x in todas:
+        k += x["tipo"] == "linea"
+        if x["tipo"] == "nota":
+            huecos[k] = True
     for k, x in enumerate(ls):
         src, ini, fin = cortes[id(x)]
         out = tmp / f"{k:03d}.wav"
@@ -100,12 +110,20 @@ def armar(md, ident):
         piezas.append(out)
         t += dur
         prev = x["voz"]
+        if k in huecos:
+            h = tmp / "hueco-nota.wav"
+            ffmpeg("-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", NOTA_SEG, h)
+            piezas.append(h)
+            turnos.append({"voz": "nota", "ini": round(t, 3), "fin": round(t + NOTA_SEG, 3), "texto": ""})
+            t += NOTA_SEG
     lista = tmp / "lista.txt"
     lista.write_text("".join(f"file '{p}'\n" for p in piezas))
     destino = VOCES / f"{ident}-dialogo.mp3"
     ffmpeg("-f", "concat", "-safe", 0, "-i", lista, "-c:a", "libmp3lame", "-q:a", 2, destino)
     limpio = []
     for x in todas:
+        if x["tipo"] == "nota":
+            continue
         limpio.append(f"\n## {x['titulo']}\n" if x["tipo"] == "seccion" else x["texto"])
     (Path(md).parent / "guion-voz.md").write_text("\n".join(limpio) + "\n", encoding="utf-8")
     (Path(md).parent / "turnos.json").write_text(json.dumps(turnos, ensure_ascii=False, indent=1), encoding="utf-8")

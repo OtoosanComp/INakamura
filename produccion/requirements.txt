@@ -6,6 +6,7 @@ praat-parselmouth==0.4.7
 numpy==2.5.5
 scipy==1.18.1
 faster-whisper==1.2.1
+av==15.1.0   # con av>=16 faster-whisper truena (metadata_errors)
 diffusers==0.43.0
 transformers==5.24.0
 accelerate==1.16.0

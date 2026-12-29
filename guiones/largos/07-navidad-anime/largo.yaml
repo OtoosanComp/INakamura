@@ -1,0 +1,169 @@
+# Video largo 07 — Navidad en el anime (Yami + Tsuki). Render: produccion/largo.py
+# Voz: dialogo.py guion.md armar largo07 --nota 11 (Yami 6ERJcnJ8PkTcnAF6w4Rd, Tsuki COANbszvV52xy2i5YDYX), 1 toma.
+# Portadas y fotogramas: a la caché, NO al repo. Fotos navideñas recortadas por encima del escote + chibis de censura.
+id: largo07-navidad
+guion: guion-voz.md
+voz: [assets/voces/largo07-dialogo.mp3]
+musica: assets/musica/yule-of-shadows.mp3   # canción del usuario (Google Flow, plan comercial)
+musica_lufs: -33
+ducking: 1.6
+subs_dinamicos: true
+colores: true
+nota_voz:
+  audio: guiones/largos/07-navidad-anime/tarareo/tsuki-tararea-como-sachi-corta.mp3   # plan B: largo-b.yaml
+  img: f_cristal
+  texto: "NOTA DE VOZ · TSUKI"
+  credito: "Imagen: Sword Art Online, ep. 3 · © Reki Kawahara / SAO Project"
+turnos: turnos.json
+turnos_expr: {4: suspiro, 7: susurrando, 13: carcajada, 23: seria, 25: enojada, 31: sorprendida, 33: tierna, 34: nerviosa, 36: pensativa, 39: sorprendida, 42: suspiro, 47: pensativa, 51: duda, 57: suspiro, 60: tierna, 62: sorprendida, 63: orgullosa, 72: seria, 73: tierna, 74: nerviosa, 76: enojada, 78: risa}
+turnos_irl_yami: [yn_1, i_risa, i_neutral, yn_2, i_burlona, i_sorpresa]
+turnos_irl_tsuki: [tn_1, tn_2, tn_3, ti_neutral]
+portada_t: 2.0
+
+imagenes:
+  tokio:     {archivo: assets/fondos/n-tokio-luces.jpg}
+  pollo:     {archivo: assets/fondos/n-pollo.jpg}
+  pastel:    {archivo: assets/fondos/n-pastel.jpg}
+  bosque:    {archivo: assets/fondos/n-bosque.jpg}
+  depa:      {archivo: assets/fondos/n-depa.jpg}
+  oso:       {archivo: assets/fondos/n-oso.jpg}
+  shinjuku:  {archivo: assets/fondos/n-shinjuku.jpg}
+  mesa:      {archivo: assets/fondos/n-mesa.jpg}
+  espagueti: {archivo: assets/fondos/n-espagueti.jpg}
+  silla:     {archivo: assets/fondos/n-silla.jpg}
+  regalo:    {archivo: assets/fondos/n-regalo.jpg}
+  callejon:  {archivo: assets/fondos/n-callejon.jpg}
+  nabe:      {archivo: assets/fondos/n-nabe.jpg}
+  rosca:     {archivo: assets/fondos/n-rosca.jpg}
+  cerebro:   {archivo: assets/fondos/m-cerebro-neon.jpg}
+  tele:      {archivo: assets/fondos/tele-antigua.jpg}
+  naipes:    {archivo: assets/fondos/v-naipes.jpg}
+  mensajes:  {archivo: assets/fondos/h-mensajes.jpg}
+  aula:      {archivo: assets/fondos/salon-vacio.jpg}
+  album:     {archivo: assets/fondos/m-album-fotos.jpg}
+  consulta:  {archivo: assets/fondos/h-consultorio.jpg}
+  i_neutral:  {archivo: personajes/yami/irl/stickers/irl-neutral.jpg}
+  i_risa:     {archivo: personajes/yami/irl/stickers/irl-risa.jpg}
+  i_burlona:  {archivo: personajes/yami/irl/stickers/irl-burlona.jpg}
+  i_sorpresa: {archivo: personajes/yami/irl/stickers/irl-sorpresa.jpg}
+  i_pensativa: {archivo: personajes/yami/irl/stickers/irl-pensativa.jpg}
+  s_llora:    {archivo: personajes/yami/irl/stickers/llora.jpg}
+  ti_neutral: {archivo: personajes/tsuki/irl/originales/01_neutral.png, recorte: [180, 60, 1010, 1100]}
+  yn_1:  {archivo: personajes/gemelas/cosplay/navidad-yami-asuna-azul.jpg, recorte: [110, 0, 450, 425]}
+  yn_2:  {archivo: personajes/gemelas/cosplay/navidad-asuna-kirito-3.jpg, recorte: [20, 5, 440, 530]}
+  tn_1:  {archivo: personajes/gemelas/cosplay/navidad-tsuki-kirito-espada.jpg, recorte: [190, 0, 660, 588]}
+  tn_2:  {archivo: personajes/gemelas/cosplay/navidad-tsuki-kirito-abrigo.jpg, recorte: [130, 0, 770, 800]}
+  tn_3:  {archivo: personajes/gemelas/cosplay/navidad-tsuki-sillon.jpg, recorte: [30, 0, 262, 290]}
+  c_gemelas1: {archivo: personajes/gemelas/cosplay/navidad-asuna-kirito-1.jpg}
+  c_gemelas2: {archivo: personajes/gemelas/cosplay/navidad-asuna-kirito-2.jpg}
+  c_gemelas3: {archivo: personajes/gemelas/cosplay/navidad-asuna-kirito-3.jpg}
+  c_abrazo:   {archivo: personajes/gemelas/cosplay/navidad-gemelas-abrazo.jpg}
+  c_mano:     {archivo: personajes/gemelas/cosplay/navidad-gemelas-mano.jpg}
+  c_santa:    {archivo: personajes/gemelas/cosplay/navidad-tsuki-santa.jpg}
+  c_espada:   {archivo: personajes/gemelas/cosplay/navidad-tsuki-kirito-espada.jpg}
+  c_abrigo:   {archivo: personajes/gemelas/cosplay/navidad-tsuki-kirito-abrigo.jpg}
+  c_tapate:   {archivo: personajes/gemelas/cosplay/navidad-tsuki-tapate.jpg}
+  c_ensenes:  {archivo: personajes/gemelas/cosplay/navidad-yami-no-ensenes.jpg}
+  c_ensenes2: {archivo: personajes/gemelas/cosplay/navidad-yami-no-ensenes-2.jpg}
+  c_sukuna:   {archivo: personajes/gemelas/cosplay/tsuki-sukuna-cara.jpg}
+  p_jjk0:   {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx131573-rpl82vDEDRm6.jpg", nombre: jjk0.jpg, titulo: "JUJUTSU KAISEN 0", ancho: 250}
+  p_sao:    {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11757-SxYDUzdr9rh2.jpg", nombre: sao.jpg, titulo: "SWORD ART ONLINE", ancho: 250}
+  p_tora:   {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx4224-PXVMBLNwy2aF.jpg", nombre: toradora.jpg, titulo: "TORADORA!", ancho: 250}
+  p_haruhi: {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx7311-9Mfc1YRHwCCW.jpg", nombre: haruhi.jpg, titulo: "HARUHI (2010)", ancho: 250}
+  p_tokyo:  {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx759-XSKBju6xutdR.jpg", nombre: tokyo-godfathers.jpg, titulo: "TOKYO GODFATHERS (2003)", ancho: 250}
+  # Fotogramas (swordartonline.fandom.com / TVmaze): se bajan a mano a la caché con estos nombres
+  f_cristal: {url: "https://swordartonline.fandom.com/wiki/File:SAO_E03f.png", nombre: w-SAO_E03f.png, titulo: "SWORD ART ONLINE · EP. 3 ©", ancho: 440}
+  f_gremio:  {url: "https://swordartonline.fandom.com/wiki/File:SAO_E03b.png", nombre: w-SAO_E03b.png, titulo: "SWORD ART ONLINE · EP. 3 ©", ancho: 440}
+  f_jefe:    {url: "https://swordartonline.fandom.com/wiki/File:Sword_Art_Online_03.png", nombre: w-Sword_Art_Online_03.png, titulo: "SAO · EP. 3 ©", ancho: 300}
+  f_taiga:   {url: "https://static.tvmaze.com/uploads/images/original_untouched/649/1624833.jpg", nombre: tora-ep18.jpg, titulo: "TORADORA! · EP. 18 ©", ancho: 440}
+
+cues:
+  # 0. Gancho
+  - {seccion: 0, img: tokio, gancho: "¿POR QUÉ EL ANIME\nARRUINA LA NAVIDAD?", dur_gancho: 3.6, portada: p_jjk0, lado_portada: izq, dur_portada: 7.5}
+  - {en: "a Kirito le llega", img: bosque, portada: f_cristal, lado_portada: izq, dur_portada: 4}
+  - {en: "un oso vestido", img: oso, portada: p_tora, lado_portada: izq, dur_portada: 4}
+  - {en: "Por qué el anime nos arruina", img: depa}
+  - {en: "La respuesta tiene pollo", img: pollo, tarjeta: "POLLO FRITO", dur: 1.6}
+  - {en: "un pastel cruel", img: pastel, tarjeta: "UN PASTEL CRUEL", dur: 1.6}
+  - {en: "y un plato de espagueti", img: espagueti, tarjeta: "Y ESPAGUETI", dur: 3}
+  # 1. Presentación
+  - {seccion: 1, img: tokio, cosplay: c_gemelas1, lado_cosplay: izq, inclina: -3, dur_cosplay: 5, alto_cosplay: 300}
+  - {en: "Hay spoilers de todo", img: depa, tarjeta: "SPOILERS", fuente: "SAO · Toradora! · JJK 0 y manga · Haruhi", dur: 5}
+  - {en: "en México la Navidad", img: rosca}
+  # 2. Cita / multitud
+  - {seccion: 2, img: mesa, capitulo: "ALLÁ ES CITA,\nAQUÍ ES MULTITUD", numero: "CAPÍTULO 1"}
+  - {en: "En Japón no", img: tokio, tarjeta: "NAVIDAD EN JAPÓN", fuente: "Noche de pareja · la familia es en Año Nuevo", dur: 8}
+  - {en: "Por eso en el anime nadie", img: depa}
+  - {en: "Nosotras tenemos las dos", img: tokio, cosplay: c_abrazo, lado_cosplay: izq, inclina: -4, dur_cosplay: 5, alto_cosplay: 300}
+  - {en: "Llegó de Japón", img: mesa}
+  - {en: "Y en la mesa había", img: mesa, tarjeta: "ENSALADA DE MANZANA", fuente: "Con betabel: la favorita de la abuela", dur: 7}
+  # 3. Pollo y pastel
+  - {seccion: 3, img: pollo, capitulo: "EL POLLO Y EL\nPASTEL CRUEL", numero: "CAPÍTULO 2"}
+  - {en: "Es publicidad", img: tele, tarjeta: "JAPÓN, 1974", fuente: "«Kentucky para Navidad» · CNN", dur: 8}
+  - {en: "Al que se confía", img: pollo}
+  - {en: "La marca cuenta", img: tokio, tarjeta: "VERSIÓN 1", fuente: "Un extranjero sin pavo (la empresa)", dur: 6}
+  - {en: "Pero el gerente", img: tele, tarjeta: "VERSIÓN 2", fuente: "El gerente que mintió en la tele (sin comprobar)", dur: 9}
+  - {en: "El postre es menos", img: pastel}
+  - {en: "Pues en los años ochenta", tarjeta: "«PASTEL DE NAVIDAD»", fuente: "Apodo cruel de los 80 · hoy en desuso", dur: 8}
+  - {en: "O sea que tenías", cosplay: c_ensenes2, lado_cosplay: izq, inclina: -3, dur_cosplay: 3.6, alto_cosplay: 400}
+  - {en: "Hoy casi no se usa", cosplay: c_tapate, lado_cosplay: der, inclina: 4, dur_cosplay: 4.5, alto_cosplay: 380}
+  - {en: "Pero fíjate en lo que", img: silla}
+  - {en: "Se siente como un examen", img: aula, tarjeta: "LA NOCHE COMO EXAMEN", dur: 6}
+  # 4. Sachi
+  - {seccion: 4, img: bosque, capitulo: "EL REGALO\nDE SACHI", numero: "CASO 1"}
+  - {en: "Kirito se une", portada: f_gremio, lado_portada: izq, dur_portada: 6.5}
+  - {en: "Él le promete", img: regalo}
+  - {en: "Meses después se corre", img: bosque, portada: f_jefe, lado_portada: izq, dur_portada: 7}
+  - {en: "solo funciona en los diez", tarjeta: "10 SEGUNDOS", fuente: "Después, ya no sirve", dur: 5}
+  - {en: "Aquí entro yo", img: regalo, tarjeta: "TSUKI", fuente: "Experta en música · cosplay de Kirito", dur: 4.5}
+  - {en: "Por eso duele", img: depa}
+  - {en: "Con una canción de niños", tarjeta: "ALEGRE ≠ INOFENSIVA", fuente: "No traes las defensas puestas", dur: 7}
+  - {en: "Hermana estás bien", img: silla}
+  - {en: "Eso fue de Sachi", img: regalo, tarjeta: "DE SACHI, PARA KIRITO", fuente: "Sword Art Online, ep. 3", dur: 4}
+  # 5. Taiga
+  - {seccion: 5, img: oso, capitulo: "EL OSO\nDE TAIGA", numero: "CASO 2"}
+  - {en: "Taiga la chica más brava", portada: f_taiga, lado_portada: izq, dur_portada: 6}
+  - {en: "Todavía quiere creer", cosplay: c_santa, lado_cosplay: izq, inclina: -4, dur_cosplay: 4, alto_cosplay: 430}
+  - {en: "Y esa noche se queda", img: depa}
+  - {en: "Es Ryuuji", img: oso, portada: p_tora, lado_portada: izq, dur_portada: 7, tarjeta: "RYUUJI, VESTIDO DE OSO", fuente: "Toradora!, ep. 19", dur: 6}
+  - {en: "lo manda de regreso", img: depa}
+  - {en: "Y sale corriendo", img: tokio, sticker: s_llora, lado: izq}
+  # 6. Gojo
+  - {seccion: 6, img: shinjuku, capitulo: "GOJO Y LA\nFECHA MALDITA", numero: "CASO 3"}
+  - {en: "para soltar mil maldiciones", portada: p_jjk0, lado_portada: izq, dur_portada: 7, tarjeta: "24 DE DICIEMBRE", fuente: "Shinjuku y Kioto · mil maldiciones cada uno", dur: 7}
+  - {en: "Pero lo que a mí", img: callejon, cosplay: c_sukuna, lado_cosplay: izq, inclina: -4, dur_cosplay: 6, alto_cosplay: 420}
+  - {en: "Y da su razón", img: silla, tarjeta: "UNA SOLA FECHA", fuente: "Jujutsu Kaisen, manga, cap. 221", dur: 7}
+  # 7. Expectativa
+  - {seccion: 7, img: cerebro, capitulo: "POR QUÉ DUELE MÁS\nCON LUCECITAS", numero: "CAPÍTULO 3"}
+  - {en: "La psicóloga Barbara", img: naipes, tarjeta: "BARBARA MELLERS", fuente: "Psychological Science, 1997", dur: 7}
+  - {en: "Es la misma pérdida", tarjeta: "GOLPE − EXPECTATIVA", fuente: "La sorpresa lo hace más fuerte", dur: 6}
+  - {en: "Las luces la nieve", img: tokio}
+  - {en: "Uno que llora junto", img: depa}
+  # 8. Bastian
+  - {seccion: 8, img: mensajes, capitulo: "SENTIRTE MAL POR\nSENTIRTE MAL", numero: "CAPÍTULO 4"}
+  - {en: "Todo diciembre repite", img: tokio, tarjeta: "«SÉ FELIZ»", dur: 4}
+  - {en: "Un equipo dirigido", img: cerebro, tarjeta: "BROCK BASTIAN", fuente: "Emotion, 2012 · Australia y Japón", dur: 9}
+  - {en: "Ya no cargas solo", img: silla, tarjeta: "TRISTEZA + CULPA", dur: 6}
+  - {en: "En marzo si estás", img: album}
+  - {en: "Y diciembre es justo", img: silla}
+  - {en: "Y si esa tristeza no", img: consulta, tarjeta: "SI LO NECESITAS", fuente: "Línea de la Vida: 800 911 2000 (México)", dur: 10}
+  # 9. Navidades bonitas
+  - {seccion: 9, img: nabe, capitulo: "LAS QUE SÍ\nSALEN BIEN", numero: "CAPÍTULO 5"}
+  - {en: "Iba a decirlo yo", cosplay: c_gemelas3, lado_cosplay: izq, inclina: -3, dur_cosplay: 3, alto_cosplay: 330}
+  - {en: "En La desaparición", portada: p_haruhi, lado_portada: der, dur_portada: 8}
+  - {en: "Una fiesta de Navidad", img: nabe}
+  - {en: "Y una joya", img: callejon, portada: p_tokyo, lado_portada: izq, dur_portada: 8}
+  - {en: "Y son la familia", img: tokio}
+  # 10. Espagueti
+  - {seccion: 10, img: espagueti, capitulo: "EL ESPAGUETI", numero: "CAPÍTULO 6"}
+  - {en: "O sándwiches", tarjeta: "ESPAGUETI O SÁNDWICHES", fuente: "Los años en que no alcanzaba", dur: 5}
+  - {en: "Mamá venía de otro", img: mesa}
+  - {en: "Creo que por eso", img: depa}
+  - {en: "que puedes extrañar", img: silla}
+  - {en: "No tiene que ser perfecta", img: espagueti}
+  - {en: "No lo repitas", cosplay: c_mano, lado_cosplay: der, inclina: 4, dur_cosplay: 3, alto_cosplay: 340}
+  # 11. Cierre
+  - {seccion: 11, img: mesa, gancho: "¿QUÉ EPISODIO DE\nNAVIDAD TE ROMPIÓ?", dur_gancho: 4}
+  - {en: "Los voy a leer", cosplay: c_ensenes, lado_cosplay: izq, inclina: -3, dur_cosplay: 5, alto_cosplay: 400}
+  - {en: "Suscríbete a Otoosantales", img: tokio, cosplay: c_gemelas2, lado_cosplay: izq, inclina: -3, dur_cosplay: 5.5, alto_cosplay: 330, tarjeta: "Suscríbete", fuente: "Otoosantales", dur: 5}
+  - {en: "Tú con quién quieres", img: rosca, tarjeta: "♪ YULE OF SHADOWS", fuente: "Canción de fondo: Otoosantales", dur: 5}
