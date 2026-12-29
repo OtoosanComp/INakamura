@@ -1,0 +1,185 @@
+id: r42-doblajes
+guion: guion-voz.md
+voz:
+- assets/voces/r42-doblajes-final.mp3
+formato: vertical
+titulo: ¿En qué doblaje viste Elfen Lied?
+subs_dinamicos: true
+colores: true
+musica: assets/musica/tsuki-nami-x-nami.mp3
+musica_lufs: -31
+ducking: 1.6
+portada_t: 0.6
+turnos: turnos.json
+turnos_irl_yami:
+- i_neutral
+- i_pensativa
+- i_sorpresa
+- i_burlona
+turnos_irl_tsuki:
+- ti_neutral
+- ti_sonrisa
+- ti_pensativa
+- ti_sorpresa
+- ti_musica
+imagenes:
+  caja:
+    archivo: assets/fondos/e-caja-musica.jpg
+  orfanato:
+    archivo: assets/fondos/e-orfanato.jpg
+    recorte:
+    - 112
+    - 0
+    - 1600
+    - 837
+  playa:
+    archivo: assets/fondos/e-playa.jpg
+  escalera:
+    archivo: assets/fondos/e-escalera.jpg
+  partitura:
+    archivo: assets/fondos/m-partitura.jpg
+  ventana:
+    archivo: assets/fondos/a-ventana-lluvia.jpg
+  c_lucy2:
+    archivo: personajes/gemelas/cosplay/tsuki-lucy-morada.jpg
+  c_nyu:
+    archivo: personajes/gemelas/cosplay/tsuki-nyu-carita.jpg
+  i_neutral:
+    archivo: personajes/yami/irl/stickers/irl-neutral.jpg
+  i_risa:
+    archivo: personajes/yami/irl/stickers/irl-risa.jpg
+  i_pensativa:
+    archivo: personajes/yami/irl/stickers/irl-pensativa.jpg
+  i_burlona:
+    archivo: personajes/yami/irl/stickers/irl-burlona.jpg
+  i_sorpresa:
+    archivo: personajes/yami/irl/stickers/irl-sorpresa.jpg
+  p_casco:
+    url: https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx226-MibyRKhIrnTe.png
+    nombre: elfen-lied.png
+    recorte:
+    - 0
+    - 0
+    - 460
+    - 245
+    titulo: ELFEN LIED (2004)
+    ancho: 494
+  gamer:
+    archivo: assets/fondos/h-cuarto-gamer.jpg
+  ti_neutral:
+    archivo: personajes/tsuki/irl/originales/01_neutral.png
+    recorte:
+    - 180
+    - 60
+    - 1010
+    - 1100
+  ti_sonrisa:
+    archivo: personajes/tsuki/irl/originales/02_media_sonrisa.png
+    recorte:
+    - 132
+    - 20
+    - 962
+    - 1060
+  ti_sorpresa:
+    archivo: personajes/tsuki/irl/originales/03_sorpresa.png
+    recorte:
+    - 180
+    - 60
+    - 1010
+    - 1100
+  ti_pensativa:
+    archivo: personajes/tsuki/irl/originales/04_pensativa.png
+    recorte:
+    - 215
+    - 20
+    - 1045
+    - 1060
+  ti_musica:
+    archivo: personajes/tsuki/irl/originales/07_escuchando_musica.png
+    recorte:
+    - 0
+    - 20
+    - 768
+    - 980
+  comentario:
+    archivo: /root/.cache/proyecto-meta/imagenes/el-comentario-doblaje.png
+    ancho: 820
+    titulo: GRACIAS POR LA IDEA ♥
+cues:
+- seccion: 0
+  img: caja
+  gancho: '¿CASTELLANO
+
+    O LATINO?'
+  dur_gancho: 3.2
+- en: Y nosotras
+  irl:
+  - i_burlona
+  - i_risa
+  hasta: Ya, güey
+- en: Este comentario
+  portada: comentario
+  lado_portada: der
+  dur_portada: 7.5
+  img: ventana
+- en: tiene más de un doblaje
+  img: escalera
+  portada: p_casco
+  lado_portada: der
+  dur_portada: 4
+- en: Papá la vio en castellano
+  tarjeta: CASTELLANO · ESPAÑA
+  fuente: 'Buzz Channel · Lucy: María Rosa Guillén'
+  dur: 6
+- en: Nosotras la vimos en latino
+  img: orfanato
+  tarjeta: LATINO · 2016
+  fuente: DVD sin censura + Crunchyroll
+  dur: 5
+- en: Lucy es Alondra
+  cosplay: c_lucy2
+  lado_cosplay: der
+  inclina: 4
+  dur_cosplay: 4.5
+  alto_cosplay: 460
+  tarjeta: 'LUCY: ALONDRA HIDALGO'
+  fuente: 'Kouta: Bruno Coronel'
+  dur: 5
+- en: en sus páginas raras
+  img: gamer
+  irl:
+  - i_sorpresa
+  - i_burlona
+  hasta: con subtítulos
+- en: Y en japonés suena
+  img: playa
+  tarjeta: でも、やっぱり日本語が一番だよね
+  fuente: «Pero el japonés sigue siendo el mejor»
+  dur: 8
+- en: Perdón, papá
+  cosplay: c_nyu
+  lado_cosplay: der
+  inclina: -4
+  dur_cosplay: 3.5
+  alto_cosplay: 440
+- en: también hay doblaje en inglés
+  img: partitura
+  tarjeta: INGLÉS · 2005
+  fuente: ADV Films
+  dur: 4
+- en: en cuál la viste
+  img: caja
+  gancho: '¿CASTELLANO, LATINO
+
+    O JAPONÉS?'
+  dur_gancho: 3.4
+- en: Si quieres todo el contexto
+  img: caja
+  cta: 'VIDEO COMPLETO
+
+    EN OTOOSANTALES'
+  canal: OTOOSANTALES
+  logos:
+  - youtube
+  - tiktok
+  - facebook

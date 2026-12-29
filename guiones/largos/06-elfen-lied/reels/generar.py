@@ -8,7 +8,7 @@ V = RAIZ / "assets/voces"
 CTA = "Si quieres todo el contexto, busca el video completo en Otoosantales."
 TV = "https://static.tvmaze.com/uploads/images/original_untouched/"
 AN = "https://s4.anilist.co/file/anilistcdn/"
-largo = yaml.safe_load(Path("/home/user/INakamura/guiones/largos/06-elfen-lied/largo.yaml").read_text())["imagenes"]
+largo = yaml.safe_load((AQUI.parent / "largo.yaml").read_text())["imagenes"]
 IMG = {k: dict(v) for k, v in largo.items() if k[:2] in ("c_", "i_", "p_", "f_", "k_", "s_") or k in
        ("caja", "orfanato", "playa", "reloj", "escalera", "puerta", "opera", "partitura", "espejo", "ventana")}
 for k, v in IMG.items():   # en vertical los fotogramas van más grandes
@@ -18,6 +18,7 @@ CACHE = Path.home() / ".cache/proyecto-meta/imagenes"
 for k, w in (("promesa", 700), ("soldados", 760), ("perfil", 760), ("canto", 820), ("menique", 700), ("nyu", 600)):
     IMG["m_" + k] = {"archivo": str(CACHE / f"el-m-{k}.png"), "ancho": w, "titulo": "MANGA · © LYNN OKAMOTO"}
 IMG["m_menique"]["titulo"] = "LA PROMESA"
+IMG["gamer"] = {"archivo": "assets/fondos/h-cuarto-gamer.jpg"}
 IMG["cartas"] = {"archivo": "assets/fondos/v-cartas.jpg"}
 IMG["laboratorio"] = {"archivo": "assets/fondos/e-laboratorio.jpg"}
 O = "personajes/tsuki/irl/originales/"
@@ -25,6 +26,7 @@ for k, a, r in (("neutral", "01_neutral", [180, 60, 1010, 1100]), ("sonrisa", "0
                 ("sorpresa", "03_sorpresa", [180, 60, 1010, 1100]), ("pensativa", "04_pensativa", [215, 20, 1045, 1060]),
                 ("suave", "05_hablando_suave", [180, 60, 1010, 1100]), ("musica", "07_escuchando_musica", [0, 20, 768, 980])):
     IMG["ti_" + k] = {"archivo": f"{O}{a}.png", "recorte": r}
+IMG["comentario"] = {"archivo": str(CACHE / "el-comentario-doblaje.png"), "ancho": 820, "titulo": "GRACIAS POR LA IDEA ♥"}
 def port(k, en, lado="der", dur=5.5): return {"en": en, "portada": k, "lado_portada": lado, "dur_portada": dur}
 FIN = {"en": "Si quieres todo el contexto", "img": "caja", "cta": "VIDEO COMPLETO\nEN OTOOSANTALES", "canal": "OTOOSANTALES",
        "logos": ["youtube", "tiktok", "facebook"]}
@@ -65,6 +67,20 @@ REELS = {
     {"en": "Qué buen gusto", "cosplay": "c_selfie", "lado_cosplay": "der", "inclina": 4, "dur_cosplay": 2.5, "alto_cosplay": 420},
     {"en": "El anime te deja", "img": "puerta"},
     {"en": "Con cuál final", "img": "escalera", "gancho": "¿ANIME\nO MANGA?", "dur_gancho": 3}, FIN]),
+ "r42-doblajes": dict(titulo="¿En qué doblaje viste Elfen Lied?", cues=[
+    {"seccion": 0, "img": "caja", "gancho": "¿CASTELLANO\nO LATINO?", "dur_gancho": 3.2},
+    {"en": "Y nosotras", "irl": ["i_burlona", "i_risa"], "hasta": "Ya, güey"},
+    {**port("comentario", "Este comentario", "der", 7.5), "img": "ventana"},
+    {"en": "tiene más de un doblaje", "img": "escalera", "portada": "p_casco", "lado_portada": "der", "dur_portada": 4},
+    {"en": "Papá la vio en castellano", "tarjeta": "CASTELLANO · ESPAÑA", "fuente": "Buzz Channel · Lucy: María Rosa Guillén", "dur": 6},
+    {"en": "Nosotras la vimos en latino", "img": "orfanato", "tarjeta": "LATINO · 2016", "fuente": "DVD sin censura + Crunchyroll", "dur": 5},
+    {"en": "Lucy es Alondra", "cosplay": "c_lucy2", "lado_cosplay": "der", "inclina": 4, "dur_cosplay": 4.5, "alto_cosplay": 460,
+     "tarjeta": "LUCY: ALONDRA HIDALGO", "fuente": "Kouta: Bruno Coronel", "dur": 5},
+    {"en": "en sus páginas raras", "img": "gamer", "irl": ["i_sorpresa", "i_burlona"], "hasta": "con subtítulos"},
+    {"en": "Y en japonés suena", "img": "playa", "tarjeta": "でも、やっぱり日本語が一番だよね", "fuente": "«Pero el japonés sigue siendo el mejor»", "dur": 8},
+    {"en": "Perdón, papá", "cosplay": "c_nyu", "lado_cosplay": "der", "inclina": -4, "dur_cosplay": 3.5, "alto_cosplay": 440},
+    {"en": "también hay doblaje en inglés", "img": "partitura", "tarjeta": "INGLÉS · 2005", "fuente": "ADV Films", "dur": 4},
+    {"en": "en cuál la viste", "img": "caja", "gancho": "¿CASTELLANO, LATINO\nO JAPONÉS?", "dur_gancho": 3.4}, FIN]),
 }
 def dur(p): return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)]))
 for ident, r in REELS.items():
