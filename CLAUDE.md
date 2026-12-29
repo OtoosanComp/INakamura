@@ -117,6 +117,8 @@
   **r32 v2 (24-dic): HECHO**, 2:02 con outro (el usuario pidió que durara más), en `proyecto-meta-videos-largos`. Viñetas sacadas del
   video que mandó (solo caché `el-m-*.png`, NO al repo). **Letrero de censura en viñetas: «H. CENSURA»** (no "¡Tsuki, tápate!"):
   franja maciza pegada a un recorte que ya excluye el desnudo; nunca se usan viñetas con desnudos ni sangre.
+  **Doblajes (29-dic, dato del usuario):** Otoosan vio Elfen Lied en castellano (doblaje de España, Buzz Channel) y las gemelas en
+  latino (Pink Noise México, 2016; Anime Latam/GENCO, Crunchyroll). Idea de Reel: «¿Castellano o latino?».
   Revisar los fondos generados: una silueta bajo una cadena de columpio parecía un ahorcado; se cambió.
 - Reels de **60 s o menos**, gancho en el segundo 1, idealmente uno al día **sin horario fijo** (no mencionar horarios en los videos).
   **Calendario interno**: Reels lun/mié/vie a la 1 pm y 8 pm; largo **domingo 7 pm (CDMX) en YouTube**, 8–10 min.
