@@ -55,7 +55,9 @@ TSUKI: Aquí entro yo, porque lo que sigue es sonido. En Navidad se abre un mens
 YAMI: ¡Rodolfo! ¡La canción más inofensiva del mundo!
 TSUKI: Por eso duele. Si le pones un violín triste, tú ya sabes que toca llorar y te preparas. Con una canción de niños no traes defensas. Es alegre, está viva… y la que canta ya no está.
 YAMI: Hermana, ¿estás bien?
-TSUKI: Es la alergia. Sigue.
+TSUKI: Es la alergia. …Y todavía me sobra tiempo de grabación.
+
+(♪ Tsuki tararea la canción de Sachi, sin música de fondo. Yami no dice nada.)
 
 ## 5. El oso de Taiga
 
@@ -124,8 +126,10 @@ TSUKI: Yo, con quien no me esconda el muñequito.
 - **SAO:** ep. 3; jefe «Nicholas the Renegade», 24-dic; la piedra solo sirve en los 10 s tras la muerte; mensaje grabado de Sachi
   que llega en Navidad y termina con «Rudolph the Red-Nosed Reindeer» (Sword Art Online Wiki, «Episode 03» y «Sachi»).
 - **«Le sobra tiempo de grabación»:** lo dice Sachi en el doblaje latino (audio que mandó Otoosan, 29-dic; no se sube ni se usa).
-- **Tarareo de Tsuki:** prueba en `tarareo/` con «Noche de paz» (Gruber, 1818, dominio público). NO «Rodolfo» (St. Nicholas Music):
-  aunque la tararee Tsuki, la melodía tiene dueño. Otoosan tiene una idea para meterlo: esperar a que la cuente.
+- **Tarareo de Tsuki (decisión de Otoosan, 29-dic):** `tarareo/tsuki-tararea-como-sachi.mp3` (17.7 s), mismas notas y pulso que Sachi.
+  La melodía de «Rodolfo» tiene dueño (St. Nicholas Music): puede haber reclamo de ingresos; él lo acepta y, si pasa, se modifica.
+  **Plan B listo:** versión corta (8.6 s) o `tsuki-tararea-noche-de-paz.mp3`. Al armar: insertar tras «me sobra tiempo de
+  grabación», música de fondo en cero, y exportar también la versión con el plan B. Subir primero en PRIVADO y ver «Comprobaciones».
 - **Toradora!:** ep. 19, «Christmas Eve Festival» (12-feb-2009): Taiga espera a Santa; Ryuuji llega disfrazado de oso con traje de
   Santa; ella lo manda de vuelta con Minori y luego llora y grita su nombre (Wikipedia, lista de episodios).
   Fuera: «descalza a la nieve» (guion original): ninguna fuente lo confirma.
@@ -151,5 +155,5 @@ TSUKI: Yo, con quien no me esconda el muñequito.
 - **Fondos nuevos:** calle de Tokio iluminada, cubeta de pollo sin marca, pastel blanco con fresas, departamento con arbolito,
   oso con gorro de Santa, bosque nevado, Shinjuku de noche con nieve, mesa mexicana con ponche y ensalada morada, plato de espagueti.
 - **Portadas y fotogramas** (chicos, ≤ 7 s, con crédito, a la caché): SAO ep. 3, Toradora! ep. 19, JJK 0, Haruhi, Tokyo Godfathers.
-- **Música:** nada de villancicos comerciales ni «Rodolfo el reno» (tiene derechos): solo se menciona. De fondo, canción del usuario.
+- **Música:** nada de grabaciones de villancicos ni el audio del doblaje de SAO; «Rodolfo» solo tarareado por Tsuki. De fondo, canción del usuario.
 - En pantalla en el cap. 8: «Si lo necesitas: Línea de la Vida 800 911 2000 (México)».
