@@ -164,7 +164,55 @@ def resolver_cues(conf, datos):
                     c["t"] = b + 0.1
     if conf.get("turnos") and not VERTICAL:
         acomodar_turnos(cues, caps)
+    if not VERTICAL and conf.get("sin_encimar", True):
+        cues = sin_encimar(cues)
     return cues
+
+
+def sin_encimar(cues):
+    """16:9: ningún título pisa a otro. Un rótulo se va ANTES de que entre el siguiente (mínimo 1.3 s cada uno); rótulos,
+    portadas y fotos esperan a que termine el título del capítulo o el gancho; el rótulo va del lado contrario a la foto."""
+    GRUPOS = (("tarjeta", ("fuente", "lado_tarjeta"), "dur", 6.0), ("portada", ("lado_portada",), "dur_portada", 5.0),
+              ("cosplay", ("lado_cosplay", "inclina", "alto_cosplay", "rebote"), "dur_cosplay", 6.0))
+    base, sueltos = [], {g[0]: [] for g in GRUPOS}
+    for c in cues:      # cada elemento en su propia cue, para poder moverlo sin mover el fondo
+        c = dict(c)
+        for clave, extras, dur, defecto in GRUPOS:
+            if c.get(clave) and not (clave == "tarjeta" and c.get("capitulo")):
+                n = {"t": c["t"], clave: c.pop(clave), dur: c.get(dur, defecto)}
+                n.update({e: c.pop(e) for e in extras if e in c})
+                if not c.get("capitulo") or dur != "dur":
+                    c.pop(dur, None)
+                sueltos[clave].append(n)
+        base.append(c)
+    titulos = [(c["t"], c["t"] + c.get("dur", 3.2)) for c in base if c.get("capitulo")]
+    titulos += [(c["t"], c["t"] + c.get("dur_gancho", 3.0)) for c in base if c.get("gancho")]
+    lado = {"portada": "lado_portada", "cosplay": "lado_cosplay"}
+    for clave, _, dur, _ in GRUPOS:
+        for n in sueltos[clave]:
+            for a, b in titulos:
+                if a <= n["t"] < b and (a > 1 or clave == "tarjeta"):
+                    n[dur] = max(n[dur] - (b - n["t"]), 2.0)
+                    n["t"] = b
+    fotos = sorted(sueltos["portada"] + sueltos["cosplay"], key=lambda n: n["t"])
+    datos = lambda n: next((n.get(lado[k], "izq"), d) for k, _, d, _ in GRUPOS if k in lado and n.get(k))
+    for i, n in enumerate(fotos):
+        l, dur = datos(n)
+        for b in [m["t"] for m in fotos[i + 1:] if datos(m)[0] == l] + [a for a, _ in titulos]:
+            if n["t"] < b < n["t"] + n[dur]:
+                n[dur] = b - n["t"]
+    tj = sorted(sueltos["tarjeta"], key=lambda n: n["t"])
+    for i, n in enumerate(tj):
+        if i:
+            n["t"] = max(n["t"], tj[i - 1]["t"] + 1.3)
+    for i, n in enumerate(tj):
+        for b in [m["t"] for m in tj[i + 1:i + 2]] + [a for a, _ in titulos]:
+            if n["t"] < b < n["t"] + n["dur"]:
+                n["dur"] = b - n["t"]
+        for m in sueltos["cosplay"]:
+            if m["t"] < n["t"] + n["dur"] and n["t"] < m["t"] + m["dur_cosplay"]:
+                n["lado_tarjeta"] = "izq" if m.get("lado_cosplay", "izq") == "der" else "der"
+    return sorted(base + sum(sueltos.values(), []), key=lambda c: c["t"])
 
 
 def acomodar_turnos(cues, caps):
@@ -174,7 +222,7 @@ def acomodar_turnos(cues, caps):
     for c in cues:
         if not c.get("tarjeta") or c.get("capitulo"):
             continue
-        x = next((h for h in hablan if h["t"] <= c["t"] + 0.2 < h["t_fin"]), None)
+        x = next((h for h in reversed(hablan) if h["t"] <= c["t"] + 0.6 < h["t_fin"]), None)
         if not x:
             continue
         lado = x.get("lado", "der")
@@ -188,6 +236,8 @@ def acomodar_turnos(cues, caps):
             for a, b in caps:
                 if a - 0.7 <= h["t"] < b and h["t_fin"] - b > 1.5:
                     h["t"] = b
+                elif h["t"] < b and h["t_fin"] > a + 0.6:   # turno corto: el título se pasa a la derecha
+                    next(c for c in cues if c.get("capitulo") and c["t"] == a)["lado_cap"] = "der"
 
 
 def _fin_cue(c):
@@ -531,7 +581,7 @@ def tarjeta(texto, sub=None):
     """Rótulo superior izquierdo: concepto en grande + fuente en chico."""
     k = (texto, sub)
     if k not in _tarjetas:
-        f1, f2 = f_titulo(38), f_suave(23)
+        f1, f2 = f_titulo(38), f_suave(26)
         w1 = f1.getbbox(texto)[2]
         w2 = f2.getbbox(sub)[2] if sub else 0
         w, h = max(w1, w2) + 56, 78 + (36 if sub else 0)
@@ -625,8 +675,9 @@ def capitulo(f, c, t, conf):
         g = np.clip(1.25 - np.linspace(0, 1.6, W), 0, 1) ** 1.3
         alfa = (np.tile(g, (H, 1)) * 215).astype(np.uint8)
         _cache[k] = Image.fromarray(np.dstack([np.full((H, W, 3), (12, 6, 20), np.uint8), alfa]), "RGBA")
-    f.alpha_composite(con_alfa(_cache[k], a))
-    x = int(70 - 60 * (1 - suave(dt / 0.5)))
+    der = c.get("lado_cap") == "der"
+    f.alpha_composite(con_alfa(_cache[k].transpose(Image.FLIP_LEFT_RIGHT) if der else _cache[k], a))
+    x = int((W * 0.47 if der else 70) - 60 * (1 - suave(dt / 0.5)))
     if a > 0.05:
         capa = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         dc = ImageDraw.Draw(capa)
@@ -686,10 +737,10 @@ def portada(f, c, t, conf):
     if k not in _cache:
         d = conf["imagenes"][c["portada"]]
         im = tarjeta_imagen(imagen(c["portada"], conf), ancho=d.get("ancho", 170), borde=COBRE, grosor=4, r=12)
-        ancho_t = int(f_suave(20).getlength(d.get("titulo", ""))) + 34
+        ancho_t = int(f_suave(26).getlength(d.get("titulo", ""))) + 34
         out = Image.new("RGBA", (max(im.width, 260, ancho_t), im.height + 40), (0, 0, 0, 0))
         out.alpha_composite(im)
-        ImageDraw.Draw(out).text((24, im.height - 14), d.get("titulo", ""), font=f_suave(20),
+        ImageDraw.Draw(out).text((24, im.height - 14), d.get("titulo", ""), font=f_suave(26),
                                  fill=(255, 255, 255), stroke_width=3, stroke_fill=(0, 0, 0))
         _cache[k] = out
     im = _cache[k]
@@ -833,7 +884,7 @@ def gancho(f, c, t):
         piezas = []
         for i, l in enumerate(c["gancho"].split("\n")):
             deg = marca.YAMI if i % 2 else [(255, 255, 255), (235, 225, 255)]
-            pz = marca.texto_marca(l, DELA, 96 if VERTICAL else 70, degradado=deg, destello=(i % 2 == 1))
+            pz = marca.texto_marca(l, DELA, 96 if VERTICAL else 56, degradado=deg, destello=(i % 2 == 1))
             if pz.width > W - 20:
                 pz = pz.resize((W - 20, int(pz.height * (W - 20) / pz.width)), Image.LANCZOS)
             piezas.append(pz)
@@ -981,7 +1032,7 @@ def nota_voz(f, c, t, conf, d):
     dc.text((94, 48), nv.get("texto", "NOTA DE VOZ"), font=f_suave(28), fill=(255, 255, 255, 235))
     dc.text((W - 170, 48), f"{int(seg // 60)}:{int(seg % 60):02d}", font=f_suave(28), fill=(255, 255, 255, 235))
     if nv.get("credito"):
-        dc.text((60, H - 52), nv["credito"], font=fuente("SemiBold", 17), fill=(235, 235, 235, 190))
+        dc.text((60, H - 52), nv["credito"], font=fuente("SemiBold", 20), fill=(235, 235, 235, 190))
     f.alpha_composite(con_alfa(capa, a))
 
 
@@ -1014,7 +1065,7 @@ def cuadro(t, conf, cues, subs, total, d_out=None, palabras=None):
             x = int(-im.width + (40 + im.width) * suave(dt / 0.45))
             if c.get("lado_tarjeta") == "der":
                 x = W - im.width - x
-            f.alpha_composite(con_alfa(im, a), (x, TOP))
+            f.alpha_composite(con_alfa(im, a), (x, TOP if VERTICAL else TOP - 16))
         if c.get("foto") and c["t"] <= t < c["t"] + c.get("dur_foto", 7.0):
             foto_persona(f, c, t, conf)
         quien = "yami" if c.get("yami") else ("tsuki" if c.get("tsuki") else ("tsuki_irl" if c.get("tsuki_irl") else None))
@@ -1040,6 +1091,8 @@ def cuadro(t, conf, cues, subs, total, d_out=None, palabras=None):
         if c.get("portada") and c["t"] <= t < c["t"] + c.get("dur_portada", 5.0):
             if not VERTICAL and c.get("lado_portada") != "der" and conf["imagenes"][c["portada"]].get("ancho", 170) > 200:
                 izq = True   # portada grande a la izquierda: el subtítulo se recorre
+            elif not VERTICAL and c.get("lado_portada") == "der" and conf["imagenes"][c["portada"]].get("ancho", 170) > 200:
+                der = True
             portada(f, c, t, conf)
         if c.get("irl") and c["t"] <= t < c.get("t_fin", c["t"] + 4.0):
             izq, der = (True, der) if c.get("lado", "der") == "izq" else (izq, True)

@@ -69,21 +69,29 @@ imagenes:
   c_tapate:   {archivo: personajes/gemelas/cosplay/navidad-tsuki-tapate.jpg}
   c_ensenes:  {archivo: personajes/gemelas/cosplay/navidad-yami-no-ensenes.jpg}
   c_ensenes2: {archivo: personajes/gemelas/cosplay/navidad-yami-no-ensenes-2.jpg}
+  c_gemelasf: {archivo: personajes/gemelas/cosplay/navidad-cuerpo-gemelas.jpg}
+  c_santaf: {archivo: personajes/gemelas/cosplay/navidad-cuerpo-santa.jpg}
+  c_renof: {archivo: personajes/gemelas/cosplay/navidad-cuerpo-reno.jpg}
+  c_kiritof: {archivo: personajes/gemelas/cosplay/navidad-cuerpo-kirito.jpg}
+  c_espadaf: {archivo: personajes/gemelas/cosplay/navidad-cuerpo-espada.jpg}
+  c_parejaf: {archivo: personajes/gemelas/cosplay/navidad-cuerpo-pareja.jpg}
   c_sukuna:   {archivo: personajes/gemelas/cosplay/tsuki-sukuna-cara.jpg}
-  p_jjk0:   {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx131573-rpl82vDEDRm6.jpg", nombre: jjk0.jpg, titulo: "JUJUTSU KAISEN 0", ancho: 250}
-  p_sao:    {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11757-SxYDUzdr9rh2.jpg", nombre: sao.jpg, titulo: "SWORD ART ONLINE", ancho: 250}
-  p_tora:   {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx4224-PXVMBLNwy2aF.jpg", nombre: toradora.jpg, titulo: "TORADORA!", ancho: 250}
-  p_haruhi: {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx7311-9Mfc1YRHwCCW.jpg", nombre: haruhi.jpg, titulo: "HARUHI (2010)", ancho: 170}
-  p_tokyo:  {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx759-XSKBju6xutdR.jpg", nombre: tokyo-godfathers.jpg, titulo: "TOKYO GODFATHERS (2003)", ancho: 250}
+  p_jjk0:   {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx131573-rpl82vDEDRm6.jpg", nombre: jjk0.jpg, titulo: "JUJUTSU KAISEN 0", ancho: 290}
+  p_jjk0h:  {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx131573-rpl82vDEDRm6.jpg", nombre: jjk0.jpg, titulo: "JUJUTSU KAISEN 0", ancho: 250}
+  p_sao:    {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11757-SxYDUzdr9rh2.jpg", nombre: sao.jpg, titulo: "SWORD ART ONLINE", ancho: 290}
+  p_tora:   {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx4224-PXVMBLNwy2aF.jpg", nombre: toradora.jpg, titulo: "TORADORA!", ancho: 290}
+  p_haruhi: {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx7311-9Mfc1YRHwCCW.jpg", nombre: haruhi.jpg, titulo: "HARUHI (2010)", ancho: 290}
+  p_tokyo:  {url: "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx759-XSKBju6xutdR.jpg", nombre: tokyo-godfathers.jpg, titulo: "TOKYO GODFATHERS (2003)", ancho: 290}
   # Fotogramas (swordartonline.fandom.com / TVmaze): se bajan a mano a la caché con estos nombres
-  f_cristal: {url: "https://swordartonline.fandom.com/wiki/File:SAO_E03f.png", nombre: w-SAO_E03f.png, titulo: "SWORD ART ONLINE · EP. 3 ©", ancho: 440}
-  f_gremio:  {url: "https://swordartonline.fandom.com/wiki/File:SAO_E03b.png", nombre: w-SAO_E03b.png, titulo: "SWORD ART ONLINE · EP. 3 ©", ancho: 440}
-  f_jefe:    {url: "https://swordartonline.fandom.com/wiki/File:Sword_Art_Online_03.png", nombre: w-Sword_Art_Online_03.png, titulo: "SAO · EP. 3 ©", ancho: 300}
-  f_taiga:   {url: "https://static.tvmaze.com/uploads/images/original_untouched/649/1624833.jpg", nombre: tora-ep18.jpg, titulo: "TORADORA! · EP. 18 ©", ancho: 440}
+  f_cristal: {url: "https://swordartonline.fandom.com/wiki/File:SAO_E03f.png", nombre: w-SAO_E03f.png, titulo: "SWORD ART ONLINE · EP. 3 ©", ancho: 620}
+  f_gremio:  {url: "https://swordartonline.fandom.com/wiki/File:SAO_E03b.png", nombre: w-SAO_E03b.png, titulo: "SWORD ART ONLINE · EP. 3 ©", ancho: 620}
+  f_jefe:    {url: "https://swordartonline.fandom.com/wiki/File:Sword_Art_Online_03.png", nombre: w-Sword_Art_Online_03.png, titulo: "SAO · EP. 3 ©", ancho: 430}
+  f_taiga:   {url: "https://static.tvmaze.com/uploads/images/original_untouched/649/1624833.jpg", nombre: tora-ep18.jpg, titulo: "TORADORA! · EP. 18 ©", ancho: 620}
 
 cues:
   # 0. Gancho
-  - {seccion: 0, img: tokio, gancho: "¿POR QUÉ EL ANIME\nARRUINA LA NAVIDAD?", dur_gancho: 3.6, portada: p_jjk0, lado_portada: izq, dur_portada: 7.5}
+  - {seccion: 0, img: tokio, gancho: "¿POR QUÉ EL ANIME\nARRUINA LA NAVIDAD?", dur_gancho: 3.6, portada: p_jjk0h, lado_portada: izq, dur_portada: 7.5}
+  - {en: "sueltan mil maldiciones", portada: p_jjk0, lado_portada: izq, dur_portada: 5}
   - {en: "a Kirito le llega", img: bosque, portada: f_cristal, lado_portada: izq, dur_portada: 4}
   - {en: "un oso vestido", img: oso, portada: p_tora, lado_portada: izq, dur_portada: 4}
   - {en: "Por qué el anime nos arruina", img: depa}
@@ -92,13 +100,14 @@ cues:
   - {en: "y un plato de espagueti", img: espagueti, tarjeta: "Y ESPAGUETI", dur: 3}
   # 1. Presentación
   - {seccion: 1, img: tokio, cosplay: c_gemelas1, lado_cosplay: izq, inclina: -3, dur_cosplay: 5, alto_cosplay: 300}
+  - {en: "Me dijiste que eran", cosplay: c_espadaf, lado_cosplay: der, inclina: 3, dur_cosplay: 2.7, alto_cosplay: 560}
   - {en: "Hay spoilers de todo", img: depa, tarjeta: "SPOILERS", fuente: "SAO · Toradora! · JJK 0 y manga · Haruhi", dur: 5}
   - {en: "en México la Navidad", img: rosca}
   # 2. Cita / multitud
   - {seccion: 2, img: mesa, capitulo: "ALLÁ ES CITA,\nAQUÍ ES\nMULTITUD", numero: "CAPÍTULO 1"}
   - {en: "En Japón no", img: tokio, tarjeta: "NAVIDAD EN JAPÓN", fuente: "Noche de pareja · la familia es en Año Nuevo", dur: 8}
   - {en: "Por eso en el anime nadie", img: depa}
-  - {en: "Nosotras tenemos las dos", img: tokio, cosplay: c_abrazo, lado_cosplay: izq, inclina: -4, dur_cosplay: 5, alto_cosplay: 300}
+  - {en: "Nosotras tenemos las dos", img: tokio, cosplay: c_gemelasf, lado_cosplay: izq, inclina: -2, dur_cosplay: 5.5, alto_cosplay: 640}
   - {en: "Llegó de Japón", img: mesa}
   - {en: "Y en la mesa había", img: mesa, tarjeta: "ENSALADA DE MANZANA", fuente: "Con betabel: la favorita de la abuela", dur: 7}
   # 3. Pollo y pastel
@@ -121,14 +130,14 @@ cues:
   - {en: "Él le promete", img: regalo}
   - {en: "Meses después se corre", img: bosque, portada: f_jefe, lado_portada: izq, dur_portada: 7}
   - {en: "solo funciona en los diez", tarjeta: "10 SEGUNDOS", fuente: "Después, ya no sirve", dur: 5}
-  - {en: "Aquí entro yo", img: regalo, tarjeta: "TSUKI", fuente: "Experta en música · cosplay de Kirito", dur: 4.5}
+  - {en: "Aquí entro yo", img: regalo, tarjeta: "EXPERTA EN MÚSICA", dur: 4.5, cosplay: c_kiritof, lado_cosplay: der, inclina: 2, dur_cosplay: 5, alto_cosplay: 620}
   - {en: "Por eso duele", img: depa}
   - {en: "Con una canción de niños", tarjeta: "ALEGRE ≠ INOFENSIVA", fuente: "No traes las defensas puestas", dur: 7}
   - {en: "Hermana estás bien", img: silla}
   # 5. Taiga
   - {seccion: 5, img: oso, capitulo: "EL OSO\nDE TAIGA", numero: "CASO 2"}
   - {en: "Taiga la chica más brava", portada: f_taiga, lado_portada: izq, dur_portada: 6}
-  - {en: "Todavía quiere creer", cosplay: c_santa, lado_cosplay: izq, inclina: -4, dur_cosplay: 4, alto_cosplay: 430}
+  - {en: "Todavía quiere creer", cosplay: c_santaf, lado_cosplay: izq, inclina: -2, dur_cosplay: 5, alto_cosplay: 640}
   - {en: "Y esa noche se queda", img: depa}
   - {en: "Es Ryuuji", img: oso, portada: p_tora, lado_portada: izq, dur_portada: 7, tarjeta: "RYUUJI, VESTIDO DE OSO", fuente: "Toradora!, ep. 19", dur: 6}
   - {en: "lo manda de regreso", img: depa}
@@ -169,6 +178,6 @@ cues:
   - {en: "No lo repitas", cosplay: c_mano, lado_cosplay: der, inclina: 4, dur_cosplay: 3, alto_cosplay: 340}
   # 11. Cierre
   - {seccion: 11, img: mesa, gancho: "¿QUÉ EPISODIO DE\nNAVIDAD TE ROMPIÓ?", dur_gancho: 4}
-  - {en: "Los voy a leer", cosplay: c_ensenes, lado_cosplay: izq, inclina: -3, dur_cosplay: 5, alto_cosplay: 400}
-  - {en: "Suscríbete a Otoosantales", img: tokio, cosplay: c_gemelas2, lado_cosplay: izq, inclina: -3, dur_cosplay: 5.5, alto_cosplay: 330, tarjeta: "Suscríbete", fuente: "Otoosantales", dur: 5}
+  - {en: "Los voy a leer", cosplay: c_renof, lado_cosplay: izq, inclina: -2, dur_cosplay: 5, alto_cosplay: 580}
+  - {en: "Suscríbete a Otoosantales", img: tokio, cosplay: c_parejaf, lado_cosplay: izq, inclina: -3, dur_cosplay: 5.5, alto_cosplay: 420, tarjeta: "Suscríbete", fuente: "Otoosantales", dur: 5}
   - {en: "Tú con quién quieres", img: rosca, tarjeta: "♪ YULE OF SHADOWS", fuente: "Canción de fondo: Otoosantales", dur: 5}

@@ -129,6 +129,9 @@
   **v2 (notas del usuario):** el tarareo va AL ABRIR el caso 1: «Caso número uno» → corte total a negro y silencio (0.7 s, `NOTA_ESPERA`) → tarareo →
   «¿Dolió, cierto?…» → la historia. Los cortes de voz ahora caen en el silencio REAL (`montaje._silencio`; antes se comían finales de frase) y
   `dialogo.py armar` acepta reordenar, partir o recortar líneas ya grabadas (sigue el orden de `partes-voz/`) sin gastar créditos.
+  **v3 (notas del usuario):** imágenes de anime GRANDES (fotogramas `ancho: 620`, portadas 290; el usuario batallaba para verlas con lentes),
+  fotos de las gemelas a CUERPO COMPLETO (`alto_cosplay` 580–640) con los chibis de censura tapando (`fotos_cuerpo.py`; solo se sube la versión con
+  letrero). `largo.py` → `sin_encimar()`: en 16:9 ningún título pisa a otro. Extras para suscriptores: `docs/extras-suscriptores.md`.
   El choque cultural de mamá se cuenta aquí; el r33 NO se subió: el Reel debe salir cortado de este largo.
 - Reels de **60 s o menos**, gancho en el segundo 1, idealmente uno al día **sin horario fijo** (no mencionar horarios en los videos).
   **Calendario interno**: Reels lun/mié/vie a la 1 pm y 8 pm; largo **domingo 7 pm (CDMX) en YouTube**, 8–10 min.
